@@ -311,7 +311,7 @@ export const metadata: Metadata = {
 ```
 推荐方案3，不删减内容，仅调整字号。
 
-* [ ] 优化首页移动端 Hero 副标题的可读性
+* [x] 优化首页移动端 Hero 副标题的可读性
 
 ---
 

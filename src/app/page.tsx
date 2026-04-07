@@ -134,13 +134,17 @@ export default async function HomePage() {
             transition={{ duration: 1.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex flex-col gap-10 md:pl-6 lg:pl-10">
-              <div className="space-y-4 md:w-3/4 lg:w-2/3">
+              <div className="space-y-5 md:w-3/4 lg:w-2/3">
                 <h1 className="text-4xl font-serif font-semibold leading-tight sm:text-5xl lg:text-6xl">
                   沉潜人文，观照当代
                 </h1>
-                <p className="text-lg leading-relaxed text-canvas/95 sm:text-xl">
-                  <span className="block">培养秉承中华文化之精神、具有全球视野的未来社会各界领袖人才</span>
-                  <span className="block">Cultivating future leaders grounded in Chinese culture and equipped with a global horizon</span>
+                <p className="max-w-3xl text-canvas/95">
+                  <span className="block max-w-[19ch] text-base leading-8 tracking-[0.01em] sm:max-w-none sm:text-xl sm:leading-relaxed">
+                    培养秉承中华文化之精神、具有全球视野的未来社会各界领袖人才
+                  </span>
+                  <span className="mt-2 block max-w-[30ch] text-sm leading-6 text-canvas/80 sm:mt-3 sm:max-w-none sm:text-lg sm:leading-relaxed sm:text-canvas/90">
+                    Cultivating future leaders grounded in Chinese culture and equipped with a global horizon
+                  </span>
                 </p>
               </div>
 
