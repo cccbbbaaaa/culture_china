@@ -157,8 +157,12 @@ git commit -m "<type>: <中文描述>"
   - 已重构 `/intro/purpose`（去除生硬直角大红横幅，换上新中式暖金书卷引言卡）、`/intro`（双栏概览 + 红金数字快照卡）、`/intro/mission`（舒适行宽书卷引言卡）、`/intro/zhou`（卡片化人物传记）与 `/admissions`（招生对象与亮点双列并排消灭桌面右空、升级公众号卡片）。
 - [ ] **Task G（后续）— 「课程介绍」正式内容填充**（待 `OD-03` 内容结构与资料就绪后在 `/curriculum/overview` 原地补齐）。
 
-**Wave 3（中文版定稿后启动：Phase 5 英文版本与中英双语切换）**
-- [ ] **中英双语切换（英文版本开发）**：待中文版视觉精修与内容定稿后正式启动，支持全站中英文切换（`CN / EN`）。
+**Wave 3（Phase 5：英文版本与中英双语切换，已完成核心上线）**
+- [x] **中英双语切换与英文官网（`/en` & `/english`）**：已建成面向海外教授与国际合作者的完整 9 页英文数字介绍站（含首页、计划介绍体系 5 页、185 位自带真实 `bio_en` 的学员风采与届次名录、选拔与影响），Header 固定提供 `EN / 中文` 一键互切，支持直接分享 `/en` 或 `/english`。
+
+**Wave 4（性能优化：中国大陆访问加速与 EdgeOne 缓存治理，2026-12-13 Codex 实测诊断新增）**
+- [ ] **公开页面 ISR / 应用层数据缓存与并发查库**：移除首页与公开列表页的无必要 `force-dynamic`，引入 `revalidate` / `unstable_cache` + `Promise.all` 并行查库 + 后台写入时 `revalidatePath` / `revalidateTag` 主动失效，解决中国大陆首次打开页面 3.5–5.4s 的跨洋查库瓶颈。
+- [ ] **图片缩略图变体与 CDN 长缓存**：为 1000×1400 学员头像生成轻量 WebP 缩略图变体（320/480px），并配合 EdgeOne Pages / CDN 缓存规则进一步缩短冷回源时间。
 
 ---
 
@@ -463,11 +467,12 @@ export const metadata: Metadata = {
 
 ## Phase 5: 英文版本与中英双语切换 (Internationalization / i18n)
 
-> **启动时机**：待中文版整体视觉精修与内容正式定稿后启动（对应 `FEATURE_LIST.md` 模块七）。
+> **定位与决策**：见 [`docs/task/MEMO.md`](./MEMO.md) D-10（面向海外教授的官方英文数字介绍手册，隐藏纯中文微信实时资讯流）。
 
-* [ ] **双语路由与切换器**：搭建中英双语路由方案（默认中文无前缀，英文 `/en/*`），并在桌面端与移动端导航栏提供 `中 / EN` 语言切换器（切换时保持当前页面路径同步）
-* [ ] **静态页面英文版**：完成首页、计划介绍（使命背景/培养宗旨/师资嘉宾/周老师专栏）、学员风采、课程教学、特色活动、招生信息全部核心静态页面的英文翻译与双语排版调优（英文衬线 `Playfair Display` + 无衬线 `Inter`）
-* [ ] **动态数据双语适配**：支持 `alumni_profiles.bio_en` 英文简介展示、师资英文头衔与简介、以及公众号推文/活动的英文标题摘要或双语降级展示
-* [ ] **英文版 SEO 与验收**：配置英文版独立 `metadata` / `hreflang`，并完成中英文双版本 Desktop + Mobile 真实渲染验收
+* [x] **双语路由与切换器**：搭建 `/en/**` 英文路由树 + `/english` 308 永久重定向；桌面与移动端 Header 固定提供 `EN / 中文` 切换按钮并按对应路由智能互切，Footer 与 `document.documentElement.lang` 自动同步
+* [x] **静态页面英文版**：完成 `/en`、`/en/intro`、`/en/intro/mission`、`/en/intro/purpose`、`/en/intro/faculty`、`/en/intro/zhou`、`/en/admissions` 全部核心页面信达雅精译与英文排版
+* [x] **动态数据双语适配**：对接数据库 185 位自带真实 `bio_en` 的学员风采与按届名录（`/en/alumni`、`/en/alumni/profiles`），实现 96 个浙大专业全量英文映射（`src/lib/i18n/majors-en.ts`）与中文姓名「标准拼音 · 汉字」格式化（`src/lib/i18n/alumni-en.ts`）
+* [x] **英文版 SEO 配置**：配置 `/en/layout.tsx` 独立英文 `metadata`、`title.template`、`hreflang` 及全部英文子页独立 `metadata`
+* [ ] **线上双语复验**：通过 Codex 对 `https://new.ccsper.com/en` 与 `/english` 完成 Desktop + Mobile 真实渲染验收
 
 *注：具体每个板块的设计细节（如具体的排版样式、交互特效）将在开发过程中根据实际素材进行迭代。*

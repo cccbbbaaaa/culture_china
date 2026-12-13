@@ -1,0 +1,147 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+
+import { PageEnter } from "@/components/shared/page-enter";
+import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
+import { SITE_STATS } from "@/lib/site-stats";
+
+export const metadata: Metadata = {
+  title: "Selection & Impact",
+  description: "How Zhejiang University undergraduates are selected into the Morningside Cultural China Scholars Program, annual fellowship cycle, and global alumni outcomes.",
+};
+
+interface TimelineStep {
+  title: string;
+  description: string;
+  period: string;
+}
+
+const SELECTION_STEPS: TimelineStep[] = [
+  {
+    title: "Annual Call for Applications",
+    description:
+      "Open to undergraduates across all colleges at Zhejiang University; official schedules and guidelines are announced each spring.",
+    period: "March",
+  },
+  {
+    title: "Information Sessions & Application",
+    description:
+      "Prospective applicants attend faculty and alumni dialogues before submitting written essays and academic portfolios.",
+    period: "March – April",
+  },
+  {
+    title: "Panel Interviews",
+    description:
+      "Shortlisted candidates meet with faculty mentors and senior alumni in multi-perspective interviews assessing intellectual curiosity, empathy, and leadership potential.",
+    period: "April – Early May",
+  },
+  {
+    title: "Cohort Induction & Fellowship",
+    description:
+      "Approximately 30 selected fellows form the new cohort and begin two years of seminars, study tours, annual forums, and individualized mentorship.",
+    period: "May – June",
+  },
+];
+
+export default function EnglishAdmissionsPage() {
+  return (
+    <PageShell>
+      <PageEnter>
+        <PageHeader
+          breadcrumbs={[
+            { label: "Home", href: "/en" },
+            { label: "Selection & Impact", href: "/en/admissions" },
+          ]}
+          subtitle="How each cohort is selected, how the fellowship unfolds each year, and where our alumni make their mark worldwide."
+          title="Selection & Impact"
+        />
+
+        <Section title="Cohort Selection & Global Impact">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Panel className="flex flex-col justify-between">
+              <div>
+                <h3 className="font-serif text-xl font-semibold text-primary">Eligibility & Cohort Size</h3>
+                <ul className="mt-4 space-y-3 text-base leading-relaxed text-ink/80">
+                  <li>
+                    · Approximately {SITE_STATS.annualIntakeApprox} undergraduates are selected annually across all disciplines at Zhejiang University (with at least one academic year remaining on campus).
+                  </li>
+                  <li>
+                    · Candidates demonstrate deep interest in Chinese humanistic traditions alongside open-minded engagement with global issues.
+                  </li>
+                  <li>
+                    · Active participation in seminars, forums, and cohort life is central to the fellowship experience.
+                  </li>
+                </ul>
+              </div>
+            </Panel>
+
+            <Panel className="flex flex-col justify-between border-primary/15 bg-gradient-to-br from-canvas-pure via-canvas-pure to-[#fbf7f2]">
+              <div>
+                <h3 className="font-serif text-xl font-semibold text-primary">Alumni Outcomes</h3>
+                <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-ink/80">
+                  <li>
+                    · Since {SITE_STATS.foundedYear} (as of {SITE_STATS.asOfYear}), {SITE_STATS.cohorts} cohorts and {SITE_STATS.totalAlumni} scholars have joined the fellowship ({SITE_STATS.graduatedAlumni} graduated alumni).
+                  </li>
+                  <li>
+                    · Among graduated alumni, {SITE_STATS.outcomes.overseasStudyRate} pursue graduate study at Harvard, MIT, Stanford, Yale, Oxford, Cambridge, and peer institutions worldwide; {SITE_STATS.outcomes.domesticStudyRate} study at Peking, Tsinghua, Zhejiang, and Fudan Universities.
+                  </li>
+                  <li>
+                    · {SITE_STATS.outcomes.careerAndStartupRate} launch startups or leadership careers across academia, enterprise, and public service, including Rhodes and Fulbright Scholars.
+                  </li>
+                  <li>
+                    · Integrated training: seminars, international study tours, annual forums, civic initiatives, and lifelong mentorship.
+                  </li>
+                </ul>
+              </div>
+              <p className="mt-4 text-xs text-ink/55">
+                Statistics as of {SITE_STATS.asOfYear}; placement percentages are based on graduated alumni.
+              </p>
+            </Panel>
+          </div>
+        </Section>
+
+        <Section description="Typical annual cycle for Zhejiang University undergraduate selection." title="Annual Selection Cycle">
+          <div className="mx-auto max-w-2xl">
+            <div className="relative space-y-8">
+              <div className="absolute left-8 top-0 h-full w-0.5 bg-stone/60" />
+              {SELECTION_STEPS.map((step) => (
+                <div key={step.title} className="relative flex items-start gap-6 pl-4">
+                  <div className="z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-canvas">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex h-6 items-center">
+                      <p className="font-serif text-sm font-medium leading-none tracking-wide text-primary/90">
+                        {step.period}
+                      </p>
+                    </div>
+                    <h4 className="mt-1 font-serif text-lg font-semibold text-ink">{step.title}</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/75">{step.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        <Section title="Stay Connected">
+          <Panel className="border-primary/15 bg-gradient-to-r from-canvas-pure via-canvas-pure to-[#fbf7f2]">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-stone bg-canvas-pure shadow-sm">
+                <Image alt="Official WeChat QR Code" fill sizes="112px" src="/images/branding/wechat_code.jpg" />
+              </div>
+              <div>
+                <p className="font-serif text-lg font-semibold text-ink">
+                  Morningside Cultural China Scholars Program · Zhejiang University
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                  Scan our official WeChat QR code for current announcements, lectures, and annual forum updates from Hangzhou, China.
+                </p>
+              </div>
+            </div>
+          </Panel>
+        </Section>
+      </PageEnter>
+    </PageShell>
+  );
+}
