@@ -34,6 +34,23 @@ export default function EnglishCurriculumPage() {
           title="Curriculum & Experience"
         />
 
+        {/* Quick Section Anchors */}
+        <nav aria-label="Curriculum sections" className="mb-5 flex flex-wrap gap-2.5">
+          {[
+            { href: "#compulsory-modules", label: `Compulsory Modules (${COMPULSORY_MODULES.length})` },
+            { href: "#lecture-series", label: `Lecture Series (${SERIAL_LECTURES.length})` },
+            { href: "#practical-experience", label: `Practical Experience (${PRACTICAL_EXPERIENCES.length})` },
+          ].map((item) => (
+            <a
+              key={item.href}
+              className="rounded-full border border-stone bg-canvas-pure px-4 py-1.5 text-sm text-ink/80 shadow-sm transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         {/* Editorial Summary Card */}
         <section className="mb-4">
           <div className="relative overflow-hidden rounded-[28px] border border-primary/15 bg-[radial-gradient(circle_at_top_left,rgba(150,46,42,0.08),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(226,186,62,0.12),transparent_45%),linear-gradient(135deg,#ffffff_0%,#fbf7f1_100%)] px-6 py-8 shadow-[0_12px_36px_-24px_rgba(150,46,42,0.22)] sm:px-10 sm:py-10">
@@ -69,6 +86,7 @@ export default function EnglishCurriculumPage() {
         </section>
 
         {/* Eight Compulsory Modules */}
+        <div className="scroll-mt-28" id="compulsory-modules">
         <Section
           description="Eight core modules bridging Chinese intellectual traditions, comparative civilizations, leadership practice, and social inquiry."
           title="Compulsory Modules"
@@ -135,11 +153,13 @@ export default function EnglishCurriculumPage() {
             </Panel>
           </div>
         </Section>
+        </div>
 
         {/* Two Lecture Series */}
+        <div className="scroll-mt-28" id="lecture-series">
         <Section
           description="Two complementary lecture series broadening scholars’ cultural refinement and global perspective."
-          title="Serial Lectures"
+          title="Lecture Series"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {SERIAL_LECTURES.map((lecture) => (
@@ -160,8 +180,10 @@ export default function EnglishCurriculumPage() {
             ))}
           </div>
         </Section>
+        </div>
 
         {/* Nine Practical Experiences */}
+        <div className="scroll-mt-28" id="practical-experience">
         <Section
           description="Beyond the classroom, nine signature practical initiatives cultivate cross-cultural understanding, civic stewardship, and lifelong peer community."
           title="Practical Experience"
@@ -188,6 +210,7 @@ export default function EnglishCurriculumPage() {
             ))}
           </div>
         </Section>
+        </div>
       </PageEnter>
     </PageShell>
   );

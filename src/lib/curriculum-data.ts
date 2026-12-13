@@ -93,7 +93,7 @@ export const COMPULSORY_MODULES: CurriculumModule[] = [
     category: "compulsory",
     pillar: "leadership",
     titleZh: "社会行为研究",
-    titleEn: "Social Behaviors: Studies on Social Behaviors",
+    titleEn: "The Study of Social Behavior",
     detailZh: "从社会心理学与行为研究视角理解群体互动、文化心理与公共决策。",
     detailEn: "Interdisciplinary perspectives on human interaction, cultural psychology, and social dynamics.",
   },
@@ -189,11 +189,11 @@ export const PRACTICAL_EXPERIENCES: PracticalExperienceItem[] = [
   {
     id: "huangzhu-yitan",
     titleZh: "篁竹一谈",
-    titleEn: "Huangzhu Yitan (Affective Conversations by Bamboo)",
+    titleEn: "Huangzhu Yitan — Scholar-Led Bamboo Dialogues",
     descriptionZh:
       "由学员自主共建与维护的轻松对话平台。时间、地点与主题完全由学子自由发起，在松弛而真诚的交流中探讨彼此关切的公共议题与人生思考。",
     descriptionEn:
-      "This is a communicative platform constructed and maintained by scholars themselves. Huangzhu Yitan allows peers to enjoy relaxing exchanges and to share issues of particular interest with each other. The time, venue, and topic are flexible and decided entirely by scholars.",
+      "An informal peer-dialogue series organized and hosted entirely by scholars themselves. Flexible in time, venue, and theme, Huangzhu Yitan fosters candid conversations on public affairs, scholarship, and personal growth.",
   },
   {
     id: "world-cafe",

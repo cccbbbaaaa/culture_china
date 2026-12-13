@@ -46,9 +46,8 @@ export default async function AdmissionsPage() {
     },
     {
       title: "选拔面试 / Interview",
-      description: "3-5 月集中安排，短信/邮件通知，请保持联络畅通。",
+      description: "4 月至 5 月上旬集中安排，短信/邮件通知，请保持联络畅通。",
       period: "4 月 - 5 月上旬",
-
     },
     {
       title: "录取名单公示与入班 / Admission",

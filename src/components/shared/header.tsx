@@ -61,7 +61,7 @@ const enNavigation: NavItem[] = [
     children: [
       { name: "Mission & History", href: "/en/intro/mission" },
       { name: "Philosophy & Purpose", href: "/en/intro/purpose" },
-      { name: "Faculty & Mentors", href: "/en/intro/faculty" },
+      { name: "Our Mentors", href: "/en/intro/faculty" },
       { name: "In Memory of Prof. Zhou", href: "/en/intro/zhou" },
     ],
   },

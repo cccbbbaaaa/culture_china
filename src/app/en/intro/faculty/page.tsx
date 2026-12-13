@@ -33,7 +33,26 @@ export default function EnglishFacultyPage() {
           title="Our Mentors"
         />
 
+        {/* Quick Section Anchors */}
+        <nav aria-label="Mentor categories" className="mb-2 flex flex-wrap gap-2.5">
+          {[
+            { href: "#featured-mentors", label: `Featured Mentors (${FEATURED_MENTORS.length})` },
+            { href: "#distinguished-professors", label: `Distinguished Professors (${DISTINGUISHED_PROFESSORS.length})` },
+            { href: "#distinguished-guests", label: `Distinguished Guests (${DISTINGUISHED_GUESTS.length})` },
+            { href: "#special-remembrance", label: `Special Remembrance (${SPECIAL_REMEMBRANCE.length})` },
+          ].map((item) => (
+            <a
+              key={item.href}
+              className="rounded-full border border-stone bg-canvas-pure px-4 py-1.5 text-sm text-ink/80 shadow-sm transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         {/* Featured Mentors with Portraits */}
+        <div className="scroll-mt-28" id="featured-mentors">
         <Section
           description="Selected profiles of founding and core mentors. Click a name to view public biographical references."
           title="Featured Mentors"
@@ -75,8 +94,10 @@ export default function EnglishFacultyPage() {
             })}
           </div>
         </Section>
+        </div>
 
         {/* Group 1: Distinguished Professors */}
+        <div className="scroll-mt-28" id="distinguished-professors">
         <Section
           description={`${DISTINGUISHED_PROFESSORS.length} distinguished professors from leading universities and academies worldwide who have taught and mentored Cultural China scholars.`}
           title="Distinguished Professors"
@@ -93,8 +114,10 @@ export default function EnglishFacultyPage() {
             ))}
           </div>
         </Section>
+        </div>
 
         {/* Group 2: Distinguished Guests */}
+        <div className="scroll-mt-28" id="distinguished-guests">
         <Section
           description={`${DISTINGUISHED_GUESTS.length} eminent university presidents, Nobel laureates, statesmen, and global leaders who have engaged with Cultural China fellows.`}
           title="Distinguished Guests"
@@ -111,8 +134,10 @@ export default function EnglishFacultyPage() {
             ))}
           </div>
         </Section>
+        </div>
 
         {/* Group 3: Special Remembrance */}
+        <div className="scroll-mt-28" id="special-remembrance">
         <Section
           description="Remembering with deep gratitude the mentors and elders whose wisdom and generosity illuminated generations of Cultural China scholars."
           title="Special Remembrance"
@@ -154,6 +179,7 @@ export default function EnglishFacultyPage() {
             })}
           </div>
         </Section>
+        </div>
       </PageEnter>
     </PageShell>
   );

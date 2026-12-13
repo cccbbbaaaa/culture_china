@@ -85,7 +85,7 @@ export const Footer = () => {
                 </li>
                 <li>
                   <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/intro/faculty">
-                    Faculty & Mentors
+                    Our Mentors
                   </Link>
                 </li>
                 <li>

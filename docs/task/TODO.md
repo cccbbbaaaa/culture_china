@@ -187,6 +187,11 @@ git commit -m "<type>: <中文描述>"
   - [x] **英文 `/en/intro/faculty` 与 `/en/intro/mission` 全面对齐**：同步启用 70 人三分组完整名录（`Distinguished Professors` 33 / `Distinguished Guests` 30 / `Special Remembrance` 7 + 周老师专栏直链），使命页内化官方手册原文并新增 4 列学科背景分布；同步将全站 ISR 缓存周期提升至 3600s（1 小时）降低冷回源概率。
   - [x] **Wave 5B 推送部署与中英文双语线上终验**：已通过 Codex 对 `https://new.ccsper.com/` 中英 6 桌面页 + 2 移动页（11 张截图）全量核验通过，零溢出、零 404、无 Playfair 残留、双语互切闭环通过。
 
+**Wave 6（双语读者体验质检收口：全站公开页零动态容错 + 英文发布级审校 + 长页快捷导航，2026-12-13 已完成）**
+- [x] **全站公开资讯页全面转 ISR + 双语错误兜底**：新增 `src/app/error.tsx` 双语友好重试页与 `src/components/shared/resource-feed-client.tsx` 0ms 前端分页组件；将 `/activities`、`/activities/forum`、`/activities/visits`、`/activities/others`、`/curriculum`、`/curriculum/news`、`/alumni/stories` 共 7 个动态页面全部升级为 `revalidate = 3600` ISR + 查询异常兜底，彻底消除 `/activities` 跨洋查库超时报错。
+- [x] **英文版发布级审校与中英招生口径对齐**：明确英文去向统计以 `459` 已结业校友为分母并将罗德/富布莱特学者荣誉独立成句；修复英文首页与培养宗旨 3 处 JSX 漏空格与残留中文水印；修复中文招生面试时间线矛盾并将 `/en/admissions` 严格对齐中文表述；润色 `Lecture Series`、`The Study of Social Behavior`、`Huangzhu Yitan` 与郑宗义教授英文头衔。
+- [x] **长页面快捷导航与细节打磨**：为中英文 70 人师资页（按官方手册 P8–P11 三分组）和课程页补齐顶部平滑跳转锚点条；统一英文导航 `Our Mentors`；中文首页优化国际评价中英文姓名间距并修正「师资与社群 / Mentors & Community」副标；学员名录新增当届收录人数提示并收紧首屏留白；英文周老师纪念页明确标注中文外部档案入口。
+
 ---
 
 ### Task 0 — 本地工作区与分支收口（P0，继续开发前先清理）

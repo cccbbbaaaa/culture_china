@@ -34,6 +34,23 @@ export default function CurriculumOverviewPage() {
           title="课程介绍 / Curriculum Overview"
         />
 
+        {/* 页内快捷导航 */}
+        <nav aria-label="课程介绍快捷跳转" className="mb-5 flex flex-wrap gap-2.5">
+          {[
+            { href: "#compulsory-modules", label: `八大必修模块（${COMPULSORY_MODULES.length}）` },
+            { href: "#lecture-series", label: `两大系列讲座（${SERIAL_LECTURES.length}）` },
+            { href: "#practical-experience", label: `实践育人体系（${PRACTICAL_EXPERIENCES.length}）` },
+          ].map((item) => (
+            <a
+              key={item.href}
+              className="rounded-full border border-stone bg-canvas-pure px-4 py-1.5 text-sm text-ink/80 shadow-sm transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         {/* 总览引言卡 */}
         <section className="mb-4">
           <div className="relative overflow-hidden rounded-[28px] border border-primary/15 bg-[radial-gradient(circle_at_top_left,rgba(150,46,42,0.08),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(226,186,62,0.12),transparent_45%),linear-gradient(135deg,#ffffff_0%,#fbf7f1_100%)] px-6 py-8 shadow-[0_12px_36px_-24px_rgba(150,46,42,0.22)] sm:px-10 sm:py-10">
@@ -69,6 +86,7 @@ export default function CurriculumOverviewPage() {
         </section>
 
         {/* 八大必修模块 */}
+        <div className="scroll-mt-28" id="compulsory-modules">
         <Section
           description="贯通中西古典人文与当代领导力、社会分析，构筑文理兼修的知识底色。"
           title="八大必修模块 / Compulsory Modules"
@@ -139,11 +157,13 @@ export default function CurriculumOverviewPage() {
             </Panel>
           </div>
         </Section>
+        </div>
 
         {/* 两大系列讲座 */}
+        <div className="scroll-mt-28" id="lecture-series">
         <Section
           description="配合必修核心课程，邀请各领域名家开设人文礼仪与时代前沿系列讲座。"
-          title="两大系列讲座 / Serial Lectures"
+          title="两大系列讲座 / Lecture Series"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {SERIAL_LECTURES.map((lecture) => (
@@ -167,8 +187,10 @@ export default function CurriculumOverviewPage() {
             ))}
           </div>
         </Section>
+        </div>
 
         {/* 九大实践育人体系 */}
+        <div className="scroll-mt-28" id="practical-experience">
         <Section
           description="从海内外访学、年度论坛到公益实践与经典会读，让思想在真实世界中落地生根。"
           title="实践育人体系 / Practical Experience"
@@ -198,6 +220,7 @@ export default function CurriculumOverviewPage() {
             ))}
           </div>
         </Section>
+        </div>
       </PageEnter>
     </PageShell>
   );

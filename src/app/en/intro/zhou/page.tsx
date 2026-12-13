@@ -71,7 +71,7 @@ export default function EnglishZhouColumnPage() {
               <div className="mt-5">
                 <Button asChild variant="outline">
                   <Link className="inline-flex items-center gap-1.5" href="https://zhoushengchun.life/docs/papers/" rel="noreferrer" target="_blank">
-                    <span>Visit Archive</span>
+                    <span>Read Collected Papers (Chinese)</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </Link>
                 </Button>
@@ -88,7 +88,7 @@ export default function EnglishZhouColumnPage() {
               <div className="mt-5">
                 <Button asChild variant="outline">
                   <Link className="inline-flex items-center gap-1.5" href="https://zhoushengchun.life/docs/videos/" rel="noreferrer" target="_blank">
-                    <span>Visit Archive</span>
+                    <span>Watch Lectures & Photos (Chinese)</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </Link>
                 </Button>
@@ -105,7 +105,7 @@ export default function EnglishZhouColumnPage() {
               <div className="mt-5">
                 <Button asChild variant="outline">
                   <Link className="inline-flex items-center gap-1.5" href="https://zhoushengchun.life/posts/" rel="noreferrer" target="_blank">
-                    <span>Read Tributes</span>
+                    <span>Read Alumni Tributes (Chinese)</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </Link>
                 </Button>

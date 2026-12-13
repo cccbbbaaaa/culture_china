@@ -32,7 +32,26 @@ export default function IntroFacultyPage() {
           title="师资嘉宾 / Our Mentors"
         />
 
+        {/* 分组快捷跳转 */}
+        <nav aria-label="师资分组快捷导航" className="mb-2 flex flex-wrap gap-2.5">
+          {[
+            { href: "#featured-mentors", label: `导师风采（${FEATURED_MENTORS.length}）` },
+            { href: "#distinguished-professors", label: `特聘授课教授（${DISTINGUISHED_PROFESSORS.length}）` },
+            { href: "#distinguished-guests", label: `特邀嘉宾（${DISTINGUISHED_GUESTS.length}）` },
+            { href: "#special-remembrance", label: `特别缅怀（${SPECIAL_REMEMBRANCE.length}）` },
+          ].map((item) => (
+            <a
+              key={item.href}
+              className="rounded-full border border-stone bg-canvas-pure px-4 py-1.5 text-sm text-ink/80 shadow-sm transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         {/* 精选有照导师 */}
+        <div className="scroll-mt-28" id="featured-mentors">
         <Section
           description="部分常驻与代表性授课导师简介，点击姓名可查阅公开资料。"
           title="导师风采 / Featured Mentors"
@@ -71,8 +90,10 @@ export default function IntroFacultyPage() {
             ))}
           </div>
         </Section>
+        </div>
 
         {/* 第一组：特聘授课教授 */}
+        <div className="scroll-mt-28" id="distinguished-professors">
         <Section
           description={`来自海内外知名高校与研究机构的 ${DISTINGUISHED_PROFESSORS.length} 位特聘授课教授（按英文姓氏字母排序）。`}
           title="特聘授课教授 / Distinguished Professors"
@@ -89,8 +110,10 @@ export default function IntroFacultyPage() {
             ))}
           </div>
         </Section>
+        </div>
 
         {/* 第二组：特邀嘉宾 */}
+        <div className="scroll-mt-28" id="distinguished-guests">
         <Section
           description={`曾受邀为文化中国学子授课、对话或交流的 ${DISTINGUISHED_GUESTS.length} 位海内外各界特邀嘉宾。`}
           title="特邀嘉宾 / Distinguished Guests"
@@ -107,8 +130,10 @@ export default function IntroFacultyPage() {
             ))}
           </div>
         </Section>
+        </div>
 
         {/* 第三组：特别缅怀 */}
+        <div className="scroll-mt-28" id="special-remembrance">
         <Section
           description="深切缅怀曾以学识、德望与热忱滋养文化中国学子的前辈师长。"
           title="特别缅怀 / Special Remembrance"
@@ -150,6 +175,7 @@ export default function IntroFacultyPage() {
             })}
           </div>
         </Section>
+        </div>
       </PageEnter>
     </PageShell>
   );

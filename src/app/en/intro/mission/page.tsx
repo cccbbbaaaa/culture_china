@@ -44,17 +44,17 @@ const careerPaths = [
   {
     label: "International Graduate Study",
     value: SITE_STATS.outcomes.overseasStudyRate,
-    description: "Harvard, MIT, Oxford, Cambridge, Stanford, Yale, and peer global institutions",
+    description: "Overseas universities including Harvard, MIT, Oxford, Cambridge, Stanford, and Yale",
   },
   {
     label: "Domestic Graduate Study",
     value: SITE_STATS.outcomes.domesticStudyRate,
-    description: "Tsinghua, Peking, Zhejiang, Fudan, Chinese Academy of Sciences, and leading universities",
+    description: "Leading institutions in mainland China including Tsinghua, Peking, Zhejiang, Fudan, and CAS",
   },
   {
     label: "Start-ups & Leadership Careers",
     value: SITE_STATS.outcomes.careerAndStartupRate,
-    description: "Rhodes & Fulbright Scholars, founders, senior executives, university faculty, and civic leaders",
+    description: "Entrepreneurs, senior executives, university faculty, and public-interest leaders",
   },
 ];
 
@@ -173,7 +173,7 @@ export default function EnglishMissionPage() {
               ))}
             </div>
             <p className="mt-4 text-center text-xs text-ink/55">
-              Statistics as of {SITE_STATS.asOfYear}; placement percentages are based on graduated alumni.
+              Statistics as of {SITE_STATS.asOfYear}; placement percentages are calculated among the {SITE_STATS.graduatedAlumni} graduated alumni. Across cohorts, alumni also include Rhodes Scholars, Fulbright Scholars, university faculty, and founders of public-benefit organizations.
             </p>
           </div>
 

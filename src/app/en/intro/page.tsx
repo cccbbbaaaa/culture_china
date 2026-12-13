@@ -22,7 +22,7 @@ export default function EnglishIntroPage() {
             { label: "Home", href: "/en" },
             { label: "About", href: "/en/intro" },
           ]}
-          subtitle="A non-credit, interdisciplinary undergraduate honors fellowship at Zhejiang University cultivating future leaders grounded in Chinese culture and equipped with a global horizon."
+          subtitle="A non-credit, interdisciplinary undergraduate honors fellowship at Zhejiang University cultivating future leaders grounded in Chinese culture and prepared to engage with the wider world."
           title="About the Program"
         />
 
@@ -165,7 +165,7 @@ export default function EnglishIntroPage() {
                   · As of {SITE_STATS.asOfYear}, {SITE_STATS.cohorts} cohorts and {SITE_STATS.totalAlumni} scholars have been trained ({SITE_STATS.graduatedAlumni} graduated alumni).
                 </li>
                 <li>
-                  · Among graduated alumni, {SITE_STATS.outcomes.overseasStudyRate} pursue advanced degrees at Harvard, MIT, Oxford, Cambridge, and leading global universities; {SITE_STATS.outcomes.domesticStudyRate} continue graduate study at Peking, Tsinghua, Zhejiang, and Fudan Universities; {SITE_STATS.outcomes.careerAndStartupRate} launch ventures or enter leadership careers.
+                  · Of the {SITE_STATS.graduatedAlumni} graduated alumni, {SITE_STATS.outcomes.overseasStudyRate} pursued graduate study abroad—including at Harvard, MIT, Oxford, Cambridge, Stanford, and Yale—{SITE_STATS.outcomes.domesticStudyRate} continued at leading Chinese universities such as Peking, Tsinghua, Zhejiang, and Fudan, and {SITE_STATS.outcomes.careerAndStartupRate} founded start-ups or entered leadership careers.
                 </li>
                 <li>· Alumni include Rhodes Scholars, Fulbright Scholars, university faculty, entrepreneurs, and public-interest leaders.</li>
               </ul>

@@ -32,14 +32,14 @@ export default function EnglishPurposePage() {
               <div className="border-l-[3px] border-primary pl-5 sm:pl-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary/65">Program Purpose</p>
                 <p className="mt-3 max-w-3xl font-serif text-xl font-medium leading-relaxed text-ink sm:text-2xl sm:leading-relaxed">
-                  The Morningside Cultural China Scholars Program is dedicated to cultivating future leaders grounded in the spirit of Chinese culture and equipped with a global horizon.
+                  The Morningside Cultural China Scholars Program is dedicated to cultivating future leaders grounded in the spirit of Chinese culture and prepared to engage with the wider world.
                 </p>
               </div>
               <span
                 aria-hidden="true"
-                className="hidden shrink-0 select-none font-serif text-sm tracking-[0.65em] text-primary/25 [writing-mode:vertical-rl] md:inline-flex"
+                className="hidden shrink-0 select-none text-[11px] font-semibold uppercase tracking-[0.3em] text-primary/35 md:inline-flex"
               >
-                视域·情感·观点
+                Horizon · Empathy · Perspective
               </span>
             </div>
           </div>
@@ -63,8 +63,8 @@ export default function EnglishPurposePage() {
                     &ldquo;To ordain conscience for Heaven and Earth, to secure life and fortune for the people, to continue lost teachings for past sages, and to establish peace for all future generations.&rdquo;
                   </p>
                   <p>
-                    Structured around the pedagogical arc of
-                    <span className="mx-1 font-serif font-semibold text-primary underline decoration-primary/30 underline-offset-4">
+                    Structured around the pedagogical arc of{" "}
+                    <span className="font-serif font-semibold text-primary underline decoration-primary/30 underline-offset-4">
                       Cognition · Experience · Reflection · Action
                     </span>
                     , Cultural China invites leading scholars and practitioners from China and abroad to mentor students across interdisciplinary seminars, field visits, and civic initiatives.

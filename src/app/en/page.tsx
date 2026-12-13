@@ -201,9 +201,9 @@ export default function EnglishHomePage() {
 
                 <blockquote className="font-serif text-base leading-relaxed text-ink/90 sm:text-[1.05rem]">
                   <span aria-hidden="true" className="mr-1.5 text-3xl leading-none text-primary/30">“</span>
-                  Such an era calls for more than technically skilled professionals. Even more crucial is cultivating young people with a deep
-                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">sense of social responsibility</span>,
-                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">historical awareness</span>, and outstanding leadership driven by higher ideals.
+                  Such an era calls for more than technically skilled professionals. Even more crucial is cultivating young people with a deep{" "}
+                  <span className="border-b border-primary/30 pb-0.5 text-primary">sense of social responsibility</span>,{" "}
+                  <span className="border-b border-primary/30 pb-0.5 text-primary">historical awareness</span>, and outstanding leadership driven by higher ideals.
                   <span aria-hidden="true" className="ml-1.5 text-3xl leading-none text-primary/30">”</span>
                 </blockquote>
 
@@ -306,7 +306,7 @@ export default function EnglishHomePage() {
                     </div>
                   </dl>
                   <p className="mt-6 text-sm leading-relaxed text-ink/75 sm:text-base">
-                    As of {SITE_STATS.asOfYear}, {SITE_STATS.totalAlumni} scholars across {SITE_STATS.cohorts} cohorts ({SITE_STATS.graduatedAlumni} graduated alumni) have joined the fellowship—with {SITE_STATS.outcomes.overseasStudyRate} pursuing advanced studies at Harvard, MIT, Oxford, Cambridge, Stanford, and Yale, and {SITE_STATS.outcomes.domesticStudyRate} at leading Chinese institutions.
+                    As of {SITE_STATS.asOfYear}, {SITE_STATS.totalAlumni} scholars across {SITE_STATS.cohorts} cohorts have joined the fellowship. Of the {SITE_STATS.graduatedAlumni} alumni who have completed the program, {SITE_STATS.outcomes.overseasStudyRate} pursued graduate study abroad—including at Harvard, MIT, Oxford, Cambridge, Stanford, and Yale—and {SITE_STATS.outcomes.domesticStudyRate} continued at leading universities in mainland China.
                   </p>
                 </div>
                 <div className="mt-8">

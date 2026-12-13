@@ -317,7 +317,7 @@ export default async function HomePage() {
             </Suspense>
           </Section>
 
-          <Section title="校友与师资 / Alumni & Community">
+          <Section title="师资与社群 / Mentors & Community">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <Panel className="lg:col-span-2 hover:-translate-y-1 hover:shadow-xl">
                 <h3 className="text-xl font-serif font-semibold text-ink">师资墙</h3>
@@ -414,9 +414,9 @@ export default async function HomePage() {
                       </span>
                     </blockquote>
                     <div className="mt-6 border-t border-primary/10 pt-4">
-                      <p className="font-serif text-base font-semibold text-primary">
-                        {item.authorZh}
-                        <span className="ml-2 font-sans text-xs font-normal tracking-wide text-ink/50">
+                      <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 font-serif text-base font-semibold text-primary">
+                        <span>{item.authorZh}</span>
+                        <span className="font-sans text-xs font-normal tracking-wide text-ink/50">
                           {item.authorEn}
                         </span>
                       </p>
@@ -442,9 +442,9 @@ export default async function HomePage() {
                       </span>
                     </blockquote>
                     <div className="mt-6 border-t border-stone/60 pt-4">
-                      <p className="font-serif text-base font-semibold text-primary">
-                        {item.authorZh}
-                        <span className="ml-2 font-sans text-xs font-normal tracking-wide text-ink/50">
+                      <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 font-serif text-base font-semibold text-primary">
+                        <span>{item.authorZh}</span>
+                        <span className="font-sans text-xs font-normal tracking-wide text-ink/50">
                           {item.authorEn}
                         </span>
                       </p>

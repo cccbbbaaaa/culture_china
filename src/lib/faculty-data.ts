@@ -120,7 +120,7 @@ export const DISTINGUISHED_PROFESSORS: FacultyDirectoryEntry[] = [
     name: "郑宗义",
     nameEn: "Chung-yi Cheng",
     title: "香港中文大学哲学系教授、文学硕士课程主任",
-    titleEn: "Professor at and Director of MA programme of Department of Philosophy, The Chinese University of Hong Kong",
+    titleEn: "Professor of Philosophy and Director of the MA Programme, The Chinese University of Hong Kong",
   },
   {
     name: "郑洪",

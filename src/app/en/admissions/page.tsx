@@ -23,25 +23,25 @@ const SELECTION_STEPS: TimelineStep[] = [
   {
     title: "Annual Call for Applications",
     description:
-      "Open to undergraduates across all colleges at Zhejiang University; official schedules and guidelines are announced each spring.",
+      "Open to undergraduates across all colleges at Zhejiang University; official timelines and application links are announced each spring via our official WeChat channel.",
     period: "March",
   },
   {
     title: "Information Sessions & Application",
     description:
-      "Prospective applicants attend faculty and alumni dialogues before submitting written essays and academic portfolios.",
+      "Prospective applicants attend program information sessions and submit the official application form following the annual announcement.",
     period: "March – April",
   },
   {
-    title: "Panel Interviews",
+    title: "Selection Interviews",
     description:
-      "Shortlisted candidates meet with faculty mentors and senior alumni in multi-perspective interviews assessing intellectual curiosity, empathy, and leadership potential.",
+      "Interviews are arranged between April and early May; shortlisted candidates are notified by SMS or email.",
     period: "April – Early May",
   },
   {
-    title: "Cohort Induction & Fellowship",
+    title: "Admission & Cohort Induction",
     description:
-      "Approximately 30 selected fellows form the new cohort and begin two years of seminars, study tours, annual forums, and individualized mentorship.",
+      "Approximately 30 selected fellows form the new cohort for a two-year core fellowship (one year for senior-year entrants), combining courses, study tours, forums, and mentorship.",
     period: "May – June",
   },
 ];
@@ -83,16 +83,16 @@ export default function EnglishAdmissionsPage() {
                 <h3 className="font-serif text-xl font-semibold text-primary">Alumni Outcomes</h3>
                 <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-ink/80">
                   <li>
-                    · Since {SITE_STATS.foundedYear} (as of {SITE_STATS.asOfYear}), {SITE_STATS.cohorts} cohorts and {SITE_STATS.totalAlumni} scholars have joined the fellowship ({SITE_STATS.graduatedAlumni} graduated alumni).
+                    · Since {SITE_STATS.foundedYear} (as of {SITE_STATS.asOfYear}), {SITE_STATS.cohorts} cohorts and {SITE_STATS.totalAlumni} scholars have joined the fellowship, with {SITE_STATS.graduatedAlumni} graduated alumni.
                   </li>
                   <li>
-                    · Among graduated alumni, {SITE_STATS.outcomes.overseasStudyRate} pursue graduate study at Harvard, MIT, Stanford, Yale, Oxford, Cambridge, and peer institutions worldwide; {SITE_STATS.outcomes.domesticStudyRate} study at Peking, Tsinghua, Zhejiang, and Fudan Universities.
+                    · Of the {SITE_STATS.graduatedAlumni} graduated alumni, {SITE_STATS.outcomes.overseasStudyRate} pursued graduate study abroad—including at Harvard, MIT, Stanford, Yale, Oxford, and Cambridge—and {SITE_STATS.outcomes.domesticStudyRate} continued at leading Chinese universities such as Peking, Tsinghua, and Zhejiang.
                   </li>
                   <li>
-                    · {SITE_STATS.outcomes.careerAndStartupRate} launch startups or leadership careers across academia, enterprise, and public service, including Rhodes and Fulbright Scholars.
+                    · {SITE_STATS.outcomes.careerAndStartupRate} founded start-ups or entered leadership careers across academia, enterprise, and public service.
                   </li>
                   <li>
-                    · Integrated training: seminars, international study tours, annual forums, civic initiatives, and lifelong mentorship.
+                    · Distinguished alumni include Rhodes Scholars, Fulbright Scholars, university faculty, entrepreneurs, and public-interest founders.
                   </li>
                 </ul>
               </div>

@@ -79,40 +79,49 @@ export const AlumniDirectoryClient = ({
 
   return (
     <>
-      <div className="space-y-2">
-        <label className="text-sm font-medium text-ink/70" htmlFor="cohort-select">
-          {isEn ? "Select Cohort" : "选择期数 / Select cohort"}
-        </label>
-        <div className="relative w-full max-w-xs">
-          <select
-            className="w-full appearance-none rounded-xl border border-stone bg-canvas-pure px-4 py-2 text-sm text-ink shadow-sm transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-            id="cohort-select"
-            onChange={(event) => {
-              const value = Number.parseInt(event.target.value, 10);
-              if (!Number.isNaN(value)) {
-                handleCohortChange(value);
-              }
-            }}
-            value={selectedCohort ?? ""}
-          >
-            {selectedCohort === null ? (
-              <option value="">{isEn ? "Select a cohort" : "选择期数"}</option>
-            ) : null}
-            {data.cohorts.map((cohort) => (
-              <option key={cohort} value={cohort}>
-                {isEn ? `Cohort ${cohort}` : `第 ${cohort} 期`}
-              </option>
-            ))}
-          </select>
-          <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-ink/50">
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <label className="text-sm font-medium text-ink/70" htmlFor="cohort-select">
+            {isEn ? "Select Cohort" : "选择期数 / Select cohort"}
+          </label>
+          <div className="relative w-full sm:w-64">
+            <select
+              className="w-full appearance-none rounded-xl border border-stone bg-canvas-pure px-4 py-2 text-sm text-ink shadow-sm transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              id="cohort-select"
+              onChange={(event) => {
+                const value = Number.parseInt(event.target.value, 10);
+                if (!Number.isNaN(value)) {
+                  handleCohortChange(value);
+                }
+              }}
+              value={selectedCohort ?? ""}
+            >
+              {selectedCohort === null ? (
+                <option value="">{isEn ? "Select a cohort" : "选择期数"}</option>
+              ) : null}
+              {data.cohorts.map((cohort) => (
+                <option key={cohort} value={cohort}>
+                  {isEn ? `Cohort ${cohort}` : `第 ${cohort} 期`}
+                </option>
+              ))}
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-ink/50">
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
           </div>
         </div>
+        {selectedCohort !== null ? (
+          <p className="text-xs text-ink/55 sm:text-sm">
+            {isEn
+              ? `${totalCount} scholar ${totalCount === 1 ? "profile" : "profiles"} with English bio in Cohort ${selectedCohort}`
+              : `第 ${selectedCohort} 期共收录 ${totalCount} 位学员`}
+          </p>
+        ) : null}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-4 sm:mt-6">
         {selectedCohort === null ? (
           <div className="rounded-xl border border-stone/60 bg-canvas-pure p-6 text-sm text-ink/70">
             {isEn ? "No scholar profiles available yet." : "暂无学员资料"}

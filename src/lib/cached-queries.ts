@@ -198,6 +198,75 @@ export const getCachedResourcesByExactType = (typeValue: string, page: number, p
   return runner();
 };
 
+export interface CachedResourceItem {
+  title: string;
+  summary: string | null;
+  url: string;
+  type: string;
+  publishedAt: string | null;
+}
+
+export const getCachedAllResourcesBySection = (
+  section: "activities" | "curriculum" | "admissions" | "stories"
+) => {
+  const types = getTypesBySection(section);
+
+  const runner = unstable_cache(
+    async (): Promise<CachedResourceItem[]> => {
+      if (types.length === 0) return [];
+      const rows = await db
+        .select({
+          title: externalResources.title,
+          summary: externalResources.summary,
+          url: externalResources.url,
+          type: externalResources.type,
+          publishedAt: externalResources.publishedAt,
+        })
+        .from(externalResources)
+        .where(inArray(externalResources.type, types))
+        .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
+        .limit(200);
+
+      return rows.map((item) => ({
+        ...item,
+        publishedAt: item.publishedAt ? item.publishedAt.toISOString() : null,
+      }));
+    },
+    [`public:resources:all:section:${section}`],
+    { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [CACHE_TAGS.RESOURCES] }
+  );
+
+  return runner();
+};
+
+export const getCachedAllResourcesByExactType = (typeValue: string) => {
+  const runner = unstable_cache(
+    async (): Promise<CachedResourceItem[]> => {
+      const rows = await db
+        .select({
+          title: externalResources.title,
+          summary: externalResources.summary,
+          url: externalResources.url,
+          type: externalResources.type,
+          publishedAt: externalResources.publishedAt,
+        })
+        .from(externalResources)
+        .where(eq(externalResources.type, typeValue))
+        .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
+        .limit(200);
+
+      return rows.map((item) => ({
+        ...item,
+        publishedAt: item.publishedAt ? item.publishedAt.toISOString() : null,
+      }));
+    },
+    [`public:resources:all:type:${typeValue}`],
+    { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [CACHE_TAGS.RESOURCES] }
+  );
+
+  return runner();
+};
+
 /**
  * 5. 学员届次列表（缓存 300s）
  */
