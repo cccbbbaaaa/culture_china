@@ -24,7 +24,7 @@ interface TimelineStep {
   note?: string;
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const formatDate = (value: Date | string | null) => {
   if (!value) return "日期待定";

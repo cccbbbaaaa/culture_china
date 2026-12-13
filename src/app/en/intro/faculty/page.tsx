@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
-import { FEATURED_MENTORS, MORE_MENTORS_AND_GUESTS } from "@/lib/faculty-data";
+import {
+  DISTINGUISHED_GUESTS,
+  DISTINGUISHED_PROFESSORS,
+  FEATURED_MENTORS,
+  SPECIAL_REMEMBRANCE,
+} from "@/lib/faculty-data";
 
 export const metadata: Metadata = {
-  title: "Faculty & Mentors",
-  description: "Distinguished scholars, industry leaders, and international guest speakers teaching and mentoring Cultural China scholars.",
+  title: "Our Mentors",
+  description:
+    "Distinguished professors, international guests, and remembered mentors of the Zhejiang University Morningside Cultural China Scholars Program.",
 };
 
 export default function EnglishFacultyPage() {
@@ -21,18 +27,22 @@ export default function EnglishFacultyPage() {
           breadcrumbs={[
             { label: "Home", href: "/en" },
             { label: "About", href: "/en/intro" },
-            { label: "Faculty & Mentors", href: "/en/intro/faculty" },
+            { label: "Our Mentors", href: "/en/intro/faculty" },
           ]}
-          subtitle="Distinguished scholars and leaders from academia and industry guiding Cultural China fellows."
-          title="Faculty & Mentors"
+          subtitle="Most mentors in the Program are distinguished scholars, university presidents, and leaders recruited from top-ranked institutions around the world."
+          title="Our Mentors"
         />
 
-        <Section description="Selected mentor profiles." title="Featured Mentors">
+        {/* Featured Mentors with Portraits */}
+        <Section
+          description="Selected profiles of founding and core mentors. Click a name to view public biographical references."
+          title="Featured Mentors"
+        >
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURED_MENTORS.map((mentor) => {
               const profileUrl = mentor.urlEn ?? mentor.url;
               return (
-                <Panel key={mentor.name} className="flex h-full flex-col">
+                <Panel key={mentor.nameEn} className="flex h-full flex-col">
                   <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-stone/15">
                     <Image
                       alt={mentor.nameEn}
@@ -66,15 +76,34 @@ export default function EnglishFacultyPage() {
           </div>
         </Section>
 
+        {/* Group 1: Distinguished Professors */}
         <Section
-          description="An expanding roster of international academics and societal leaders who have taught seminars and led dialogues with Cultural China scholars."
-          title="More Mentors & Guest Speakers"
+          description={`${DISTINGUISHED_PROFESSORS.length} distinguished professors from leading universities and academies worldwide who have taught and mentored Cultural China scholars.`}
+          title="Distinguished Professors"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {MORE_MENTORS_AND_GUESTS.map((guest) => (
+            {DISTINGUISHED_PROFESSORS.map((prof) => (
               <div
-                key={guest.name}
-                className="rounded-2xl border border-stone/60 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                key={prof.nameEn}
+                className="rounded-2xl border border-stone/65 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+              >
+                <p className="font-serif text-lg font-semibold text-ink">{prof.nameEn}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">{prof.titleEn}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* Group 2: Distinguished Guests */}
+        <Section
+          description={`${DISTINGUISHED_GUESTS.length} eminent university presidents, Nobel laureates, statesmen, and global leaders who have engaged with Cultural China fellows.`}
+          title="Distinguished Guests"
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DISTINGUISHED_GUESTS.map((guest) => (
+              <div
+                key={guest.nameEn}
+                className="rounded-2xl border border-stone/65 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
               >
                 <p className="font-serif text-lg font-semibold text-ink">{guest.nameEn}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">{guest.titleEn}</p>
@@ -83,11 +112,48 @@ export default function EnglishFacultyPage() {
           </div>
         </Section>
 
-        <Panel className="mt-8">
-          <p className="text-sm leading-relaxed text-ink/70">
-            Additional faculty and guest speaker profiles are continuously updated as new cohorts and seminars unfold.
-          </p>
-        </Panel>
+        {/* Group 3: Special Remembrance */}
+        <Section
+          description="Remembering with deep gratitude the mentors and elders whose wisdom and generosity illuminated generations of Cultural China scholars."
+          title="Special Remembrance"
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SPECIAL_REMEMBRANCE.map((person) => {
+              const isProfZhou = person.nameEn === "Shengchun Zhou";
+
+              if (isProfZhou) {
+                return (
+                  <Link
+                    key={person.nameEn}
+                    className="group flex flex-col justify-between rounded-2xl border border-primary/20 bg-gradient-to-br from-canvas-pure to-[#fbf7f2] p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                    href="/en/intro/zhou"
+                  >
+                    <div>
+                      <p className="font-serif text-lg font-semibold text-ink transition-colors group-hover:text-primary">
+                        {person.nameEn}
+                      </p>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/70">{person.titleEn}</p>
+                    </div>
+                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+                      <span>Read Tribute to Prof. Zhou</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </p>
+                  </Link>
+                );
+              }
+
+              return (
+                <div
+                  key={person.nameEn}
+                  className="rounded-2xl border border-stone/70 bg-gradient-to-br from-canvas-pure to-stone/10 p-5 shadow-sm"
+                >
+                  <p className="font-serif text-lg font-semibold text-ink">{person.nameEn}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/70">{person.titleEn}</p>
+                </div>
+              );
+            })}
+          </div>
+        </Section>
       </PageEnter>
     </PageShell>
   );

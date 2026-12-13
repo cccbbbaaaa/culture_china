@@ -15,7 +15,7 @@ import { PROGRAM_PRAISE } from "@/lib/program-praise";
 import { getResourceTypeLabel } from "@/lib/resource-types";
 import { SITE_STATS } from "@/lib/site-stats";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const FALLBACK_SLIDES: HeroSlide[] = [
   {

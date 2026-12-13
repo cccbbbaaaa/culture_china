@@ -9,8 +9,9 @@ import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "In Memory of Prof. Zhou Shengchun",
-  description: "Honoring Prof. Zhou Shengchun (1947–2023), co-founder and longtime Faculty Chair of the Morningside Cultural China Scholars Program.",
+  title: "In Memory of Prof. Shengchun Zhou",
+  description:
+    "Honoring Prof. Shengchun Zhou (1947–2023), co-founder and Lifetime Professor Emeritus of the Morningside Cultural China Scholars Program.",
 };
 
 export default function EnglishZhouColumnPage() {
@@ -21,10 +22,10 @@ export default function EnglishZhouColumnPage() {
           breadcrumbs={[
             { label: "Home", href: "/en" },
             { label: "About", href: "/en/intro" },
-            { label: "Prof. Zhou Shengchun", href: "/en/intro/zhou" },
+            { label: "Prof. Shengchun Zhou", href: "/en/intro/zhou" },
           ]}
-          subtitle="Honoring Prof. Zhou Shengchun — Co-Founder and Eternal Guiding Light of Cultural China."
-          title="In Memory of Prof. Zhou Shengchun"
+          subtitle="Honoring Prof. Shengchun Zhou — Co-Founder and Lifetime Professor Emeritus of the Morningside Cultural China Scholars Program."
+          title="In Memory of Prof. Shengchun Zhou"
         />
 
         <Section title="Biography">
@@ -33,7 +34,7 @@ export default function EnglishZhouColumnPage() {
               <div className="md:col-span-1">
                 <div className="overflow-hidden rounded-2xl border border-stone/70 bg-stone/15 shadow-sm">
                   <Image
-                    alt="Prof. Zhou Shengchun"
+                    alt="Prof. Shengchun Zhou"
                     className="h-auto w-full object-cover"
                     height={800}
                     src="/images/people/zhou/zhou.jpeg"
@@ -44,7 +45,7 @@ export default function EnglishZhouColumnPage() {
               <div className="md:col-span-2">
                 <div className="space-y-4 font-serif text-base leading-8 text-ink/85">
                   <p>
-                    Born in Suzhou on August 29, 1947, Prof. Zhou Shengchun earned his PhD in History from Peking University in 1986 before dedicating his scholarly and teaching career to Zhejiang University. Over the decades, he served across the Department of Philosophy, the School of Economics, and the School of Public Affairs, and played a pivotal founding role in both the Research Center for Confucian Entrepreneurs and East Asian Civilization and the Zhejiang University Morningside Cultural China Scholars Program.
+                    Born in Suzhou on August 29, 1947, Prof. Shengchun Zhou earned his PhD in History from Peking University in 1986 before dedicating his scholarly and teaching career to Zhejiang University. Over the decades, he served across the Department of Philosophy, the School of Economics, and the School of Public Affairs, and played a pivotal founding role in both the Research Center for Confucian Entrepreneurs and East Asian Civilization and the Zhejiang University Morningside Cultural China Scholars Program.
                   </p>
                   <p>
                     A prolific historian and classical scholar, Prof. Zhou authored and edited more than ten major works—including critical editions and commentaries on <em>Wu Yue Chunqiu</em>, the <em>Laozi</em>, and the <em>Mencius</em>—alongside over fifty influential academic papers on Song-dynasty economic history, silk-manuscript Daoist texts, historical gazetteers, and Confucian intellectual history.
@@ -64,7 +65,7 @@ export default function EnglishZhouColumnPage() {
               <div>
                 <h3 className="font-serif text-lg font-semibold text-ink">Collected Papers</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">
-                  Selected academic papers and classical commentaries by Prof. Zhou Shengchun.
+                  Selected academic papers and classical commentaries by Prof. Shengchun Zhou.
                 </p>
               </div>
               <div className="mt-5">

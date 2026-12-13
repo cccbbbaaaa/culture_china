@@ -536,11 +536,3 @@ export const SPECIAL_REMEMBRANCE: FacultyDirectoryEntry[] = [
     titleEn: "4th Baron Rothschild",
   },
 ];
-
-/**
- * 兼容旧引用的过渡导出（供英文师资页在 Wave 5B 切换前无报错编译）
- */
-export const MORE_MENTORS_AND_GUESTS: FacultyDirectoryEntry[] = [
-  ...DISTINGUISHED_PROFESSORS,
-  ...DISTINGUISHED_GUESTS,
-];

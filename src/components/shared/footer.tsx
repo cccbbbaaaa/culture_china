@@ -79,6 +79,11 @@ export const Footer = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/curriculum">
+                    Curriculum & Experience
+                  </Link>
+                </li>
+                <li>
                   <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/intro/faculty">
                     Faculty & Mentors
                   </Link>

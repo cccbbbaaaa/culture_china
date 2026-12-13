@@ -6,7 +6,7 @@ import { EnLangSync } from "@/components/shared/en-lang-sync";
 export const metadata: Metadata = {
   title: {
     default: "Morningside Cultural China Scholars Program | Zhejiang University",
-    template: "%s | Cultural China · ZJU",
+    template: "%s | Morningside Cultural China · ZJU",
   },
   description:
     "Founded in 2008 at Zhejiang University, the Morningside Cultural China Scholars Program cultivates future leaders grounded in Chinese humanistic culture and equipped with a global horizon.",

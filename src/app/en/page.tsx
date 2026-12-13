@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { ChevronDown } from "lucide-react";
+
 import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
 import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
 import { FEATURED_MENTORS } from "@/lib/faculty-data";
+import { PROGRAM_PRAISE } from "@/lib/program-praise";
 import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
@@ -46,36 +49,36 @@ const ENGLISH_SLIDES: HeroSlide[] = [
 const PROGRAM_PILLARS = [
   {
     id: "01",
-    title: "Selective Cohort & Mentorship",
-    description: `Approximately ${SITE_STATS.annualIntakeApprox} undergraduates are selected university-wide each year for a non-credit, seminar-based fellowship with lifelong faculty mentorship.`,
+    title: "Small-Class Mentorship",
+    description: `Thirty outstanding undergraduates are selected university-wide each year for a two-year interdisciplinary honors fellowship with lifelong faculty mentorship.`,
   },
   {
     id: "02",
     title: "Lifelong Global Community",
-    description: "Through classical reading groups, annual forums, international study tours, and civic initiatives, scholars forge enduring intellectual bonds across generations.",
+    description: "Through ten interdisciplinary modules, international study visits, annual forums, and civic initiatives, scholars forge enduring intellectual bonds worldwide.",
   },
 ] as const;
 
 const HIGHLIGHT_CARDS = [
   {
     title: "Mission & Heritage",
-    summary: "“To ordain conscience for Heaven and Earth, and establish peace for all future generations.”",
-    support: "Grounded in Chinese humanistic spirit, cultivating leaders of moral conviction and civic responsibility.",
+    summary: "“Dedicated to serving both China and humanity as a whole.”",
+    support: "Cultivating open-minded future leaders guided by high ideals, strong moral values, and a deep sense of social responsibility.",
     cta: "Explore Mission",
     href: "/en/intro/mission",
   },
   {
-    title: "Educational Philosophy",
-    summary: "Horizon · Empathy · Perspective",
-    support: "A four-stage journey of Cognition, Experience, Reflection, and Action uniting classical wisdom with contemporary inquiry.",
-    cta: "Read Philosophy",
-    href: "/en/intro/purpose",
+    title: "Curriculum & Experience",
+    summary: "Ten Modules · Nine Practical Programs",
+    support: "Combining classical studies, world civilizations, and leadership training with international visits, annual forums, and philanthropic initiatives.",
+    cta: "Explore Curriculum",
+    href: "/en/curriculum",
   },
   {
-    title: "Faculty & Scholars",
-    summary: "Distinguished scholars, entrepreneurs, and public leaders worldwide.",
-    support: "An interdisciplinary network of mentors and alumni advancing scholarship, enterprise, and public good.",
-    cta: "Meet Our Faculty",
+    title: "Our Mentors",
+    summary: "Distinguished scholars and global leaders from top-ranked institutions.",
+    support: "Renowned professors, university presidents, Nobel laureates, and civic leaders offering sustained mentorship across generations.",
+    cta: "Meet Our Mentors",
     href: "/en/intro/faculty",
   },
 ] as const;
@@ -83,9 +86,13 @@ const HIGHLIGHT_CARDS = [
 export default function EnglishHomePage() {
   return (
     <div>
-      {/* Hero Banner */}
-      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-        <PageShell className="py-24 sm:py-28">
+      {/* Full-Viewport Hero Banner */}
+      <section className="relative flex min-h-[calc(100svh-6rem)] flex-col justify-center overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_24%,rgba(226,186,62,0.14),transparent_45%),radial-gradient(circle_at_12%_88%,rgba(0,0,0,0.22),transparent_50%)]"
+        />
+        <PageShell className="relative z-10 py-20 pb-28 sm:py-24 sm:pb-32">
           <PageEnter
             className="w-full"
             initial={{ opacity: 0, x: -36 }}
@@ -93,16 +100,16 @@ export default function EnglishHomePage() {
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex flex-col gap-9 md:pl-6 lg:pl-10">
-              <div className="space-y-5 md:w-4/5 lg:w-3/4">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent-light/95">
-                  Zhejiang University · Founded {SITE_STATS.foundedYear}
+              <div className="space-y-6 md:w-4/5 lg:w-3/4">
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent-light/95 sm:text-[0.8125rem]">
+                  Morningside Cultural China Scholars Program · Est. {SITE_STATS.foundedYear}
                 </p>
-                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-[3.5rem]">
+                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-[3.75rem]">
                   Rooted in the Humanities,
                   <span className="mt-1 block">Engaging the Contemporary World</span>
                 </h1>
-                <p className="max-w-2xl text-base leading-relaxed text-canvas/90 sm:text-lg">
-                  The Morningside Cultural China Scholars Program cultivates future leaders grounded in the spirit of Chinese culture and equipped with a truly global horizon.
+                <p className="max-w-2xl text-base leading-relaxed text-canvas/90 sm:text-lg lg:text-xl lg:leading-relaxed">
+                  An interdisciplinary undergraduate honors fellowship at Zhejiang University cultivating future global leaders deeply rooted in Chinese civilization.
                 </p>
               </div>
 
@@ -117,10 +124,19 @@ export default function EnglishHomePage() {
             </div>
           </PageEnter>
         </PageShell>
-      </div>
+
+        <a
+          aria-label="Scroll down to explore more"
+          className="group absolute bottom-7 left-1/2 z-10 inline-flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs uppercase tracking-[0.24em] text-canvas/65 transition hover:text-canvas"
+          href="#en-home-moments"
+        >
+          <span>Explore</span>
+          <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
+        </a>
+      </section>
 
       {/* Program Moments Carousel */}
-      <div className="bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
+      <div id="en-home-moments" className="scroll-mt-24 bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
         <HeroCarousel locale="en" slides={ENGLISH_SLIDES} />
       </div>
 
@@ -140,14 +156,14 @@ export default function EnglishHomePage() {
 
                 <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-ink/85">
                   <p>
-                    Co-founded in {SITE_STATS.foundedYear} at Zhejiang University by Prof. Tu Weiming (Harvard University) and Prof. Zhou Shengchun (Zhejiang University), the Morningside Cultural China Scholars Program is a non-credit, interdisciplinary honors fellowship. As of {SITE_STATS.asOfYear}, it has nurtured {SITE_STATS.cohorts} cohorts totaling {SITE_STATS.totalAlumni} scholars.
+                    Launched in {SITE_STATS.foundedYear} at Zhejiang University by Professors Weiming Tu and Shengchun Zhou, the Zhejiang University Morningside Cultural China Scholars Program is an interdisciplinary honors initiative. As of {SITE_STATS.asOfYear}, it has nurtured {SITE_STATS.cohorts} cohorts totaling {SITE_STATS.totalAlumni} scholars.
                   </p>
                   <p>
-                    Guided by our three-dimensional framework—
+                    While continuing their studies in their respective majors, selected undergraduates receive intensive humanities and leadership education guided by our three-dimensional ethos—
                     <span className="mx-1 font-serif font-semibold text-primary underline decoration-primary/30 underline-offset-4">
                       Horizon · Empathy · Perspective
                     </span>
-                    —the program fosters cultural reflection, independent inquiry, and cross-cultural dialogue in an interconnected world.
+                    —uniting classical Chinese values with informed engagement in global affairs.
                   </p>
                 </div>
 
@@ -157,7 +173,7 @@ export default function EnglishHomePage() {
                       key={pillar.id}
                       className="group relative flex gap-4 rounded-2xl border border-transparent p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/5"
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/8 text-primary">
                         <span className="font-serif text-lg font-bold">{pillar.id}</span>
                       </div>
                       <div>
@@ -174,9 +190,9 @@ export default function EnglishHomePage() {
                   </Button>
                   <Link
                     className="inline-flex items-center text-base font-medium text-primary/85 transition hover:text-primary"
-                    href="/en/intro/mission"
+                    href="/en/curriculum"
                   >
-                    <span>Mission & History</span>
+                    <span>Curriculum & Experience</span>
                     <span aria-hidden="true" className="ml-2 text-lg">→</span>
                   </Link>
                 </div>
@@ -200,21 +216,21 @@ export default function EnglishHomePage() {
 
                 <blockquote className="font-serif text-base leading-relaxed text-ink/90 sm:text-[1.05rem]">
                   <span aria-hidden="true" className="mr-1.5 text-3xl leading-none text-primary/30">“</span>
-                  The renewal of China and the peaceful development of the world require not only technical specialists, but future leaders endowed with a profound
-                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">sense of historical mission</span>,
-                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">social responsibility</span>, and exemplary leadership.
+                  Such an era calls for more than technically skilled professionals. Even more crucial is cultivating young people with a deep
+                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">sense of social responsibility</span>,
+                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">historical awareness</span>, and outstanding leadership driven by higher ideals.
                   <span aria-hidden="true" className="ml-1.5 text-3xl leading-none text-primary/30">”</span>
                 </blockquote>
 
                 <div className="flex items-center justify-end gap-3">
                   <div className="h-px w-8 bg-primary/30" />
-                  <p className="font-serif text-base text-primary">Tu Weiming · Zhou Shengchun</p>
+                  <p className="font-serif text-base text-primary">Weiming Tu · Shengchun Zhou</p>
                 </div>
               </div>
 
               <div className="relative z-10 mt-6 flex justify-end border-t border-primary/10 pt-4">
                 <Button asChild size="sm" variant="ghost" className="text-ink/70 transition hover:bg-primary/5 hover:text-primary">
-                  <Link href="/en/intro/mission">Read Full History →</Link>
+                  <Link href="/en/intro/mission">Read Full Mission →</Link>
                 </Button>
               </div>
             </Panel>
@@ -254,12 +270,12 @@ export default function EnglishHomePage() {
           </Section>
 
           {/* Faculty & Community */}
-          <Section title="Faculty & Global Community">
+          <Section title="Mentors & Global Community">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <Panel className="hover:-translate-y-1 hover:shadow-xl lg:col-span-2">
-                <h3 className="font-serif text-xl font-semibold text-ink">Mentors & Distinguished Faculty</h3>
+                <h3 className="font-serif text-xl font-semibold text-ink">Our Mentors</h3>
                 <p className="mt-2.5 text-base leading-relaxed text-ink/75">
-                  Renowned scholars, entrepreneurs, and public figures from around the world serve as mentors and seminar speakers, offering sustained guidance.
+                  Most mentors in the Program are distinguished scholars, university presidents, and leaders recruited from top-ranked institutions around the world.
                 </p>
 
                 <FacultyCarousel
@@ -280,7 +296,7 @@ export default function EnglishHomePage() {
                     variant="outline"
                   >
                     <Link className="inline-flex items-center gap-2" href="/en/intro/faculty">
-                      <span>View Faculty Directory</span>
+                      <span>View Complete Roster</span>
                       <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-1">→</span>
                     </Link>
                   </Button>
@@ -305,7 +321,7 @@ export default function EnglishHomePage() {
                     </div>
                   </dl>
                   <p className="mt-6 text-sm leading-relaxed text-ink/75 sm:text-base">
-                    As of {SITE_STATS.asOfYear}, {SITE_STATS.totalAlumni} scholars across {SITE_STATS.cohorts} cohorts ({SITE_STATS.graduatedAlumni} alumni) have joined the fellowship—with {SITE_STATS.outcomes.overseasStudyRate} pursuing graduate studies at Harvard, MIT, Oxford, Cambridge, and peer institutions worldwide, and {SITE_STATS.outcomes.domesticStudyRate} at leading Chinese universities.
+                    As of {SITE_STATS.asOfYear}, {SITE_STATS.totalAlumni} scholars across {SITE_STATS.cohorts} cohorts ({SITE_STATS.graduatedAlumni} graduated alumni) have joined the fellowship—with {SITE_STATS.outcomes.overseasStudyRate} pursuing advanced studies at Harvard, MIT, Oxford, Cambridge, Stanford, and Yale, and {SITE_STATS.outcomes.domesticStudyRate} at leading Chinese institutions.
                   </p>
                 </div>
                 <div className="mt-8">
@@ -322,6 +338,64 @@ export default function EnglishHomePage() {
                   </Button>
                 </div>
               </Panel>
+            </div>
+          </Section>
+
+          {/* Program Praise */}
+          <Section
+            description="Reflections from university presidents and international leaders who have engaged with Morningside Cultural China Scholars."
+            title="Program Praise"
+          >
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {PROGRAM_PRAISE.slice(0, 2).map((item) => (
+                  <Panel
+                    key={item.id}
+                    className="relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-primary/12 bg-gradient-to-br from-canvas-pure via-canvas-pure to-[#fbf7f2] p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-8"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-primary/25 via-accent/45 to-transparent"
+                    />
+                    <blockquote className="font-serif text-base leading-8 text-ink/85 sm:text-[1.0625rem]">
+                      <span aria-hidden="true" className="mr-1.5 font-serif text-3xl leading-none text-primary/30">
+                        “
+                      </span>
+                      {item.quoteEn}
+                      <span aria-hidden="true" className="ml-1 font-serif text-2xl leading-none text-primary/30">
+                        ”
+                      </span>
+                    </blockquote>
+                    <div className="mt-6 border-t border-primary/10 pt-4">
+                      <p className="font-serif text-base font-semibold text-primary">{item.authorEn}</p>
+                      <p className="mt-1 text-sm text-ink/65">{item.roleEn}</p>
+                    </div>
+                  </Panel>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                {PROGRAM_PRAISE.slice(2).map((item) => (
+                  <Panel
+                    key={item.id}
+                    className="relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-stone/80 bg-canvas-pure p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md"
+                  >
+                    <blockquote className="font-serif text-base leading-relaxed text-ink/85">
+                      <span aria-hidden="true" className="mr-1 font-serif text-2xl leading-none text-primary/30">
+                        “
+                      </span>
+                      {item.quoteEn}
+                      <span aria-hidden="true" className="ml-1 font-serif text-2xl leading-none text-primary/30">
+                        ”
+                      </span>
+                    </blockquote>
+                    <div className="mt-6 border-t border-stone/60 pt-4">
+                      <p className="font-serif text-base font-semibold text-primary">{item.authorEn}</p>
+                      <p className="mt-1 text-sm text-ink/65">{item.roleEn}</p>
+                    </div>
+                  </Panel>
+                ))}
+              </div>
             </div>
           </Section>
         </PageEnter>

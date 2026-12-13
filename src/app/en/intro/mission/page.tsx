@@ -6,31 +6,32 @@ import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
   title: "Mission & History",
-  description: "The founding origins, core pillars, historical milestones, and global alumni outcomes of the Morningside Cultural China Scholars Program.",
+  description:
+    "The founding origins, mission, historical milestones, and global alumni outcomes of the Zhejiang University Morningside Cultural China Scholars Program.",
 };
 
 const summaryParagraphs = [
-  "In an era of rapid technological transformation alongside both dialogue and friction among civilizations, humanity stands in urgent need of deeper mutual understanding, inclusiveness, and constructive engagement. China's renewal and the peaceful progress of the global community require not only domain specialists, but leaders of high moral purpose, broad intellectual vision, civic dedication, and exceptional organizational capacity.",
-  "Inspired by the classic opening of The Great Learning—\"The Way of Great Learning lies in manifesting luminous virtue, renewing the people, and resting in the highest good\"—Prof. Tu Weiming of Harvard University and Prof. Zhou Shengchun of Zhejiang University co-founded the Zhejiang University Cultural China Scholars Program in 2008. Led consecutively by Faculty Chairs Prof. Zhou Shengchun (2008–2022) and Prof. Jiang Yuexiang (2022–present), the program is dedicated to cultivating future leaders grounded in Chinese humanistic culture and equipped with a global horizon.",
-  "Each year, the program selects approximately 30 outstanding undergraduates across all majors at Zhejiang University. While pursuing their own disciplinary degrees, scholars form an independent interdisciplinary cohort guided by distinguished academics and societal leaders from China and abroad through a two-year core fellowship (one year for senior-year entrants).",
-  "Guided by a people-centered philosophy in which broad humanistic cultivation complements specialized training, the fellowship integrates knowing with doing—promoting extensive study, rigorous inquiry, careful reflection, clear discernment, and earnest practice—while offering lifelong mentorship and community support.",
+  "Epochal economic and social transformations accelerated by rapid technological innovation marked the arrival of the 21st century, where people around the world began to engage and connect on an increasingly globalized stage. In this context, China’s peaceful revitalization—pursuing its own unique path while embracing harmony with the broader world—has become a defining milestone of this new era.",
+  "Such an era calls for more than technically skilled professionals in emerging fields. Even more crucial is the cultivation of young people who are open-minded, guided by high ideals, and grounded in strong moral values. What we need are individuals with a deep sense of social responsibility, prepared to confront the challenges of the present while remaining mindful of their obligations to history. At the same time, it is essential to cultivate talented young people with outstanding leadership and management skills: practical and experienced, yet consistently driven by higher ideals.",
+  "With these goals in mind, and with the aim of fostering well-rounded and intellectually educated individuals committed to deepening their understanding, broadening their experience, cultivating self-reflection, and upholding integrity, we established the Zhejiang University Morningside Cultural China Scholars Program in 2008. Dedicated to serving both China and humanity as a whole, the program aims to inspire and cultivate future global leaders who are deeply rooted in Chinese civilization while possessing a broad and informed perspective on global issues.",
+  "The Morningside Cultural China Scholars Program is an educational initiative launched by Professors Weiming Tu and Shengchun Zhou, and led consecutively by Faculty Chairs Prof. Shengchun Zhou (2008–2022) and Prof. Yuexiang Jiang (2022–present). Each year, thirty outstanding undergraduates from Zhejiang University are selected to participate. While continuing their studies in their respective majors, these students receive additional interdisciplinary education delivered by distinguished scholars and professionals from around the world over a one- to two-year fellowship, accompanied by lifelong mentorship.",
 ];
 
 const pillars = [
   {
-    title: "Humanistic Grounding",
+    title: "Classical Studies & Global Perspective",
     description:
-      "Engaging deeply with Chinese intellectual traditions and cross-cultural dialogue to cultivate moral depth, cultural confidence, and historical awareness.",
+      "Focusing on classical studies and Chinese humanistic values while broadening students’ horizons and cultivating an informed global perspective.",
   },
   {
-    title: "Experiential Learning",
+    title: "Knowing & Acting Together",
     description:
-      "Uniting classical reading seminars, overseas study tours, field inquiry, and public forums into a reflective cycle of Cognition, Experience, Reflection, and Action.",
+      "Guided by the classical ethos—study extensively, inquire prudently, reflect carefully, distinguish clearly, and practice earnestly—to apply knowledge to society.",
   },
   {
-    title: "Global Mentorship",
+    title: "Small Class & Lifelong Mentorship",
     description:
-      "Bringing together leading scholars, entrepreneurs, and public figures worldwide to provide sustained, individualized mentorship beyond the classroom.",
+      "Thirty selected fellows per cohort learn directly from distinguished scholars and global leaders, receiving individualized guidance throughout life.",
   },
 ];
 
@@ -43,17 +44,17 @@ const careerPaths = [
   {
     label: "International Graduate Study",
     value: SITE_STATS.outcomes.overseasStudyRate,
-    description: "Harvard, MIT, Stanford, Yale, Oxford, Cambridge, and peer global institutions",
+    description: "Harvard, MIT, Oxford, Cambridge, Stanford, Yale, and peer global institutions",
   },
   {
     label: "Domestic Graduate Study",
     value: SITE_STATS.outcomes.domesticStudyRate,
-    description: "Peking, Tsinghua, Zhejiang, Fudan, and leading Chinese research universities",
+    description: "Tsinghua, Peking, Zhejiang, Fudan, Chinese Academy of Sciences, and leading universities",
   },
   {
-    label: "Entrepreneurship & Leadership",
+    label: "Start-ups & Leadership Careers",
     value: SITE_STATS.outcomes.careerAndStartupRate,
-    description: "Founders, industry executives, scholars, and public-interest leaders",
+    description: "Rhodes & Fulbright Scholars, founders, senior executives, university faculty, and civic leaders",
   },
 ];
 
@@ -62,24 +63,24 @@ const milestones = [
     year: "2008",
     title: "Program Founded",
     description:
-      "Prof. Tu Weiming and Prof. Zhou Shengchun co-founded the Zhejiang University Cultural China Scholars Program and welcomed its inaugural cohort.",
+      "Professors Weiming Tu and Shengchun Zhou co-founded the Zhejiang University Cultural China Scholars Program and welcomed its inaugural cohort.",
   },
   {
     year: "2012",
-    title: "Curricular Framework Established",
+    title: "Ten-Module Curriculum Established",
     description:
-      "Formalized the signature model—30 scholars per cohort, close faculty mentorship, and a two-year interdisciplinary sequence combining seminars and study tours.",
+      "Formalized the signature model—30 scholars per cohort, close faculty mentorship, ten interdisciplinary modules, and international study visits.",
   },
   {
     year: "2022",
     title: "Continuation of Leadership",
     description:
-      "Prof. Jiang Yuexiang succeeded as Faculty Chair, continuing to deepen the program's humanistic mission and global scholarly partnerships.",
+      "Prof. Yuexiang Jiang succeeded as Faculty Chair, continuing to deepen the program’s humanistic mission and international scholarly partnerships.",
   },
   {
     year: "Present",
     title: "Enduring Global Impact",
-    description: `As of ${SITE_STATS.asOfYear}, ${SITE_STATS.totalAlumni} scholars have joined the fellowship, including Rhodes Scholars, Fulbright Scholars, faculty members, founders, and civic leaders.`,
+    description: `As of ${SITE_STATS.asOfYear}, ${SITE_STATS.totalAlumni} scholars across ${SITE_STATS.cohorts} cohorts have joined the fellowship, including Rhodes Scholars, Fulbright Scholars, university faculty, entrepreneurs, and public-interest leaders.`,
   },
 ];
 
@@ -93,8 +94,8 @@ export default function EnglishMissionPage() {
             { label: "About", href: "/en/intro" },
             { label: "Mission & History", href: "/en/intro/mission" },
           ]}
-          subtitle="Founding origins, guiding pillars, and milestones of the Morningside Cultural China Scholars Program."
-          title="Mission & History"
+          subtitle="Founding origins, guiding mission, and milestones of the Zhejiang University Morningside Cultural China Scholars Program."
+          title="The Program and Its Mission"
         />
 
         <section className="pb-6">
@@ -174,6 +175,21 @@ export default function EnglishMissionPage() {
             <p className="mt-4 text-center text-xs text-ink/55">
               Statistics as of {SITE_STATS.asOfYear}; placement percentages are based on graduated alumni.
             </p>
+          </div>
+
+          <div className="mt-10">
+            <h3 className="mb-2 text-center font-serif text-xl font-semibold text-ink">Academic Disciplines</h3>
+            <p className="mb-6 text-center text-sm text-ink/65">
+              Each cohort maintains a balanced composition in gender and academic background—spanning science, technology, agriculture, and medicine (STAM) alongside the arts, humanities, and social sciences.
+            </p>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              {SITE_STATS.disciplines.map((item) => (
+                <Panel key={item.key} className="border border-stone/80 bg-canvas-pure text-center">
+                  <p className="text-sm font-medium text-ink/75">{item.labelEn}</p>
+                  <p className="mt-2 font-serif text-3xl font-semibold text-primary">{item.rate}</p>
+                </Panel>
+              ))}
+            </div>
           </div>
         </Section>
       </PageEnter>

@@ -88,8 +88,8 @@ export default function EnglishIntroPage() {
           </div>
         </Section>
 
-        <Section description="Explore our founding history, educational philosophy, and faculty roster." title="Explore Further">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <Section description="Explore our founding history, curriculum, educational philosophy, and mentor roster." title="Explore Further">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             <Panel className="flex flex-col justify-between">
               <div>
                 <h3 className="font-serif text-lg font-semibold text-ink">Mission & History</h3>
@@ -99,7 +99,7 @@ export default function EnglishIntroPage() {
               </div>
               <div className="mt-5">
                 <Button asChild className="border-primary/25 text-primary hover:border-primary hover:bg-primary/5" variant="outline">
-                  <Link href="/en/intro/mission">Read Mission & History →</Link>
+                  <Link href="/en/intro/mission">Mission & History →</Link>
                 </Button>
               </div>
             </Panel>
@@ -113,21 +113,35 @@ export default function EnglishIntroPage() {
               </div>
               <div className="mt-5">
                 <Button asChild className="border-primary/25 text-primary hover:border-primary hover:bg-primary/5" variant="outline">
-                  <Link href="/en/intro/purpose">Read Philosophy →</Link>
+                  <Link href="/en/intro/purpose">Philosophy →</Link>
                 </Button>
               </div>
             </Panel>
 
             <Panel className="flex flex-col justify-between">
               <div>
-                <h3 className="font-serif text-lg font-semibold text-ink">Faculty & Mentors</h3>
+                <h3 className="font-serif text-lg font-semibold text-ink">Curriculum & Experience</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">
-                  Leading international scholars, practitioners, and guest speakers.
+                  Ten interdisciplinary modules and nine signature practical programs.
                 </p>
               </div>
               <div className="mt-5">
                 <Button asChild className="border-primary/25 text-primary hover:border-primary hover:bg-primary/5" variant="outline">
-                  <Link href="/en/intro/faculty">View Faculty Directory →</Link>
+                  <Link href="/en/curriculum">Curriculum →</Link>
+                </Button>
+              </div>
+            </Panel>
+
+            <Panel className="flex flex-col justify-between">
+              <div>
+                <h3 className="font-serif text-lg font-semibold text-ink">Our Mentors</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">
+                  Distinguished professors, international guests, and remembered elders.
+                </p>
+              </div>
+              <div className="mt-5">
+                <Button asChild className="border-primary/25 text-primary hover:border-primary hover:bg-primary/5" variant="outline">
+                  <Link href="/en/intro/faculty">Mentor Roster →</Link>
                 </Button>
               </div>
             </Panel>
@@ -169,7 +183,7 @@ export default function EnglishIntroPage() {
           >
             <div>
               <h3 className="font-serif text-lg font-semibold text-ink transition-colors group-hover:text-primary">
-                In Memory of Prof. Zhou Shengchun (1947–2023)
+                In Memory of Prof. Shengchun Zhou (1947–2023)
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
                 Honoring the co-founder and longtime Faculty Chair whose scholarship, devotion, and mentorship shaped generations of Cultural China scholars.

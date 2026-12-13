@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "各期学员风采与校友故事。",
 };
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function AlumniPage() {
   const [pool, storiesData] = await Promise.all([

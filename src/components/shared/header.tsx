@@ -65,6 +65,7 @@ const enNavigation: NavItem[] = [
       { name: "In Memory of Prof. Zhou", href: "/en/intro/zhou" },
     ],
   },
+  { name: "Curriculum", href: "/en/curriculum" },
   {
     name: "Scholars",
     href: "/en/alumni",
@@ -120,10 +121,10 @@ export const Header = () => {
                 <>
                   <div className="hidden sm:block">
                     <p className="font-serif text-lg font-semibold leading-tight text-primary md:text-xl">
-                      Cultural China · ZJU
+                      Morningside Cultural China
                     </p>
-                    <p className="text-[11px] tracking-[0.14em] text-ink/55 uppercase">
-                      Morningside Scholars Program
+                    <p className="mt-0.5 text-[11px] tracking-[0.12em] text-ink/60 uppercase">
+                      Scholars Program · Zhejiang University
                     </p>
                   </div>
                   <span className="font-serif text-base font-semibold text-primary sm:hidden">Cultural China</span>

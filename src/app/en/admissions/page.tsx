@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { Mail, MapPin, Phone } from "lucide-react";
+
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
+import { OFFICIAL_CONTACT } from "@/lib/contact-info";
 import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
@@ -124,19 +127,34 @@ export default function EnglishAdmissionsPage() {
           </div>
         </Section>
 
-        <Section title="Stay Connected">
+        <Section title="Contact & Inquiries">
           <Panel className="border-primary/15 bg-gradient-to-r from-canvas-pure via-canvas-pure to-[#fbf7f2]">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
               <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-stone bg-canvas-pure shadow-sm">
                 <Image alt="Official WeChat QR Code" fill sizes="112px" src="/images/branding/wechat_code.jpg" />
               </div>
-              <div>
+              <div className="space-y-2.5">
                 <p className="font-serif text-lg font-semibold text-ink">
-                  Morningside Cultural China Scholars Program · Zhejiang University
+                  Zhejiang University Morningside Cultural China Scholars Program
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink/80">
-                  Scan our official WeChat QR code for current announcements, lectures, and annual forum updates from Hangzhou, China.
-                </p>
+                <div className="space-y-1.5 text-sm text-ink/75">
+                  <p className="flex items-center gap-2">
+                    <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-primary/75" />
+                    <a className="text-primary hover:underline" href={`mailto:${OFFICIAL_CONTACT.email}`}>
+                      {OFFICIAL_CONTACT.email}
+                    </a>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-primary/75" />
+                    <a className="hover:text-primary" href={OFFICIAL_CONTACT.telHref}>
+                      {OFFICIAL_CONTACT.tel}
+                    </a>
+                  </p>
+                  <p className="flex items-start gap-2">
+                    <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary/75" />
+                    <span>{OFFICIAL_CONTACT.addressEn}</span>
+                  </p>
+                </div>
               </div>
             </div>
           </Panel>

@@ -99,9 +99,9 @@ export default function EnglishPurposePage() {
                     Horizon · Empathy · Perspective — cultivating cultural confidence and critical clarity within a globalized world.
                   </p>
                   <div className="space-y-2 border-t border-primary/10 pt-4 text-sm text-ink/70">
-                    <p>· {SITE_STATS.cohorts} Cohorts · {SITE_STATS.totalAlumni} Scholars</p>
-                    <p>· ~{SITE_STATS.annualIntakeApprox} fellows per cohort with dedicated faculty mentorship</p>
-                    <p>· International scholars and cross-sector guest speakers</p>
+                    <p>· Study extensively · Inquire prudently · Reflect carefully · Distinguish clearly · Practice earnestly</p>
+                    <p>· Combine knowing with acting · Apply knowledge to society</p>
+                    <p>· {SITE_STATS.cohorts} Cohorts · {SITE_STATS.totalAlumni} Scholars · Lifelong Guidance</p>
                   </div>
                 </div>
               </div>
