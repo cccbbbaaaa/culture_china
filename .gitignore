@@ -40,6 +40,8 @@ next-env.d.ts
 
 /temp
 .gstack/
+.playwright-cli/
+output/
 
 AGENTS.md
 CLAUDE.md
