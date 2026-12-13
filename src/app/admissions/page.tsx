@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -11,6 +12,11 @@ import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
 import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+
+export const metadata: Metadata = {
+  title: "招生信息",
+  description: "报名条件、招生流程与时间安排。",
+};
 
 interface TimelineStep {
   title: string;

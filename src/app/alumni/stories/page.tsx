@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -10,6 +11,11 @@ import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
 import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+
+export const metadata: Metadata = {
+  title: "校友故事",
+  description: "校友随笔、访谈与专栏精选。",
+};
 
 const STORY_TYPES = getTypesBySection("stories");
 const PAGE_SIZE = 6;

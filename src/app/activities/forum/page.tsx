@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -9,6 +10,11 @@ import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
+
+export const metadata: Metadata = {
+  title: "年度论坛",
+  description: "文化中国年度论坛历届回顾与精选推文。",
+};
 
 export const dynamic = "force-dynamic";
 const TYPE_VALUE = "活动-年度论坛";

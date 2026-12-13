@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -11,6 +12,11 @@ import { Button } from "@/components/ui/button";
 import { activityMedia, externalResources, mediaAssets } from "@/db/schema";
 import { db } from "@/lib/db";
 import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+
+export const metadata: Metadata = {
+  title: "特色活动",
+  description: "年度论坛、访学交流等特色活动回顾。",
+};
 
 const ACTIVITY_TYPES = getTypesBySection("activities");
 const PAGE_SIZE = 6;

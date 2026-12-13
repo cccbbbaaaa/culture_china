@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArrowRight } from "lucide-react";
@@ -5,6 +6,11 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "计划介绍",
+  description: "了解浙大晨兴文化中国学者计划的使命、课程与师资体系。",
+};
 
 export default function IntroPage() {
   return (

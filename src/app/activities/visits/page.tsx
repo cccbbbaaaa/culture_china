@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -9,6 +10,11 @@ import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
+
+export const metadata: Metadata = {
+  title: "访学交流",
+  description: "国内外访学交流活动精彩瞬间。",
+};
 
 export const dynamic = "force-dynamic";
 const TYPE_VALUE = "活动-访学交流";

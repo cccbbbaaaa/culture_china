@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
+
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
+
+export const metadata: Metadata = {
+  title: "使命背景",
+  description: "项目发起历史、核心使命与培养理念。",
+};
 
 const summaryParagraphs = [
   "21世纪全球科技迅猛发展，不同文明的冲突与对话并存，人类的发展更迫切地需要交流、包容与融合，倡导“和而不同”、和平发展的中国，将成为推动世界和平发展与繁荣的重要力量。中国的复兴与世界的和平发展不仅需要专业技术人才，更需要具有崇高理想和远大抱负，道德高尚、视野开阔、勇于奉献、具有历史使命感和社会责任感的卓越组织领导才能的领袖人才。",

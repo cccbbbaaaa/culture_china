@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -10,6 +11,11 @@ import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
 import { getTypesBySection } from "@/lib/resource-types";
+
+export const metadata: Metadata = {
+  title: "新闻场记",
+  description: "课程活动记录与新闻推文。",
+};
 
 export const dynamic = "force-dynamic";
 

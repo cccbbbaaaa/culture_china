@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -10,6 +11,11 @@ import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
 import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+
+export const metadata: Metadata = {
+  title: "课程教学",
+  description: "历届课程新闻场记与精选讲座。",
+};
 
 const CURRICULUM_TYPES = getTypesBySection("curriculum");
 const PAGE_SIZE = 6;

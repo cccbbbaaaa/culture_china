@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -6,6 +7,11 @@ import { ExternalLink } from "lucide-react";
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { FEATURED_MENTORS, MORE_MENTORS_AND_GUESTS } from "@/lib/faculty-data";
+
+export const metadata: Metadata = {
+  title: "师资嘉宾",
+  description: "海内外学界与业界授课导师及历届特邀嘉宾名录。",
+};
 
 export default function IntroFacultyPage() {
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { and, count, eq, isNotNull } from "drizzle-orm";
@@ -9,6 +10,11 @@ import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { alumniProfiles } from "@/db/schema";
 import { db } from "@/lib/db";
+
+export const metadata: Metadata = {
+  title: "各期学员",
+  description: "按届次浏览历届文化中国学员名录。",
+};
 
 export const dynamic = "force-dynamic";
 

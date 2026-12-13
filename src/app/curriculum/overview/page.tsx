@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ArrowRight, BookOpen, Clock3, Compass, ScrollText } from "lucide-react";
@@ -5,6 +6,11 @@ import { ArrowRight, BookOpen, Clock3, Compass, ScrollText } from "lucide-react"
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "课程介绍",
+  description: "文化中国课程体系介绍。",
+};
 
 const UPCOMING_SECTIONS = [
   {

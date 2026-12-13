@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "周老师专栏",
+  description: "周生春教授专栏文章与讲座精选。",
+};
 
 export default function IntroZhouColumnPage() {
   return (

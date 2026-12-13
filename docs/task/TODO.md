@@ -141,8 +141,8 @@ git commit -m "<type>: <中文描述>"
   - 已完成首页轮播图宽屏铺满改造、师资墙左右渐隐遮罩与触摸暂停、学员风采卡片期数格式统一与长简介展开、`/activities/*` 补齐面包屑、`/intro` 周老师专栏正式卡片化与图片加载底色占位。
 - [x] **Task C — 师资嘉宾页可扩展布局与分组优化**
   - 已抽离共享数据源 `src/lib/faculty-data.ts` 统一首页与师资页名单，采用可扩展响应式网格，拆分为「导师简介 / Featured Mentors」与「更多授课导师与嘉宾 / More Mentors & Guest Speakers」两个独立 Section（彻底纠正原“访问学者”误称）。
-- **Task D — 全站 SEO Metadata 补全**
-  - 升级 `src/app/layout.tsx` 的 `title.template` 与中文 `description`，补齐 17 个公开页的 `metadata`（注意在 Task C 完成后再改 `src/app/intro/faculty/page.tsx`）。
+- [x] **Task D — 全站 SEO Metadata 补全**
+  - 已升级 `src/app/layout.tsx` 全局 `title.template` 与中文 `description`，并补全全部 16 个公开子页的 `metadata`（覆盖全站 17 个公开页面）。
 - **Task H（收尾）— 项目数据口径常量化**
   - 在 `OD-01` 确认后，核对期数/已结业人数/去向比例及分母/统计日期，并抽为共享常量统一引用。
 
@@ -309,8 +309,8 @@ export const metadata: Metadata = {
 
 > Admin 路由（`src/app/admin/**`）无需配置公开 metadata，跳过。
 
-* [ ] 升级 `src/app/layout.tsx`：添加 `title.template`，description 改为中文
-* [ ] 按 matrix 为公开页面补全 `export const metadata`
+* [x] 升级 `src/app/layout.tsx`：添加 `title.template`，description 改为中文
+* [x] 按 matrix 为公开页面补全 `export const metadata`
 
 ---
 

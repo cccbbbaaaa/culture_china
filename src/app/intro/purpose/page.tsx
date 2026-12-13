@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
+
+export const metadata: Metadata = {
+  title: "培养宗旨",
+  description: "以文化为纽带，培养兼具人文底蕴与全球视野的青年领袖。",
+};
 
 export default function PurposePage() {
   return (

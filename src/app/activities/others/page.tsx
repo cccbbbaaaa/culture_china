@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ExternalLink } from "lucide-react";
@@ -8,6 +9,11 @@ import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
+
+export const metadata: Metadata = {
+  title: "其他活动",
+  description: "文化中国系列其他主题活动。",
+};
 
 export const dynamic = "force-dynamic";
 const TYPE_VALUE = "活动-其他活动";

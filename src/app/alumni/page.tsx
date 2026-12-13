@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,6 +13,11 @@ import { alumniProfiles, externalResources, mediaAssets } from "@/db/schema";
 import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
 import { isValidWebsiteUrl, normalizeUrl } from "@/lib/utils";
 const STORY_TYPES = getTypesBySection("stories");
+
+export const metadata: Metadata = {
+  title: "学员风采",
+  description: "各期学员风采与校友故事。",
+};
 
 export const dynamic = "force-dynamic";
 
