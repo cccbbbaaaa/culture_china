@@ -92,9 +92,9 @@ export async function GET(req: NextRequest, ctx: { params: { assetId: string } }
     headers: {
       "Content-Type": contentType,
       "Content-Length": String(outputBuffer.byteLength),
-      // 浏览器缓存 1 天，CDN/EdgeOne 边缘节点缓存 7 天，过期后 30 天内后台异步刷新
-      "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
-      "CDN-Cache-Control": "public, max-age=604800",
+      // assetId 不可变：浏览器缓存 7 天，CDN/EdgeOne 边缘节点缓存 30 天，过期后 1 年内先返回旧缓存再后台异步刷新
+      "Cache-Control": "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=31536000",
+      "CDN-Cache-Control": "public, max-age=2592000, stale-while-revalidate=31536000",
     },
   });
 }

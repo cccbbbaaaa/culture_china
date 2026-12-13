@@ -527,7 +527,7 @@ export const getCachedAllAlumniDirectory = (locale: "zh" | "en") => {
 };
 
 /**
- * 8. 媒体资产路径查询缓存（缓存 1 小时，减少冷图回源查库 RTT）
+ * 8. 媒体资产路径查询缓存（assetId 不可变，缓存 30 天减少冷图回源查库 RTT）
  */
 export const getCachedMediaStoragePath = (assetId: number) => {
   const runner = unstable_cache(
@@ -541,7 +541,7 @@ export const getCachedMediaStoragePath = (assetId: number) => {
       return rows[0]?.storagePath ?? null;
     },
     [`public:media-path:${assetId}`],
-    { revalidate: 3600, tags: [CACHE_TAGS.MEDIA_ASSETS] }
+    { revalidate: 2592000, tags: [CACHE_TAGS.MEDIA_ASSETS] }
   );
 
   return runner();
