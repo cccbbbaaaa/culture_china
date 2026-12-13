@@ -38,8 +38,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "晨兴文化中国人才计划",
-  description: "Morningside Cultural China Scholars Program",
+  title: {
+    default: "晨兴文化中国人才计划",
+    template: "%s | 晨兴文化中国",
+  },
+  description: "浙江大学晨兴文化中国学者计划——培养秉承中华文化之精神、具有全球视野的未来社会领袖人才。",
   icons: {
     icon: "/images/branding/icon.svg",
     shortcut: "/images/branding/icon.svg",
