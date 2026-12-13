@@ -24,14 +24,42 @@ export default function IntroPage() {
         />
 
         <Section title="项目概览 / Overview">
-          <Panel>
-            <div className="space-y-3 text-base leading-relaxed text-ink/85">
-              <p>浙江大学晨兴文化中国人才计划（2008 年创办），致力于培养秉承中华文化精神、具全球视野的未来社会各界领袖。</p>
-              <p className="text-sm text-ink/65">
-                最新动态请关注公众号“文化中国成才俱乐部”，以当期推文为准（课程/访学/招生时间等）。
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <Panel className="flex flex-col justify-between border-primary/15 bg-gradient-to-br from-canvas-pure via-canvas-pure to-[#fbf7f2] lg:col-span-2">
+              <div className="space-y-4 text-base leading-relaxed tracking-wide text-ink/85">
+                <p className="font-serif text-lg text-ink sm:text-xl">
+                  浙江大学晨兴文化中国人才计划创办于 {SITE_STATS.foundedYear} 年，致力于培养秉承中华文化精神、具有全球视野的未来社会各界领袖。
+                </p>
+                <p className="text-sm leading-relaxed text-ink/70 sm:text-base">
+                  项目采用非学分制、跨学科小班研讨与导师制培养模式，融合经典会读、年度论坛、海内外访学与公益实践，帮助青年学子在传统与当代、中国与世界的对话中确立人生坐标。
+                </p>
+              </div>
+              <p className="mt-5 border-t border-stone/60 pt-4 text-sm text-ink/60">
+                最新课程、访学与招生讯息，请关注官方微信公众号“文化中国成才俱乐部”。
               </p>
-            </div>
-          </Panel>
+            </Panel>
+
+            <Panel className="flex flex-col justify-between border-primary/15 bg-[radial-gradient(circle_at_top_right,rgba(150,46,42,0.08),transparent_60%),linear-gradient(180deg,#ffffff_0%,#faf5ee_100%)]">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary/65">At a Glance</p>
+                <dl className="mt-5 space-y-3.5">
+                  <div className="flex items-baseline justify-between border-b border-primary/10 pb-2.5">
+                    <dt className="text-sm text-ink/70">累计培养</dt>
+                    <dd className="font-serif text-2xl font-semibold text-primary">{SITE_STATS.cohorts} 期</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between border-b border-primary/10 pb-2.5">
+                    <dt className="text-sm text-ink/70">学员规模</dt>
+                    <dd className="font-serif text-2xl font-semibold text-primary">{SITE_STATS.totalAlumni} 人</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between">
+                    <dt className="text-sm text-ink/70">已结业学员</dt>
+                    <dd className="font-serif text-2xl font-semibold text-primary">{SITE_STATS.graduatedAlumni} 人</dd>
+                  </div>
+                </dl>
+              </div>
+              <p className="mt-5 text-xs text-ink/55">{SITE_STATS.asOfLabel}统计</p>
+            </Panel>
+          </div>
         </Section>
 
         <Section title="核心理念 / Mission & Principles">
@@ -61,32 +89,38 @@ export default function IntroPage() {
           title="核心页面 / Core Pages"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <Panel>
-              <h3 className="text-lg font-serif font-semibold text-ink">使命背景 / Mission</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/70">项目历史、愿景与精神坐标。</p>
-              <div className="mt-4">
-                <Button asChild variant="outline">
-                  <Link href="/intro/mission">进入 / Open</Link>
+            <Panel className="flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-serif font-semibold text-ink">使命背景 / Mission</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">项目发起历史、核心愿景与精神坐标。</p>
+              </div>
+              <div className="mt-5">
+                <Button asChild className="border-primary/25 text-primary hover:border-primary hover:bg-primary/5" variant="outline">
+                  <Link href="/intro/mission">了解使命背景 →</Link>
                 </Button>
               </div>
             </Panel>
 
-            <Panel>
-              <h3 className="text-lg font-serif font-semibold text-ink">培养宗旨 / Purpose</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/70">核心教育理念与培养维度。</p>
-              <div className="mt-4">
-                <Button asChild variant="outline">
-                  <Link href="/intro/purpose">进入 / Open</Link>
+            <Panel className="flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-serif font-semibold text-ink">培养宗旨 / Purpose</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">核心教育理念、培养维度与成长路径。</p>
+              </div>
+              <div className="mt-5">
+                <Button asChild className="border-primary/25 text-primary hover:border-primary hover:bg-primary/5" variant="outline">
+                  <Link href="/intro/purpose">了解培养宗旨 →</Link>
                 </Button>
               </div>
             </Panel>
 
-            <Panel>
-              <h3 className="text-lg font-serif font-semibold text-ink">师资嘉宾 / Faculty</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/70">导师名录。</p>
-              <div className="mt-4">
-                <Button asChild variant="outline">
-                  <Link href="/intro/faculty">进入 / Open</Link>
+            <Panel className="flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-serif font-semibold text-ink">师资嘉宾 / Faculty</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">海内外学界与业界授课导师及特邀嘉宾名录。</p>
+              </div>
+              <div className="mt-5">
+                <Button asChild className="border-primary/25 text-primary hover:border-primary hover:bg-primary/5" variant="outline">
+                  <Link href="/intro/faculty">浏览师资名录 →</Link>
                 </Button>
               </div>
             </Panel>
@@ -121,7 +155,7 @@ export default function IntroPage() {
 
         <Section title="资料与专栏 / Resources">
           <Link
-            className="group flex items-center justify-between rounded-2xl border border-stone bg-canvas/pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+            className="group flex items-center justify-between rounded-2xl border border-stone bg-canvas-pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
             href="/intro/zhou"
           >
             <div>

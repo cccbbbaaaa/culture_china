@@ -23,25 +23,34 @@ export default function PurposePage() {
           title="培养宗旨 / Purpose"
         />
 
-        {/* 引言部分 / Introduction */}
-        <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-          <div className="mx-auto max-w-screen-2xl px-4 py-16 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-4xl">
-              <p className="text-left font-serif text-xl leading-relaxed text-canvas md:text-2xl">
-                晨兴文化中国人才计划
-                <br />
-                旨在培养秉承中华文化之精神，
-                <br />
-                具有全球视野的未来社会各界的领袖人才。
-              </p>
+        {/* 新中式书卷引言卡 / Editorial Purpose Statement */}
+        <section className="mb-4">
+          <div className="relative overflow-hidden rounded-[28px] border border-primary/15 bg-[radial-gradient(circle_at_top_left,rgba(150,46,42,0.08),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(226,186,62,0.12),transparent_45%),linear-gradient(135deg,#ffffff_0%,#fbf7f1_100%)] px-6 py-8 shadow-[0_12px_36px_-24px_rgba(150,46,42,0.22)] sm:px-10 sm:py-11">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-primary/30 via-accent/60 to-transparent" />
+            <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+              <div className="border-l-[3px] border-primary pl-5 sm:pl-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary/65">Program Purpose</p>
+                <p className="mt-3 max-w-3xl font-serif text-xl font-medium leading-relaxed tracking-wide text-ink sm:text-2xl sm:leading-relaxed">
+                  晨兴文化中国人才计划，旨在培养秉承中华文化之精神、具有全球视野的未来社会各界领袖人才。
+                </p>
+                <p className="mt-3 text-sm tracking-wide text-ink/60">
+                  Cultivating future leaders grounded in Chinese culture and equipped with a global horizon.
+                </p>
+              </div>
+              <span
+                aria-hidden="true"
+                className="hidden shrink-0 select-none font-serif text-sm tracking-[0.65em] text-primary/25 [writing-mode:vertical-rl] md:inline-flex"
+              >
+                视域·情感·观点
+              </span>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* 核心内容 / Core Content */}
         <Section title="核心理念 / Core Philosophy">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <Panel className="relative overflow-hidden rounded-[28px] border border-stone bg-gradient-to-b from-canvas/pure to-stone/5 shadow-[0_25px_70px_-50px_rgba(15,23,42,0.35)] transition hover:-translate-y-0.5 hover:shadow-md lg:col-span-2">
+            <Panel className="relative overflow-hidden rounded-[28px] border border-stone bg-gradient-to-b from-canvas-pure to-stone/5 shadow-[0_25px_70px_-50px_rgba(15,23,42,0.35)] transition hover:-translate-y-0.5 hover:shadow-md lg:col-span-2">
               {/* 装饰纹理与高光 / Decorative texture and highlight */}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/30" />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,136,118,0.09),_transparent_60%)]" />
@@ -116,7 +125,7 @@ export default function PurposePage() {
             ].map((item) => (
               <Panel
                 key={item.id}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-stone/60 bg-gradient-to-br from-canvas/pure to-white/70 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-white hover:shadow-md"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-stone/60 bg-gradient-to-br from-canvas-pure to-white/70 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-white hover:shadow-md"
               >
                 <div className="relative z-10 flex flex-1 flex-col gap-3">
                   <div className="flex items-start justify-between gap-4">

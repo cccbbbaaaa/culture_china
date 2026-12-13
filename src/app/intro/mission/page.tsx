@@ -81,20 +81,22 @@ export default function MissionPage() {
           title="使命背景 / Mission & Background"
         />
 
-      <section className="pt-4 pb-8">
-        <div className="space-y-5 font-serif text-base leading-relaxed tracking-wide text-ink/85">
-          {summaryParagraphs.map((paragraph) => (
-            <p key={paragraph} className="indent-8">
-              {paragraph}
-            </p>
-          ))}
-        </div>
+      <section className="pb-6">
+        <Panel className="border-primary/15 bg-gradient-to-br from-canvas-pure via-canvas-pure to-[#fbf7f2]">
+          <div className="mx-auto max-w-4xl space-y-5 border-l-2 border-primary/35 pl-5 font-serif text-base leading-8 tracking-wide text-ink/85 sm:pl-7 sm:text-[1.0625rem]">
+            {summaryParagraphs.map((paragraph) => (
+              <p key={paragraph} className="indent-8">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </Panel>
       </section>
 
       <Section description="以文化为根，以世界为域，形成兼具精神引领与实践锻造的培养框架。" title="核心理念 / Core Pillars">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {pillars.map((pillar) => (
-            <Panel key={pillar.title} className="h-full border border-stone/70 bg-canvas/pure/80">
+            <Panel key={pillar.title} className="h-full border border-stone/70 bg-canvas-pure/90">
               <h3 className="text-xl font-serif font-semibold text-primary">{pillar.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-ink/80">{pillar.description}</p>
             </Panel>

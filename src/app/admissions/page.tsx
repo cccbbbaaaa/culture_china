@@ -73,32 +73,38 @@ export default async function AdmissionsPage() {
 
 
 
-        <Section title="招生对象与规模">
-          <Panel>
-            <ul className="space-y-2 text-base leading-relaxed text-ink/80">
-              <li>· 每年全校范围选拔约 30 名学生（低年级/高年级均可，需至少 1 年在校）。</li>
-              <li>· 认同中华文化精神，致力于成为具全球视野的未来领袖人才。</li>
-              <li>· 入班需保持出勤；如有 ≥4 个月线下交流计划，建议暂缓报名。</li>
-            </ul>
-          </Panel>
-        </Section>
+        <Section title="招生概览与项目亮点 / Overview & Highlights">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Panel className="flex flex-col justify-between">
+              <div>
+                <h3 className="font-serif text-xl font-semibold text-primary">招生对象与规模</h3>
+                <ul className="mt-4 space-y-3 text-base leading-relaxed text-ink/80">
+                  <li>· 每年全校范围选拔约 {SITE_STATS.annualIntakeApprox} 名学生（低年级/高年级均可，需至少 1 年在校）。</li>
+                  <li>· 认同中华文化精神，致力于成为具有全球视野的未来领袖人才。</li>
+                  <li>· 入班需保持稳定出勤；如有 ≥4 个月线下交流计划，建议暂缓报名。</li>
+                </ul>
+              </div>
+            </Panel>
 
-        <Section title="项目亮点 / Highlights">
-          <Panel>
-            <ul className="space-y-2 text-base leading-relaxed text-ink/80">
-              <li>
-                · 自 {SITE_STATS.foundedYear} 年起（{SITE_STATS.asOfLabel}）已培养 {SITE_STATS.cohorts} 期、{SITE_STATS.totalAlumni} 名学员；已结业学员 {SITE_STATS.graduatedAlumni} 人。
-              </li>
-              <li>
-                · 历届结业学员中，{SITE_STATS.outcomes.overseasStudyRate} 赴哈佛、MIT、斯坦福、耶鲁、牛津、剑桥等海外留学；{SITE_STATS.outcomes.domesticStudyRate} 在北大、清华、浙大等国内深造。
-              </li>
-              <li>
-                · {SITE_STATS.outcomes.careerAndStartupRate} 自主创业或就业，涌现罗德学者、富布莱特学者、海内外高校教师、企业家与公益发起人。
-              </li>
-              <li>· 课程 + 访学 + 论坛 + 公益实践 + 导师制，全程关注与个别指导。</li>
-            </ul>
-            <p className="mt-4 text-xs text-ink/55">{SITE_STATS.outcomes.footnote}</p>
-          </Panel>
+            <Panel className="flex flex-col justify-between border-primary/15 bg-gradient-to-br from-canvas-pure via-canvas-pure to-[#fbf7f2]">
+              <div>
+                <h3 className="font-serif text-xl font-semibold text-primary">项目亮点</h3>
+                <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-ink/80">
+                  <li>
+                    · 自 {SITE_STATS.foundedYear} 年起（{SITE_STATS.asOfLabel}）已培养 {SITE_STATS.cohorts} 期、{SITE_STATS.totalAlumni} 名学员；已结业学员 {SITE_STATS.graduatedAlumni} 人。
+                  </li>
+                  <li>
+                    · 历届结业学员中，{SITE_STATS.outcomes.overseasStudyRate} 赴哈佛、MIT、斯坦福、耶鲁、牛津、剑桥等海外留学；{SITE_STATS.outcomes.domesticStudyRate} 在北大、清华、浙大等国内深造。
+                  </li>
+                  <li>
+                    · {SITE_STATS.outcomes.careerAndStartupRate} 自主创业或就业，涌现罗德学者、富布莱特学者、海内外高校教师、企业家与公益发起人。
+                  </li>
+                  <li>· 课程 + 访学 + 论坛 + 公益实践 + 导师制，全程关注与个别指导。</li>
+                </ul>
+              </div>
+              <p className="mt-4 text-xs text-ink/55">{SITE_STATS.outcomes.footnote}</p>
+            </Panel>
+          </div>
         </Section>
 
         <Section
@@ -136,15 +142,16 @@ export default async function AdmissionsPage() {
 
 
 
-        <Section  title="关注公众号 / Follow ">
-          <Panel>
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-              <div className="relative h-28 w-28 overflow-hidden rounded border border-stone">
+        <Section title="关注公众号 / Follow">
+          <Panel className="border-primary/15 bg-gradient-to-r from-canvas-pure via-canvas-pure to-[#fbf7f2]">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-stone bg-canvas-pure shadow-sm">
                 <Image alt="公众号二维码 / WeChat QR" fill sizes="112px" src="/images/branding/wechat_code.jpg" />
               </div>
               <div>
-                <p className="text-sm leading-relaxed text-ink/80">扫码关注获取最新招生动态与咨询入口（以最新推文为准）。</p>
-                <p className="mt-2 text-sm text-ink/60">Scan for the latest admissions updates; follow the newest WeChat post.</p>
+                <p className="font-serif text-lg font-semibold text-ink">官方微信公众号：文化中国成才俱乐部</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/80">扫码关注获取最新招生动态、宣讲预告与报名入口。</p>
+                <p className="mt-1 text-sm text-ink/60">Scan to follow official updates and admissions announcements.</p>
               </div>
             </div>
           </Panel>
@@ -185,7 +192,7 @@ const AdmissionsHighlights = async () => {
       {resources.map((item) => (
         <Link
           key={`${item.title}-${item.url}`}
-          className="group flex h-full flex-col rounded-xl border border-stone bg-canvas/pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          className="group flex h-full flex-col rounded-xl border border-stone bg-canvas-pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
           href={item.url}
           prefetch={false}
           rel="noreferrer"
