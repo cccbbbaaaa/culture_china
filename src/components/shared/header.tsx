@@ -5,14 +5,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, X } from "lucide-react";
 
+import { isEnglishPath, toChinesePath, toEnglishPath } from "@/lib/i18n/routes";
 import { cn } from "@/lib/utils";
 
 type NavChild = { name: string; href: string };
 type NavItem = { name: string; href: string; children?: NavChild[] };
 
-const navigation: NavItem[] = [
+const zhNavigation: NavItem[] = [
   { name: "首页", href: "/" },
   {
     name: "计划介绍",
@@ -52,9 +53,32 @@ const navigation: NavItem[] = [
   { name: "招生信息", href: "/admissions" },
 ];
 
+const enNavigation: NavItem[] = [
+  { name: "Home", href: "/en" },
+  {
+    name: "About",
+    href: "/en/intro",
+    children: [
+      { name: "Mission & History", href: "/en/intro/mission" },
+      { name: "Philosophy & Purpose", href: "/en/intro/purpose" },
+      { name: "Faculty & Mentors", href: "/en/intro/faculty" },
+      { name: "In Memory of Prof. Zhou", href: "/en/intro/zhou" },
+    ],
+  },
+  {
+    name: "Scholars",
+    href: "/en/alumni",
+    children: [
+      { name: "Featured Scholars", href: "/en/alumni" },
+      { name: "Cohort Directory", href: "/en/alumni/profiles" },
+    ],
+  },
+  { name: "Selection & Impact", href: "/en/admissions" },
+];
+
 const isNavItemActive = (pathname: string | null, href: string) => {
   if (!pathname) return false;
-  if (href === "/") return pathname === "/";
+  if (href === "/" || href === "/en") return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 };
 
@@ -71,31 +95,54 @@ export const Header = () => {
     return null;
   }
 
+  const isEn = isEnglishPath(pathname);
+  const navigation = isEn ? enNavigation : zhNavigation;
+  const homeHref = isEn ? "/en" : "/";
+  const switchHref = isEn ? toChinesePath(pathname) : toEnglishPath(pathname);
+  const switchLabel = isEn ? "中文" : "EN";
+  const switchAriaLabel = isEn ? "切换至中文版" : "Switch to English version";
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-stone/80 bg-canvas/85 shadow-[0_1px_12px_-4px_rgba(31,41,55,0.08)] backdrop-blur-md">
       <nav aria-label="Global" className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-24 items-center justify-between">
+        <div className="flex h-24 items-center justify-between gap-4">
           {/* Logo */}
-          <div className="flex items-center">
-            <Link className="flex items-center gap-3" href="/">
+          <div className="flex min-w-0 items-center">
+            <Link className="flex items-center gap-3" href={homeHref}>
               <Image
-                alt="晨兴文化中国人才计划 Icon / Program icon"
-                className="object-contain"
-                height={60}
+                alt={isEn ? "Morningside Cultural China Scholars Program" : "晨兴文化中国人才计划"}
+                className="shrink-0 object-contain"
+                height={58}
                 src="/images/branding/icon.svg"
-                width={60}
+                width={58}
               />
-              <div className="hidden sm:block">
-                <p className="font-serif text-lg font-semibold leading-tight text-primary md:text-xl xl:text-2xl">
-                  晨兴文化中国人才计划
-                </p>
-              </div>
-              <span className="font-serif text-lg font-semibold text-primary sm:hidden">文化中国</span>
+              {isEn ? (
+                <>
+                  <div className="hidden sm:block">
+                    <p className="font-serif text-lg font-semibold leading-tight text-primary md:text-xl">
+                      Cultural China · ZJU
+                    </p>
+                    <p className="text-[11px] tracking-[0.14em] text-ink/55 uppercase">
+                      Morningside Scholars Program
+                    </p>
+                  </div>
+                  <span className="font-serif text-base font-semibold text-primary sm:hidden">Cultural China</span>
+                </>
+              ) : (
+                <>
+                  <div className="hidden sm:block">
+                    <p className="font-serif text-lg font-semibold leading-tight text-primary md:text-xl xl:text-2xl">
+                      晨兴文化中国人才计划
+                    </p>
+                  </div>
+                  <span className="font-serif text-lg font-semibold text-primary sm:hidden">文化中国</span>
+                </>
+              )}
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex lg:flex-nowrap lg:items-center lg:gap-8">
+          {/* Desktop Navigation + Language Switcher */}
+          <div className="hidden lg:flex lg:flex-nowrap lg:items-center lg:gap-7">
             {navigation.map((item) => {
               const hasChildren = Boolean(item.children?.length);
               const isActive = isNavItemActive(pathname, item.href);
@@ -104,7 +151,8 @@ export const Header = () => {
                 <div key={item.name} className="group relative py-2">
                   <Link
                     className={cn(
-                      "relative inline-flex items-center gap-1 whitespace-nowrap font-serif text-lg transition-colors duration-200 xl:text-[1.1875rem]",
+                      "relative inline-flex items-center gap-1 whitespace-nowrap font-serif transition-colors duration-200",
+                      isEn ? "text-base tracking-wide xl:text-[1.0625rem]" : "text-lg xl:text-[1.1875rem]",
                       isActive ? "font-semibold text-primary" : "text-ink/85 hover:text-primary"
                     )}
                     href={item.href}
@@ -128,7 +176,7 @@ export const Header = () => {
                     />
                   </Link>
                   {hasChildren ? (
-                    <div className="pointer-events-none absolute left-1/2 top-full z-40 w-56 -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
+                    <div className="pointer-events-none absolute left-1/2 top-full z-40 w-60 -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
                       <div className="rounded-2xl border border-stone/80 bg-canvas-pure/95 p-3 shadow-xl backdrop-blur-md">
                         {item.children?.map((child) => {
                           const isChildActive = pathname === child.href;
@@ -153,12 +201,33 @@ export const Header = () => {
                 </div>
               );
             })}
+
+            <Link
+              aria-label={switchAriaLabel}
+              className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-canvas-pure px-3.5 py-1.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary hover:bg-primary/5"
+              href={switchHref}
+            >
+              <Globe aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>{switchLabel}</span>
+            </Link>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="flex lg:hidden">
+          {/* Mobile Controls: Quick Lang Toggle + Menu Button */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <Link
+              aria-label={switchAriaLabel}
+              className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-canvas-pure px-2.5 py-1 text-xs font-medium text-primary shadow-sm transition hover:border-primary hover:bg-primary/5"
+              href={switchHref}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setMobileSubmenu(null);
+              }}
+            >
+              <Globe aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>{switchLabel}</span>
+            </Link>
             <button
-              aria-label={mobileMenuOpen ? "关闭菜单" : "打开菜单"}
+              aria-label={mobileMenuOpen ? (isEn ? "Close menu" : "关闭菜单") : (isEn ? "Open menu" : "打开菜单")}
               className="inline-flex items-center justify-center rounded-lg p-2 text-ink transition hover:bg-stone/30 hover:text-primary"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               type="button"
@@ -202,7 +271,7 @@ export const Header = () => {
                     </Link>
                     {hasChildren ? (
                       <button
-                        aria-label={`${isOpen ? "收起" : "展开"}${item.name}`}
+                        aria-label={`${isOpen ? (isEn ? "Collapse" : "收起") : (isEn ? "Expand" : "展开")} ${item.name}`}
                         className="rounded-full p-1 text-ink/70 transition hover:text-primary"
                         onClick={() => setMobileSubmenu(isOpen ? null : item.name)}
                         type="button"

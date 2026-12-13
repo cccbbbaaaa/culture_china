@@ -13,13 +13,15 @@ export interface Faculty {
 
 interface FacultyCarouselProps {
   faculty: Faculty[];
+  locale?: "zh" | "en";
 }
 
 /**
  * 师资墙自动滚动轮播组件
  * Auto-scrolling faculty carousel component
  */
-export const FacultyCarousel = ({ faculty }: FacultyCarouselProps) => {
+export const FacultyCarousel = ({ faculty, locale = "zh" }: FacultyCarouselProps) => {
+  const isEn = locale === "en";
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<number | null>(null);
   const isPausedRef = useRef(false);
@@ -78,7 +80,7 @@ export const FacultyCarousel = ({ faculty }: FacultyCarouselProps) => {
   }, [faculty.length]);
 
   if (faculty.length === 0) {
-    return <div className="mt-6 text-sm text-ink/60">暂无师资信息</div>;
+    return <div className="mt-6 text-sm text-ink/60">{isEn ? "No faculty information available." : "暂无师资信息"}</div>;
   }
 
   // 复制内容以实现无缝循环 / Duplicate content for seamless loop
@@ -142,7 +144,9 @@ export const FacultyCarousel = ({ faculty }: FacultyCarouselProps) => {
         })}
       </div>
 
-      <p className="mt-2 text-xs text-ink/45 sm:hidden">左右滑动可查看更多导师</p>
+      <p className="mt-2 text-xs text-ink/45 sm:hidden">
+        {isEn ? "Swipe horizontally to explore more mentors" : "左右滑动可查看更多导师"}
+      </p>
     </div>
   );
 };

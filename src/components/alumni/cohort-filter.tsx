@@ -6,26 +6,34 @@ import { useTransition } from "react";
 interface CohortFilterProps {
   cohorts: number[];
   currentCohort: number | null;
+  basePath?: string;
+  locale?: "zh" | "en";
 }
 
-export const CohortFilter = ({ cohorts, currentCohort }: CohortFilterProps) => {
+export const CohortFilter = ({
+  cohorts,
+  currentCohort,
+  basePath = "/alumni/profiles",
+  locale = "zh",
+}: CohortFilterProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
+  const isEn = locale === "en";
 
   const handleChange = (cohort: number) => {
     startTransition(() => {
       const params = new URLSearchParams(searchParams.toString());
       params.set("cohort", cohort.toString());
       params.set("take", "6");
-      router.push(`/alumni/profiles?${params.toString()}`);
+      router.push(`${basePath}?${params.toString()}`);
     });
   };
 
   return (
     <div className="space-y-2">
       <label className="text-sm font-medium text-ink/70" htmlFor="cohort-select">
-        选择期数 / Select cohort
+        {isEn ? "Select Cohort" : "选择期数 / Select cohort"}
       </label>
       <div className="relative w-full max-w-xs">
         <select
@@ -40,10 +48,10 @@ export const CohortFilter = ({ cohorts, currentCohort }: CohortFilterProps) => {
             }
           }}
         >
-          {currentCohort === null ? <option value="">选择期数</option> : null}
+          {currentCohort === null ? <option value="">{isEn ? "Select a cohort" : "选择期数"}</option> : null}
           {cohorts.map((cohort) => (
             <option key={cohort} value={cohort}>
-              第 {cohort} 期
+              {isEn ? `Cohort ${cohort}` : `第 ${cohort} 期`}
             </option>
           ))}
         </select>
@@ -58,13 +66,10 @@ export const CohortFilter = ({ cohorts, currentCohort }: CohortFilterProps) => {
         <div className="flex items-center justify-center pt-2">
           <div className="flex flex-col items-center gap-3">
             <div className="h-10 w-10 animate-spin rounded-full border-4 border-stone/30 border-t-primary" />
-            <p className="text-xs text-ink/60">加载中 / Loading...</p>
+            <p className="text-xs text-ink/60">{isEn ? "Loading..." : "加载中 / Loading..."}</p>
           </div>
         </div>
       ) : null}
     </div>
   );
 };
-
-
-

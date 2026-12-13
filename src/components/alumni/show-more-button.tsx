@@ -7,13 +7,22 @@ interface ShowMoreButtonProps {
   cohort: number;
   currentTake: number;
   totalCount: number;
+  basePath?: string;
+  locale?: "zh" | "en";
 }
 
-export const ShowMoreButton = ({ cohort, currentTake, totalCount }: ShowMoreButtonProps) => {
+export const ShowMoreButton = ({
+  cohort,
+  currentTake,
+  totalCount,
+  basePath = "/alumni/profiles",
+  locale = "zh",
+}: ShowMoreButtonProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [lastScrollY, setLastScrollY] = useState<number | null>(null);
+  const isEn = locale === "en";
 
   useEffect(() => {
     if (!isPending && lastScrollY !== null) {
@@ -30,7 +39,7 @@ export const ShowMoreButton = ({ cohort, currentTake, totalCount }: ShowMoreButt
       const params = new URLSearchParams(searchParams.toString());
       params.set("cohort", cohort.toString());
       params.set("take", String(currentTake + 6));
-      router.push(`/alumni/profiles?${params.toString()}`, { scroll: false });
+      router.push(`${basePath}?${params.toString()}`, { scroll: false });
     });
   };
 
@@ -46,22 +55,15 @@ export const ShowMoreButton = ({ cohort, currentTake, totalCount }: ShowMoreButt
         onClick={handleClick}
         type="button"
       >
-        显示更多 / Show more
+        {isEn ? "Load More Scholars" : "显示更多 / Show more"}
       </button>
 
       {isPending ? (
         <div className="flex flex-col items-center gap-2 text-xs text-ink/60">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-stone/30 border-t-primary" />
-          <p>加载中 / Loading...</p>
+          <p>{isEn ? "Loading..." : "加载中 / Loading..."}</p>
         </div>
       ) : null}
     </div>
   );
 };
-
-
-
-
-
-
-

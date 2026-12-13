@@ -27,30 +27,33 @@ interface AlumniCardListProps {
     bioZh: string | null;
     websiteUrl: string | null;
   }>;
+  locale?: "zh" | "en";
 }
 
-const splitBioLines = (bio: string) => {
+const splitBioLines = (bio: string, isEn: boolean) => {
+  const delimiter = isEn ? /\n/g : /\n|；/g;
   return bio
-    .split(/\n|；/g)
+    .split(delimiter)
     .map((line) => line.trim())
     .filter(Boolean);
 };
 
-const formatCohortMajor = (cohort: number | null, major: string | null) => {
-  const cohortText = cohort ? `第 ${cohort} 期` : "期数未知";
+const formatCohortMajor = (cohort: number | null, major: string | null, isEn: boolean) => {
+  const cohortText = cohort ? (isEn ? `Cohort ${cohort}` : `第 ${cohort} 期`) : isEn ? "Cohort N/A" : "期数未知";
   return major ? `${cohortText} · ${major}` : cohortText;
 };
 
 interface CollapsibleBioProps {
   bioLines: string[];
   emptyText?: string;
+  isEn: boolean;
 }
 
-const CollapsibleBio = ({ bioLines, emptyText }: CollapsibleBioProps) => {
+const CollapsibleBio = ({ bioLines, emptyText, isEn }: CollapsibleBioProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isTruncated, setIsTruncated] = useState(false);
   const clampRef = useRef<HTMLParagraphElement | null>(null);
-  const fullBioText = bioLines.join("；");
+  const fullBioText = bioLines.join(isEn ? " " : "；");
 
   useEffect(() => {
     if (isExpanded) return;
@@ -99,18 +102,20 @@ const CollapsibleBio = ({ bioLines, emptyText }: CollapsibleBioProps) => {
           onClick={() => setIsExpanded((prev) => !prev)}
           type="button"
         >
-          {isExpanded ? "收起简介" : "展开全文"}
+          {isExpanded ? (isEn ? "Show less" : "收起简介") : isEn ? "Read more" : "展开全文"}
         </button>
       ) : null}
     </>
   );
 };
 
-export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps) => {
+export const AlumniCardList = ({ photoCards, noPhotoCards, locale = "zh" }: AlumniCardListProps) => {
+  const isEn = locale === "en";
+
   if (photoCards.length === 0 && noPhotoCards.length === 0) {
     return (
       <div className="rounded-xl border border-stone/60 bg-canvas-pure p-6 text-sm text-ink/70">
-        暂无学员资料
+        {isEn ? "No scholar profiles available for this cohort yet." : "暂无学员资料"}
       </div>
     );
   }
@@ -126,7 +131,7 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
           transition={{ duration: 0.3 }}
         >
           {photoCards.map((row, index) => {
-            const bioLines = splitBioLines(row.bioZh ?? "");
+            const bioLines = splitBioLines(row.bioZh ?? "", isEn);
 
             return (
               <motion.div
@@ -139,7 +144,7 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
                 <div className="relative h-60 w-full bg-stone/15 sm:h-auto sm:min-h-[210px] sm:w-[152px] sm:shrink-0">
                   {row.photoUrl ? (
                     <Image
-                      alt={`${row.name} 照片 / photo`}
+                      alt={isEn ? `${row.name} portrait` : `${row.name} 照片 / photo`}
                       className="object-cover object-top"
                       fill
                       sizes="(max-width: 640px) 100vw, 152px"
@@ -151,15 +156,19 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
                 <div className="flex min-w-0 flex-1 flex-col justify-between p-5">
                   <div>
                     <p className="font-serif text-lg font-semibold tracking-wide text-ink">{row.name}</p>
-                    <p className="mt-1 text-sm text-ink/65">{formatCohortMajor(row.cohort, row.major)}</p>
-                    <CollapsibleBio bioLines={bioLines} emptyText="暂无个人简介" />
+                    <p className="mt-1 text-sm text-ink/65">{formatCohortMajor(row.cohort, row.major, isEn)}</p>
+                    <CollapsibleBio
+                      bioLines={bioLines}
+                      emptyText={isEn ? "Biography forthcoming." : "暂无个人简介"}
+                      isEn={isEn}
+                    />
                   </div>
 
                   {isValidWebsiteUrl(row.websiteUrl) ? (
                     <p className="mt-3 border-t border-stone/40 pt-3 text-sm text-ink/70">
-                      个人主页：
+                      {isEn ? "Website: " : "个人主页："}
                       <a
-                        className="ml-1.5 break-all text-primary hover:underline"
+                        className="ml-1 break-all text-primary hover:underline"
                         href={normalizeUrl(row.websiteUrl)}
                         rel="noreferrer"
                         target="_blank"
@@ -183,7 +192,7 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
           transition={{ duration: 0.3, delay: photoCards.length * 0.05 + 0.15 }}
         >
           {noPhotoCards.map((row, index) => {
-            const bioLines = splitBioLines(row.bioZh ?? "");
+            const bioLines = splitBioLines(row.bioZh ?? "", isEn);
             return (
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
@@ -194,14 +203,14 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
               >
                 <div>
                   <p className="font-serif text-lg font-semibold tracking-wide text-ink">{row.name}</p>
-                  <p className="mt-1 text-sm text-ink/65">{formatCohortMajor(row.cohort, row.major)}</p>
-                  <CollapsibleBio bioLines={bioLines} />
+                  <p className="mt-1 text-sm text-ink/65">{formatCohortMajor(row.cohort, row.major, isEn)}</p>
+                  <CollapsibleBio bioLines={bioLines} isEn={isEn} />
                 </div>
                 {isValidWebsiteUrl(row.websiteUrl) ? (
                   <p className="mt-3 border-t border-stone/40 pt-3 text-sm text-ink/70">
-                    个人主页：
+                    {isEn ? "Website: " : "个人主页："}
                     <a
-                      className="ml-1.5 break-all text-primary hover:underline"
+                      className="ml-1 break-all text-primary hover:underline"
                       href={normalizeUrl(row.websiteUrl)}
                       rel="noreferrer"
                       target="_blank"

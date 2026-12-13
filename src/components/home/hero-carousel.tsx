@@ -42,6 +42,7 @@ export interface HeroCarouselProps {
    * 是否全宽铺满（用于首页首屏）/ Full-bleed layout for hero
    */
   isFullBleed?: boolean;
+  locale?: "zh" | "en";
   className?: string;
 }
 
@@ -49,7 +50,8 @@ export interface HeroCarouselProps {
  * 首页首屏轮播（纯展示交互，不涉及数据请求）
  * Hero carousel (UI-only interaction, no data fetching)
  */
-export const HeroCarousel = ({ slides, isFullBleed = false, className }: HeroCarouselProps) => {
+export const HeroCarousel = ({ slides, isFullBleed = false, locale = "zh", className }: HeroCarouselProps) => {
+  const isEn = locale === "en";
   const safeSlides = useMemo(() => (slides.length > 0 ? slides : []), [slides]);
   const [activeIndex, setActiveIndex] = useState(0);
   const timerRef = useRef<number | null>(null);
@@ -190,7 +192,9 @@ export const HeroCarousel = ({ slides, isFullBleed = false, className }: HeroCar
 
           {/* 文案区域：上图下文 */}
           <div className="px-6 py-6 sm:px-10 sm:py-9">
-            <p className="text-xs font-medium uppercase tracking-widest text-primary/80">视域 · 情感 · 观点</p>
+            <p className="text-xs font-medium uppercase tracking-widest text-primary/80">
+              {isEn ? "Horizon · Empathy · Perspective" : "视域 · 情感 · 观点"}
+            </p>
             {activeHref ? (
               <Link
                 href={activeHref}
@@ -198,7 +202,7 @@ export const HeroCarousel = ({ slides, isFullBleed = false, className }: HeroCar
                 rel="noreferrer"
                 target="_blank"
                 className="group mt-3 inline-flex items-center gap-2"
-                aria-label="查看原文"
+                aria-label={isEn ? "Read more" : "查看原文"}
               >
                 <h2 className="text-[clamp(1.5rem,2.8vw,2.75rem)] font-serif font-semibold leading-tight text-ink transition-colors group-hover:text-primary">
                   {activeSlide.title}
