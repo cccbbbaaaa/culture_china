@@ -54,11 +54,11 @@ export default async function ActivitiesOthersPage({ searchParams }: ActivitiesO
         />
 
         <Section
-          description="展示“活动-其他活动”类别推文，未来可扩展更多类型的专题活动。"
+          description="收录工作坊、跨界沙龙与公益实践等专题活动回顾，点击卡片即可阅读全文。"
           title="活动推文 / Special Events"
         >
           {resources.length === 0 ? (
-            <Panel className="border-dashed text-sm text-ink/60">暂无相关推文，待后台录入后自动展示。</Panel>
+            <Panel className="text-sm text-ink/60">暂无相关活动回顾，敬请期待。</Panel>
           ) : (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {resources.map((item) => (

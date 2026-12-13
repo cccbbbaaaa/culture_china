@@ -38,7 +38,7 @@ export default async function ActivitiesForumPage({ searchParams }: ActivitiesFo
         />
 
         <Section
-          description="后台将按推文类型“活动-年度论坛”自动同步，点击卡片即可跳转微信公众号阅读全文。"
+          description="汇总历届年度论坛回顾与嘉宾对话，点击卡片即可前往微信公众号阅读全文。"
           title="年度论坛推文 / Forum Highlights"
         >
           <Suspense fallback={<ListFallback message="年度论坛推文加载中..." />}>
@@ -70,7 +70,7 @@ const ForumFeed = async ({ page }: { page: number }) => {
   const resources = rows.slice(0, PAGE_SIZE);
 
   if (resources.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">暂无年度论坛推文，上传后会自动显示最近内容。</Panel>;
+    return <Panel className="text-sm text-ink/60">暂无年度论坛回顾，敬请期待。</Panel>;
   }
 
   return (

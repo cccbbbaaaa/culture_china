@@ -20,7 +20,7 @@ export const RESOURCE_TYPE_MAP: Record<string, ResourceTypeConfig> = {
   "活动-访学交流": { section: "activities", label: "访学交流" },
   "活动-其他活动": { section: "activities", label: "其他活动" },
   "招生-招生活动": { section: "admissions", label: "招生活动" },
-  "课程-课程回顾/新闻场记": { section: "curriculum", label: "课程回顾 · Notes" },
+  "课程-课程回顾/新闻场记": { section: "curriculum", label: "课程回顾" },
   "校友故事/随笔/专栏": { section: "stories", label: "校友故事" },
 };
 

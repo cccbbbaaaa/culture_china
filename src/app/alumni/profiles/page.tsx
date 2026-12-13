@@ -58,7 +58,7 @@ export default async function AlumniProfilesPage({ searchParams }: AlumniProfile
             { label: "学员风采", href: "/alumni" },
             { label: "各期学员", href: "/alumni/profiles" },
           ]}
-          subtitle="按期数浏览学员名录；每次加载 6 个，点击“显示更多”逐步展开。"
+          subtitle="按届次浏览历届文化中国学员名录与个人风采。"
           title="各期学员 / Alumni Profiles"
         />
 

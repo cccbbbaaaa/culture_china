@@ -73,7 +73,7 @@ const CurriculumFeed = async ({ page }: { page: number }) => {
   const resources = rows.slice(0, PAGE_SIZE);
 
   if (resources.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">暂无课程推文，待后台录入。</Panel>;
+    return <Panel className="text-sm text-ink/60">暂无课程回顾，敬请期待。</Panel>;
   }
 
   return (

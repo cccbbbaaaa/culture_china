@@ -44,7 +44,7 @@ export default async function AlumniStoriesPage({ searchParams }: AlumniStoriesP
           title="校友故事 / Stories"
         />
 
-        <Section description="后台使用“校友故事/随笔/专栏”类型推文，即可同步至此。" title="精选推文 / Articles">
+        <Section description="汇集历届校友随笔、人物访谈与专栏文章，点击卡片即可前往微信公众号阅读全文。" title="精选推文 / Articles">
           <Suspense fallback={<ListFallback message="校友故事加载中..." />}>
             <StoriesFeed page={page} />
           </Suspense>
@@ -78,7 +78,7 @@ const StoriesFeed = async ({ page }: { page: number }) => {
   const resources = rows.slice(0, PAGE_SIZE);
 
   if (resources.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">暂无校友故事推文，待后台录入。</Panel>;
+    return <Panel className="text-sm text-ink/60">暂无校友故事，敬请期待。</Panel>;
   }
 
   return (

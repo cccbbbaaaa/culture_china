@@ -38,7 +38,7 @@ export default async function ActivitiesVisitsPage({ searchParams }: ActivitiesV
         />
 
         <Section
-          description="聚焦“活动-访学交流”类型推文，每次访问均从数据库实时获取最新内容。"
+          description="汇集历届国内外访学与文化考察纪实，点击卡片即可前往微信公众号阅读全文。"
           title="访学交流推文 / Study Visits"
         >
           <Suspense fallback={<ListFallback message="访学交流内容加载中..." />}>
@@ -69,7 +69,7 @@ const VisitsFeed = async ({ page }: { page: number }) => {
   const resources = rows.slice(0, PAGE_SIZE);
 
   if (resources.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">暂无访学推文，上传后将自动展示最近内容。</Panel>;
+    return <Panel className="text-sm text-ink/60">暂无访学交流回顾，敬请期待。</Panel>;
   }
 
   return (

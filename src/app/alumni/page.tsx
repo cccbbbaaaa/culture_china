@@ -45,7 +45,7 @@ export default async function AlumniPage({ searchParams }: AlumniPageProps) {
 
         <Section
           className="mt-12"
-          description="收录学员的随笔、故事与专栏精选，内容来源于后台上传的微信公众号推文。"
+          description="收录历届学员的随笔、人物访谈与专栏精选，点击即可阅读全文。"
           title="校友故事 / Stories"
         >
           <Suspense fallback={<LoadingPanel message="校友故事加载中..." />}>
@@ -172,7 +172,7 @@ const StoriesPreview = async () => {
     .limit(3);
 
   if (rows.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">暂无校友随笔，待后台录入后自动展示。</Panel>;
+    return <Panel className="text-sm text-ink/60">暂无校友随笔，敬请期待。</Panel>;
   }
 
   return (

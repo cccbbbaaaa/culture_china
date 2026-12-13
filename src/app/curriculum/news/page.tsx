@@ -40,7 +40,7 @@ export default async function CurriculumNewsPage({ searchParams }: CurriculumNew
           title="课程教学 · 新闻场记"
         />
 
-        <Section description="管理后台上传“课程-课程回顾/新闻场记”推文后，这里会自动同步。" title="课程新闻 / Course Notes">
+        <Section description="汇集历次课堂研讨与名家讲座回顾，点击卡片即可前往微信公众号阅读全文。" title="课程新闻 / Course Notes">
           <Suspense fallback={<ListFallback message="课程新闻加载中..." />}>
             <CurriculumNewsFeed page={page} />
           </Suspense>

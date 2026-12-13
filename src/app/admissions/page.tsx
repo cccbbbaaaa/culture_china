@@ -136,7 +136,7 @@ export default async function AdmissionsPage() {
           </Panel>
         </Section>
 
-        <Section description="同步公众号招生活动推文，方便快速获取报名相关动态。" title="往年招生回顾 / Recruitment Highlights">
+        <Section description="浏览历届招生宣讲、开放日与报名资讯回顾。" title="往年招生回顾 / Recruitment Highlights">
           <Suspense fallback={<ListFallback message="招生活动加载中..." />}>
             <AdmissionsHighlights />
           </Suspense>

@@ -79,7 +79,7 @@ const ActivitiesFeed = async ({ page }: { page: number }) => {
   const resources = rows.slice(0, PAGE_SIZE);
 
   if (resources.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">暂无数据，待后台录入后自动展示。</Panel>;
+    return <Panel className="text-sm text-ink/60">暂无活动回顾，敬请期待。</Panel>;
   }
 
   return (
@@ -94,8 +94,10 @@ const ActivitiesFeed = async ({ page }: { page: number }) => {
             rel="noreferrer"
             target="_blank"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-xs font-medium tracking-wide text-accent">{getResourceTypeLabel(item.type) ?? "活动"}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium tracking-wide text-primary">
+                {getResourceTypeLabel(item.type) ?? "活动"}
+              </span>
               <span className="text-xs text-ink/55">{formatDate(item.publishedAt)}</span>
             </div>
             <h3 className="mt-3 text-lg font-serif font-semibold text-ink group-hover:text-primary">{item.title}</h3>
@@ -130,7 +132,7 @@ const GalleryGrid = async () => {
     .orderBy(asc(activityMedia.sortOrder), desc(activityMedia.updatedAt));
 
   if (galleryItems.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">图库暂无内容，请在后台上传活动图片。</Panel>;
+    return <Panel className="text-sm text-ink/60">活动影像整理中，敬请期待。</Panel>;
   }
 
   return (

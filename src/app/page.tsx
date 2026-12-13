@@ -12,6 +12,7 @@ import { PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
 import { activityMedia, externalResources, mediaAssets } from "@/db/schema";
 import { db } from "@/lib/db";
+import { getResourceTypeLabel } from "@/lib/resource-types";
 
 export const dynamic = "force-dynamic";
 
@@ -21,28 +22,28 @@ const FALLBACK_SLIDES: HeroSlide[] = [
     alt: "年度论坛合影 / Annual forum group photo",
     title: "浙江大学晨兴文化中国人才计划",
     subtitle: "Zhejiang University Morningside Cultural China Scholars Program",
-    caption: "年度论坛 · 2025（示例图片 / sample image）",
+    caption: "年度论坛 · 2025",
   },
   {
     src: "/images/events/visits/2024-hk1.jpg",
     alt: "访学交流剪影 / Study visit moment",
     title: "以经典为骨，以世界为镜",
     subtitle: "以人文与学术的方式，培养具有全球视野的未来领袖。",
-    caption: "访学交流 · 2024（示例图片 / sample image）",
+    caption: "访学交流 · 2024",
   },
   {
     src: "/images/events/course/bao-20251202.jpeg",
     alt: "课程教学现场 / Curriculum session moment",
     title: "知行合一，笃行致远",
     subtitle: "认知 → 体验 → 反思 → 笃行",
-    caption: "课程教学 · 2025.12.02（示例图片 / sample image）",
+    caption: "课程教学 · 2025.12.02",
   },
   {
     src: "/images/events/visits/2023-us2.jpg",
     alt: "海外访学剪影 / Overseas study visit moment",
     title: "在世界现场，回到文化中国",
     subtitle: "以体验与反思连接传统与当代。",
-    caption: "海外访学 · 2023（示例图片 / sample image）",
+    caption: "海外访学 · 2023",
   },
 ];
 
@@ -498,7 +499,9 @@ const LatestUpdatesSection = async () => {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-medium tracking-wide text-accent">{item.tag || "动态"}</p>
+                <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium tracking-wide text-primary">
+                  {getResourceTypeLabel(item.tag) || "最新动态"}
+                </span>
                 <h3 className="mt-3 text-lg font-serif font-semibold text-ink group-hover:text-primary">{item.title}</h3>
               </div>
               <ExternalLink className="mt-1 h-4 w-4 text-ink/50 transition-colors group-hover:text-primary" />
