@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
+import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
   title: "计划介绍",
@@ -105,10 +106,15 @@ export default function IntroPage() {
             <Panel>
               <h3 className="text-lg font-serif font-semibold text-ink">校友与去向</h3>
               <ul className="mt-2 space-y-3 font-serif text-base leading-relaxed tracking-wide text-ink/75">
-                <li>· 累计培养 17 期 519 人，已结业学员 459 人。</li>
-                <li>· 50% 赴哈佛、MIT、剑桥等顶尖学府深造（约 260 人）；34% 北大、清华、浙大、复旦等（约 176 人）；16% 创业或职业发展（约 83 人）。</li>
+                <li>
+                  · {SITE_STATS.asOfLabel}累计培养 {SITE_STATS.cohorts} 期 {SITE_STATS.totalAlumni} 人，已结业学员 {SITE_STATS.graduatedAlumni} 人。
+                </li>
+                <li>
+                  · 历届结业学员中，{SITE_STATS.outcomes.overseasStudyRate} 赴哈佛、MIT、剑桥等海外顶尖学府深造；{SITE_STATS.outcomes.domesticStudyRate} 在北大、清华、浙大、复旦等国内高校继续深造；{SITE_STATS.outcomes.careerAndStartupRate} 创业或投身职业发展。
+                </li>
                 <li>· 涌现罗德学者、富布莱特学者、知名创业者与公共领袖。</li>
               </ul>
+              <p className="mt-4 text-xs text-ink/55">{SITE_STATS.outcomes.footnote}</p>
             </Panel>
           </div>
         </Section>

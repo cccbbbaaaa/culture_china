@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { externalResources } from "@/db/schema";
 import { db } from "@/lib/db";
 import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
   title: "招生信息",
@@ -85,11 +86,18 @@ export default async function AdmissionsPage() {
         <Section title="项目亮点 / Highlights">
           <Panel>
             <ul className="space-y-2 text-base leading-relaxed text-ink/80">
-              <li>· 自 2008 年起已培养 17 期、519 名学员；已结业学员 459 人。</li>
-              <li>· 50% 赴哈佛、MIT、斯坦福、耶鲁、牛津、剑桥等留学；34% 在北大、清华、浙大等深造。</li>
-              <li>· 16% 自主创业或就业，涌现罗德学者、富布莱特学者、海内外高校教师、企业家与公益发起人。</li>
+              <li>
+                · 自 {SITE_STATS.foundedYear} 年起（{SITE_STATS.asOfLabel}）已培养 {SITE_STATS.cohorts} 期、{SITE_STATS.totalAlumni} 名学员；已结业学员 {SITE_STATS.graduatedAlumni} 人。
+              </li>
+              <li>
+                · 历届结业学员中，{SITE_STATS.outcomes.overseasStudyRate} 赴哈佛、MIT、斯坦福、耶鲁、牛津、剑桥等海外留学；{SITE_STATS.outcomes.domesticStudyRate} 在北大、清华、浙大等国内深造。
+              </li>
+              <li>
+                · {SITE_STATS.outcomes.careerAndStartupRate} 自主创业或就业，涌现罗德学者、富布莱特学者、海内外高校教师、企业家与公益发起人。
+              </li>
               <li>· 课程 + 访学 + 论坛 + 公益实践 + 导师制，全程关注与个别指导。</li>
             </ul>
+            <p className="mt-4 text-xs text-ink/55">{SITE_STATS.outcomes.footnote}</p>
           </Panel>
         </Section>
 

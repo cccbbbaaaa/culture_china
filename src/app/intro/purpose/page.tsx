@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
+import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
   title: "培养宗旨",
@@ -94,8 +95,8 @@ export default function PurposePage() {
                     视域（Horizon）· 情感（Empathy）· 观点（Perspective）——在全球化视野中重建中华文化自信。
                   </p>
                   <div className="space-y-2 border-t border-primary/10 pt-4 text-sm text-ink/70">
-                    <p>・ 17 期 · 519 位“文中人”</p>
-                    <p>・ 每期 30 位学员，导师制关注</p>
+                    <p>・ {SITE_STATS.cohorts} 期 · {SITE_STATS.totalAlumni} 位“文中人”</p>
+                    <p>・ 每期约 {SITE_STATS.annualIntakeApprox} 位学员，导师制关注</p>
                     <p>・ 海内外导师、跨界嘉宾共同参与</p>
                   </div>
                 </div>

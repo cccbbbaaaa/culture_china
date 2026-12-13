@@ -14,6 +14,7 @@ import { activityMedia, externalResources, mediaAssets } from "@/db/schema";
 import { db } from "@/lib/db";
 import { FEATURED_MENTORS } from "@/lib/faculty-data";
 import { getResourceTypeLabel } from "@/lib/resource-types";
+import { SITE_STATS } from "@/lib/site-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -185,7 +186,9 @@ export default async function HomePage() {
                 </div>
 
                 <div className="mt-6 max-w-3xl space-y-4 text-[1.05rem] leading-relaxed text-ink/85">
-                  <p>浙江大学晨兴文化中国人才计划于 2008 年创办，是一个非学分制、跨学科的精英培养项目，至今已累计培养 17 期 519 名学员。</p>
+                  <p>
+                    浙江大学晨兴文化中国人才计划于 {SITE_STATS.foundedYear} 年创办，是一个非学分制、跨学科的精英培养项目，{SITE_STATS.asOfLabel}已累计培养 {SITE_STATS.cohorts} 期 {SITE_STATS.totalAlumni} 名学员。
+                  </p>
                   <p>
                     我们致力于在全校范围内选拔优秀学子，秉承
                     <span className="mx-1 font-serif font-bold text-primary underline decoration-primary/30 underline-offset-4">视域 · 情感 · 观点</span>
@@ -357,18 +360,20 @@ export default async function HomePage() {
                   <dl className="mt-5 space-y-4">
                     <div className="flex items-baseline justify-between">
                       <dt className="text-base text-ink/70">已培养期数</dt>
-                      <dd className="text-3xl font-serif font-semibold text-primary">17</dd>
+                      <dd className="text-3xl font-serif font-semibold text-primary">{SITE_STATS.cohorts}</dd>
                     </div>
                     <div className="flex items-baseline justify-between">
                       <dt className="text-base text-ink/70">培养学员</dt>
-                      <dd className="text-3xl font-serif font-semibold text-primary">519</dd>
+                      <dd className="text-3xl font-serif font-semibold text-primary">{SITE_STATS.totalAlumni}</dd>
                     </div>
                     <div className="flex items-baseline justify-between">
                       <dt className="text-base text-ink/70">年度活动</dt>
-                      <dd className="text-3xl font-serif font-semibold text-primary">50+</dd>
+                      <dd className="text-3xl font-serif font-semibold text-primary">{SITE_STATS.annualEventsLabel}</dd>
                     </div>
                   </dl>
-                  <p className="mt-6 text-base leading-relaxed text-ink/75">已累计培养 17 期 519 名学员，50% 赴哈佛 / MIT / 剑桥等深造，34% 在北大 / 清华 / 浙大等继续求学。</p>
+                  <p className="mt-6 text-base leading-relaxed text-ink/75">
+                    {SITE_STATS.asOfLabel}已累计培养 {SITE_STATS.cohorts} 期 {SITE_STATS.totalAlumni} 名学员（已结业 {SITE_STATS.graduatedAlumni} 人），其中 {SITE_STATS.outcomes.overseasStudyRate} 赴哈佛 / MIT / 剑桥等海外深造，{SITE_STATS.outcomes.domesticStudyRate} 在北大 / 清华 / 浙大等继续求学。
+                  </p>
                 </div>
                 <div className="mt-8">
                   <Button

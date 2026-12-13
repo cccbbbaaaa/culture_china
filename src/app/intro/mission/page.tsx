@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
+import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
   title: "使命背景",
@@ -34,14 +35,14 @@ const pillars = [
 ];
 
 const stats = [
-  { label: "累计培养期数", value: "17 期", note: "2008-2025" },
-  { label: "培养学员", value: "519 人", note: "已结业学员 459 人" },
+  { label: "累计培养期数", value: `${SITE_STATS.cohorts} 期`, note: SITE_STATS.yearRange },
+  { label: "培养学员", value: `${SITE_STATS.totalAlumni} 人`, note: `已结业学员 ${SITE_STATS.graduatedAlumni} 人` },
 ];
 
 const careerPaths = [
-  { label: "海外深造", value: "50%", description: "哈佛、MIT、剑桥等顶尖学府", count: "约 260 人" },
-  { label: "国内深造", value: "34%", description: "北大、清华、浙大、复旦等", count: "约 176 人" },
-  { label: "创业 / 职业发展", value: "16%", description: "创业者、上市公司高管等", count: "约 83 人" },
+  { label: "海外深造", value: SITE_STATS.outcomes.overseasStudyRate, description: "哈佛、MIT、剑桥等顶尖学府" },
+  { label: "国内深造", value: SITE_STATS.outcomes.domesticStudyRate, description: "北大、清华、浙大、复旦等" },
+  { label: "创业 / 职业发展", value: SITE_STATS.outcomes.careerAndStartupRate, description: "创业者、上市公司高管与公共领袖等" },
 ];
 
 const milestones = [
@@ -63,7 +64,7 @@ const milestones = [
   {
     year: "至今",
     title: "培养成果",
-    description: "累计培养 519 名学员，涌现罗德学者、富布莱特学者、知名创业者与公共领袖。",
+    description: `${SITE_STATS.asOfLabel}累计培养 ${SITE_STATS.totalAlumni} 名学员，涌现罗德学者、富布莱特学者、知名创业者与公共领袖。`,
   },
 ];
 
@@ -144,11 +145,11 @@ export default function MissionPage() {
               <Panel key={path.label} className="border border-primary/20 bg-primary/5 text-center">
                 <p className="text-base font-medium text-ink/80">{path.label}</p>
                 <p className="mt-3 text-4xl font-serif font-semibold text-primary">{path.value}</p>
-                <p className="mt-2 text-sm font-medium text-ink/70">{path.count}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/60">{path.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">{path.description}</p>
               </Panel>
             ))}
           </div>
+          <p className="mt-4 text-center text-xs text-ink/55">{SITE_STATS.outcomes.footnote}</p>
         </div>
       </Section>
       </PageEnter>
