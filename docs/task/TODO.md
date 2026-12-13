@@ -179,13 +179,13 @@ git commit -m "<type>: <中文描述>"
   - [x] **中文 `/intro/faculty` 导入 70 人三分组完整名录 & 事实勘误**：保留顶部有照片 Featured Mentors，完整导入 33 位特聘授课教授 + 30 位特邀嘉宾 + 7 位特别缅怀名录（含中文姓名与头衔、周生春专栏直链），修正 `Jose Friedman` → `Josh Friedman`、陈启宗与 `Josette Sheeran` 头衔。
   - [x] **中文统计口径补充学科分布**：在 `src/lib/site-stats.ts` 与 `/intro/mission` 继续严格沿用 17 期 / 519 人 / 459 已结业（50%/34%/16%）主口径，补充社科 39% / 工科 31% / 人文 15% / 理科 14% 学科构成展示。
   - [x] **Wave 5A 推送部署与中文版线上验收**：已通过 Codex 实测验收，并完成首页正圆序号徽章（`f9afd8c`）、移除 Playfair Display 回归经典学术衬线栈（`a942eab`）及全屏视口 Hero 横幅升级（`e01731f`）。
-- **Wave 5B（英文版对齐升级 & 官方译文精修，代码已完成待线上复验）**
+- **Wave 5B（英文版对齐升级 & 官方译文精修，2026-12-13 已完成并线上终验通过）**
   - [x] **修正英文品牌锁排与 Hero 眉标**：重排 `Header` 英文品牌名为 `Morningside Cultural China` / `Scholars Program · Zhejiang University`，Hero 升级全屏视口铺满并修正眉标为 `MORNINGSIDE CULTURAL CHINA SCHOLARS PROGRAM · EST. 2008`（彻底消除原误读），统一全站官方英文表述与西方人名顺序（`Weiming Tu`、`Shengchun Zhou`）。
   - [x] **英文页脚与选拔页同步官方联络方式**：与中文版保持一致，在页脚和 `/en/admissions` 同步呈现邮箱、电话与紫金港校区英文地址。
   - [x] **英文首页同步上线 `Program Praise` 板块**：以 2+3 均衡布局展示 5 位国际前校长/领袖原汁原味的英文评语。
   - [x] **英文版新增 `Curriculum & Experience` 页面（`/en/curriculum`）**：同步中文版 10 大课程模块 + 9 项实践活动体系，接入英文主导航、页脚快捷链接及 `src/lib/i18n/routes.ts` 双向互切映射（`/curriculum/overview` ↔ `/en/curriculum`）。
   - [x] **英文 `/en/intro/faculty` 与 `/en/intro/mission` 全面对齐**：同步启用 70 人三分组完整名录（`Distinguished Professors` 33 / `Distinguished Guests` 30 / `Special Remembrance` 7 + 周老师专栏直链），使命页内化官方手册原文并新增 4 列学科背景分布；同步将全站 ISR 缓存周期提升至 3600s（1 小时）降低冷回源概率。
-  - [ ] **Wave 5B 推送部署与中英文双语线上终验**。
+  - [x] **Wave 5B 推送部署与中英文双语线上终验**：已通过 Codex 对 `https://new.ccsper.com/` 中英 6 桌面页 + 2 移动页（11 张截图）全量核验通过，零溢出、零 404、无 Playfair 残留、双语互切闭环通过。
 
 ---
 
