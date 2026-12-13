@@ -3,21 +3,18 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ExternalLink } from "lucide-react";
-import { desc, inArray } from "drizzle-orm";
 
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { externalResources } from "@/db/schema";
-import { db } from "@/lib/db";
-import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+import { getCachedResourcesBySection } from "@/lib/cached-queries";
+import { getResourceTypeLabel } from "@/lib/resource-types";
 
 export const metadata: Metadata = {
   title: "校友故事",
   description: "校友随笔、访谈与专栏精选。",
 };
 
-const STORY_TYPES = getTypesBySection("stories");
 const PAGE_SIZE = 6;
 
 export const dynamic = "force-dynamic";
@@ -61,27 +58,7 @@ export default async function AlumniStoriesPage({ searchParams }: AlumniStoriesP
 }
 
 const StoriesFeed = async ({ page }: { page: number }) => {
-  if (STORY_TYPES.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">尚未配置校友故事类型。</Panel>;
-  }
-
-  const offset = (page - 1) * PAGE_SIZE;
-  const rows = await db
-    .select({
-      title: externalResources.title,
-      summary: externalResources.summary,
-      url: externalResources.url,
-      type: externalResources.type,
-      publishedAt: externalResources.publishedAt,
-    })
-    .from(externalResources)
-    .where(inArray(externalResources.type, STORY_TYPES))
-    .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-    .limit(PAGE_SIZE + 1)
-    .offset(offset);
-
-  const hasNext = rows.length > PAGE_SIZE;
-  const resources = rows.slice(0, PAGE_SIZE);
+  const { resources, hasNext } = await getCachedResourcesBySection("stories", page, PAGE_SIZE);
 
   if (resources.length === 0) {
     return <Panel className="text-sm text-ink/60">暂无校友故事，敬请期待。</Panel>;

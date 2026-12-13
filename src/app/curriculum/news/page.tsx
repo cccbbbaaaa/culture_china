@@ -3,14 +3,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ExternalLink } from "lucide-react";
-import { desc, inArray } from "drizzle-orm";
 
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { externalResources } from "@/db/schema";
-import { db } from "@/lib/db";
-import { getTypesBySection } from "@/lib/resource-types";
+import { getCachedResourcesBySection } from "@/lib/cached-queries";
 
 export const metadata: Metadata = {
   title: "新闻场记",
@@ -20,7 +17,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 6;
-const CURRICULUM_TYPES = getTypesBySection("curriculum");
 
 const formatDate = (value: Date | string | null) => {
   if (!value) return "日期待定";
@@ -57,26 +53,7 @@ export default async function CurriculumNewsPage({ searchParams }: CurriculumNew
 }
 
 const CurriculumNewsFeed = async ({ page }: { page: number }) => {
-  if (CURRICULUM_TYPES.length === 0) {
-    return <Panel className="border-dashed text-sm text-ink/60">暂无课程新闻类型配置。</Panel>;
-  }
-
-  const offset = (page - 1) * PAGE_SIZE;
-  const rows = await db
-    .select({
-      title: externalResources.title,
-      summary: externalResources.summary,
-      url: externalResources.url,
-      publishedAt: externalResources.publishedAt,
-    })
-    .from(externalResources)
-    .where(inArray(externalResources.type, CURRICULUM_TYPES))
-    .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-    .limit(PAGE_SIZE + 1)
-    .offset(offset);
-
-  const hasNext = rows.length > PAGE_SIZE;
-  const resources = rows.slice(0, PAGE_SIZE);
+  const { resources, hasNext } = await getCachedResourcesBySection("curriculum", page, PAGE_SIZE);
 
   if (resources.length === 0) {
     return <Panel className="border-dashed text-sm text-ink/60">暂无课程新闻推文。</Panel>;

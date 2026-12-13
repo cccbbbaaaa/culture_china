@@ -3,20 +3,18 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ExternalLink } from "lucide-react";
-import { and, desc, eq, or } from "drizzle-orm";
 
 import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
 import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { activityMedia, externalResources, mediaAssets } from "@/db/schema";
-import { db } from "@/lib/db";
+import { getCachedHeroSlides, getCachedLatestUpdates } from "@/lib/cached-queries";
 import { FEATURED_MENTORS } from "@/lib/faculty-data";
 import { getResourceTypeLabel } from "@/lib/resource-types";
 import { SITE_STATS } from "@/lib/site-stats";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const FALLBACK_SLIDES: HeroSlide[] = [
   {
@@ -400,66 +398,13 @@ export default async function HomePage() {
 }
 
 const HeroSection = async ({ fallbackSlides }: { fallbackSlides: HeroSlide[] }) => {
-  const heroRows = await db
-    .select({
-      title: activityMedia.title,
-      subtitle: activityMedia.subtitle,
-      linkUrl: activityMedia.linkUrl,
-      storagePath: mediaAssets.storagePath,
-      assetId: mediaAssets.id,
-    })
-    .from(activityMedia)
-    .innerJoin(mediaAssets, eq(activityMedia.mediaId, mediaAssets.id))
-    .where(and(eq(activityMedia.isActive, true), eq(activityMedia.slotKey, "home_hero")))
-    .orderBy(activityMedia.sortOrder)
-    .limit(10);
-
-  const heroSlides: HeroSlide[] = heroRows.map((row) => ({
-    // 使用本地 API 代理访问 Storage，避免浏览器端 signed URL 400 / Proxy through our API to avoid signed URL 400
-    src: `/api/media/${row.assetId}`,
-    alt: `${row.title} / 轮播图片`,
-    title: row.title,
-    subtitle: row.subtitle ?? undefined,
-    href: row.linkUrl ?? undefined,
-  }));
+  const heroSlides = await getCachedHeroSlides();
 
   return <HeroCarousel slides={heroSlides.length > 0 ? heroSlides : fallbackSlides} />;
 };
 
 const LatestUpdatesSection = async () => {
-  // 优先查询置顶或推荐的内容 / Prioritize pinned or featured content
-  let rows = await db
-    .select({
-      title: externalResources.title,
-      description: externalResources.summary,
-      href: externalResources.url,
-      tag: externalResources.type,
-    })
-    .from(externalResources)
-    .where(
-      or(eq(externalResources.isPinned, true), eq(externalResources.isFeatured, true))
-    )
-    .orderBy(
-      // 置顶优先，然后按发布时间排序 / Pinned first, then by published date
-      desc(externalResources.isPinned),
-      desc(externalResources.publishedAt),
-      desc(externalResources.createdAt)
-    )
-    .limit(3);
-
-  // 如果没有置顶/推荐内容，回退到显示最新内容 / Fallback to latest if no featured/pinned
-  if (rows.length === 0) {
-    rows = await db
-      .select({
-        title: externalResources.title,
-        description: externalResources.summary,
-        href: externalResources.url,
-        tag: externalResources.type,
-      })
-      .from(externalResources)
-      .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-      .limit(3);
-  }
+  const rows = await getCachedLatestUpdates();
 
   if (rows.length === 0) {
     return <Panel className="border-dashed text-sm text-ink/60">暂无最新动态。</Panel>;

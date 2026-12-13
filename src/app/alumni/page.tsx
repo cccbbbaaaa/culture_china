@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { and, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
-
+import { AlumniCardList } from "@/components/alumni/alumni-card-list";
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { db } from "@/lib/db";
-import { alumniProfiles, externalResources, mediaAssets } from "@/db/schema";
-import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
-import { isValidWebsiteUrl, normalizeUrl } from "@/lib/utils";
-const STORY_TYPES = getTypesBySection("stories");
+import {
+  getCachedFeaturedAlumniPool,
+  getCachedResourcesBySection,
+  sampleRandomItems,
+} from "@/lib/cached-queries";
+import { getResourceTypeLabel } from "@/lib/resource-types";
 
 export const metadata: Metadata = {
   title: "学员风采",
@@ -26,12 +25,6 @@ interface AlumniPageProps {
     refresh?: string;
   };
 }
-
-const splitBioLines = (bio: string) =>
-  bio
-    .split(/\n|；/g)
-    .map((line) => line.trim())
-    .filter(Boolean);
 
 export default async function AlumniPage({ searchParams }: AlumniPageProps) {
   void searchParams?.refresh;
@@ -64,89 +57,15 @@ export default async function AlumniPage({ searchParams }: AlumniPageProps) {
 }
 
 const RandomAlumniGrid = async () => {
-  const randomLimit = 6;
-  const photoRows = await db
-    .select({
-      id: alumniProfiles.id,
-      name: alumniProfiles.name,
-      cohort: alumniProfiles.cohort,
-      major: alumniProfiles.major,
-      bioZh: alumniProfiles.bioZh,
-      assetId: mediaAssets.id,
-      websiteUrl: alumniProfiles.websiteUrl,
-    })
-    .from(alumniProfiles)
-    .innerJoin(mediaAssets, eq(alumniProfiles.photoAssetId, mediaAssets.id))
-    .where(and(isNotNull(alumniProfiles.photoAssetId), eq(alumniProfiles.isArchived, false)))
-    .orderBy(sql`random()`)
-    .limit(randomLimit);
-
-  const photoWithUrls = photoRows.map((row) => ({
-    ...row,
-    photoUrl: `/api/media/${row.assetId}`,
-  }));
+  const pool = await getCachedFeaturedAlumniPool("zh");
+  const sampled = sampleRandomItems(pool, 6);
 
   return (
     <>
-      {photoWithUrls.length === 0 ? (
+      {sampled.length === 0 ? (
         <Panel className="text-sm text-ink/60">学员风采资料整理中，敬请期待。</Panel>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {photoWithUrls.map((row) => {
-            const bioLines = splitBioLines(row.bioZh ?? "");
-            const fullBioText = bioLines.join("；");
-            return (
-              <div
-                key={row.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-stone bg-canvas-pure shadow-sm transition hover:shadow-md sm:flex-row"
-              >
-                <div className="relative h-60 w-full bg-stone/15 sm:h-auto sm:min-h-[210px] sm:w-[152px] sm:shrink-0">
-                  {row.photoUrl ? (
-                    <Image
-                      alt={`${row.name} 照片`}
-                      className="object-cover object-top"
-                      fill
-                      sizes="(max-width: 640px) 100vw, 152px"
-                      src={row.photoUrl}
-                    />
-                  ) : null}
-                </div>
-
-                <div className="flex min-w-0 flex-1 flex-col justify-between p-5">
-                  <div>
-                    <p className="font-serif text-lg font-semibold tracking-wide text-ink">{row.name}</p>
-                    <p className="mt-1 text-sm text-ink/65">
-                      {row.cohort ? `第 ${row.cohort} 期` : "期数未知"}
-                      {row.major ? ` · ${row.major}` : ""}
-                    </p>
-
-                    <div className="mt-3 text-sm leading-relaxed text-ink/75">
-                      {fullBioText ? (
-                        <p className="line-clamp-4 break-words">{fullBioText}</p>
-                      ) : (
-                        <p className="text-ink/50">暂无个人简介</p>
-                      )}
-                    </div>
-                  </div>
-
-                  {isValidWebsiteUrl(row.websiteUrl) ? (
-                    <p className="mt-3 border-t border-stone/40 pt-3 text-sm text-ink/70">
-                      个人主页：
-                      <a
-                        className="ml-1.5 break-all text-primary hover:underline"
-                        href={normalizeUrl(row.websiteUrl)}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        {row.websiteUrl}
-                      </a>
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <AlumniCardList locale="zh" noPhotoCards={[]} photoCards={sampled} />
       )}
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -164,22 +83,7 @@ const RandomAlumniGrid = async () => {
 };
 
 const StoriesPreview = async () => {
-  if (STORY_TYPES.length === 0) {
-    return <Panel className="text-sm text-ink/60">校友故事整理中，敬请期待。</Panel>;
-  }
-
-  const rows = await db
-    .select({
-      title: externalResources.title,
-      summary: externalResources.summary,
-      url: externalResources.url,
-      type: externalResources.type,
-      publishedAt: externalResources.publishedAt,
-    })
-    .from(externalResources)
-    .where(inArray(externalResources.type, STORY_TYPES))
-    .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-    .limit(3);
+  const { resources: rows } = await getCachedResourcesBySection("stories", 1, 3);
 
   if (rows.length === 0) {
     return <Panel className="text-sm text-ink/60">暂无校友随笔，敬请期待。</Panel>;
@@ -198,9 +102,11 @@ const StoriesPreview = async () => {
             target="_blank"
           >
             <p className="text-xs font-medium text-ink/60">
-              {new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium" }).format(item.publishedAt ?? new Date())}
+              {new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium" }).format(
+                item.publishedAt ? new Date(item.publishedAt) : new Date()
+              )}
             </p>
-            <h3 className="mt-2 text-base font-serif font-semibold text-ink group-hover:text-primary">{item.title}</h3>
+            <h3 className="mt-2 font-serif text-base font-semibold text-ink group-hover:text-primary">{item.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/70">{item.summary || "点击阅读完整故事。"}</p>
             <div className="mt-4 text-xs text-ink/55">{getResourceTypeLabel(item.type)}</div>
           </Link>

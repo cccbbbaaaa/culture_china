@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
-import { and, count, eq, isNotNull, sql } from "drizzle-orm";
-
-import { EnglishAlumniData } from "@/components/alumni/alumni-data-en";
+import { AlumniCardList } from "@/components/alumni/alumni-card-list";
 import { CohortFilter } from "@/components/alumni/cohort-filter";
 import { ShowMoreButton } from "@/components/alumni/show-more-button";
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
-import { alumniProfiles } from "@/db/schema";
-import { db } from "@/lib/db";
+import { getCachedAlumniByCohort, getCachedAlumniCohorts } from "@/lib/cached-queries";
 
 export const metadata: Metadata = {
   title: "Cohort Directory",
@@ -31,41 +27,21 @@ const parsePositiveInt = (value: string | undefined | null) => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 };
 
-const hasEnglishBio = and(
-  isNotNull(alumniProfiles.bioEn),
-  sql`${alumniProfiles.bioEn} ~ '[A-Za-z]{3,}'`
-);
-
 export default async function EnglishAlumniProfilesPage({ searchParams }: EnglishAlumniProfilesPageProps) {
-  const cohortsRaw = await db
-    .selectDistinct({ cohort: alumniProfiles.cohort })
-    .from(alumniProfiles)
-    .where(and(isNotNull(alumniProfiles.cohort), eq(alumniProfiles.isArchived, false), hasEnglishBio));
-
-  const cohorts = cohortsRaw
-    .map((item) => item.cohort)
-    .filter((value): value is number => typeof value === "number")
-    .sort((a, b) => b - a);
+  const cohorts = await getCachedAlumniCohorts("en");
 
   const defaultCohort = cohorts[0] ?? null;
   const cohortFilter = parsePositiveInt(searchParams?.cohort ?? null) ?? defaultCohort;
   const take = Math.min(60, Math.max(6, parsePositiveInt(searchParams?.take ?? null) ?? 6));
 
-  const totalCount =
+  const cohortData =
     cohortFilter !== null
-      ? (
-          await db
-            .select({ value: count() })
-            .from(alumniProfiles)
-            .where(
-              and(
-                eq(alumniProfiles.cohort, cohortFilter),
-                eq(alumniProfiles.isArchived, false),
-                hasEnglishBio
-              )
-            )
-        )[0]?.value ?? 0
-      : 0;
+      ? await getCachedAlumniByCohort(cohortFilter, "en")
+      : { totalCount: 0, photoCards: [], noPhotoCards: [] };
+
+  const visiblePhotoCards = cohortData.photoCards.slice(0, take);
+  const remaining = Math.max(0, take - visiblePhotoCards.length);
+  const visibleNoPhotoCards = cohortData.noPhotoCards.slice(0, remaining);
 
   return (
     <PageShell>
@@ -90,18 +66,17 @@ export default async function EnglishAlumniProfilesPage({ searchParams }: Englis
             />
 
             <div className="mt-6">
-              <Suspense
-                fallback={
-                  <div className="flex min-h-[320px] items-center justify-center">
-                    <div className="flex flex-col items-center gap-4">
-                      <div className="h-10 w-10 animate-spin rounded-full border-4 border-stone/30 border-t-primary" />
-                      <p className="text-sm text-ink/60">Loading scholar profiles...</p>
-                    </div>
-                  </div>
-                }
-              >
-                <EnglishAlumniData cohort={cohortFilter} take={take} />
-              </Suspense>
+              {cohortFilter === null ? (
+                <div className="rounded-xl border border-stone/60 bg-canvas-pure p-6 text-sm text-ink/70">
+                  No scholar profiles available yet.
+                </div>
+              ) : (
+                <AlumniCardList
+                  locale="en"
+                  noPhotoCards={visibleNoPhotoCards}
+                  photoCards={visiblePhotoCards}
+                />
+              )}
             </div>
 
             {cohortFilter !== null ? (
@@ -110,7 +85,7 @@ export default async function EnglishAlumniProfilesPage({ searchParams }: Englis
                 cohort={cohortFilter}
                 currentTake={take}
                 locale="en"
-                totalCount={totalCount}
+                totalCount={cohortData.totalCount}
               />
             ) : null}
           </Panel>

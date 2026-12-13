@@ -3,21 +3,18 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ExternalLink } from "lucide-react";
-import { desc, inArray } from "drizzle-orm";
 
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { externalResources } from "@/db/schema";
-import { db } from "@/lib/db";
-import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+import { getCachedResourcesBySection } from "@/lib/cached-queries";
+import { getResourceTypeLabel } from "@/lib/resource-types";
 
 export const metadata: Metadata = {
   title: "课程教学",
   description: "历届课程新闻场记与精选讲座。",
 };
 
-const CURRICULUM_TYPES = getTypesBySection("curriculum");
 const PAGE_SIZE = 6;
 
 export const dynamic = "force-dynamic";
@@ -58,25 +55,7 @@ export default async function CurriculumPage({ searchParams }: CurriculumPagePro
 }
 
 const CurriculumFeed = async ({ page }: { page: number }) => {
-  const offset = (page - 1) * PAGE_SIZE;
-  const rows = CURRICULUM_TYPES.length
-    ? await db
-        .select({
-          title: externalResources.title,
-          summary: externalResources.summary,
-          url: externalResources.url,
-          type: externalResources.type,
-          publishedAt: externalResources.publishedAt,
-        })
-        .from(externalResources)
-        .where(inArray(externalResources.type, CURRICULUM_TYPES))
-        .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-        .limit(PAGE_SIZE + 1)
-        .offset(offset)
-    : [];
-
-  const hasNext = rows.length > PAGE_SIZE;
-  const resources = rows.slice(0, PAGE_SIZE);
+  const { resources, hasNext } = await getCachedResourcesBySection("curriculum", page, PAGE_SIZE);
 
   if (resources.length === 0) {
     return <Panel className="text-sm text-ink/60">暂无课程回顾，敬请期待。</Panel>;

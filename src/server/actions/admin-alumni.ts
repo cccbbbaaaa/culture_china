@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
+import { invalidatePublicCache } from "@/lib/cache";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -213,6 +215,7 @@ export const createAlumniProfileAction = async (_prev: AlumniActionState, formDa
 
   await upsertProfileRelations(profile.id, educationList, experienceList);
   revalidatePath("/admin/alumni");
+  invalidatePublicCache("alumni");
   return { success: true };
 };
 
@@ -279,6 +282,7 @@ export const updateAlumniProfileAction = async (
   });
 
   revalidatePath("/admin/alumni");
+  invalidatePublicCache("alumni");
   return { success: true };
 };
 
@@ -291,5 +295,6 @@ export const setAlumniArchiveStateAction = async (profileId: number, archived: b
     .where(eq(alumniProfiles.id, profileId));
 
   revalidatePath("/admin/alumni");
+  invalidatePublicCache("alumni");
 };
 

@@ -4,14 +4,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ExternalLink } from "lucide-react";
-import { desc, inArray } from "drizzle-orm";
 
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
-import { externalResources } from "@/db/schema";
-import { db } from "@/lib/db";
-import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+import { getCachedResourcesBySection } from "@/lib/cached-queries";
+import { getResourceTypeLabel } from "@/lib/resource-types";
 import { SITE_STATS } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
@@ -26,9 +24,7 @@ interface TimelineStep {
   note?: string;
 }
 
-const ADMISSION_TYPES = getTypesBySection("admissions");
-
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const formatDate = (value: Date | string | null) => {
   if (!value) return "日期待定";
@@ -168,20 +164,7 @@ export default async function AdmissionsPage() {
 }
 
 const AdmissionsHighlights = async () => {
-  const resources = ADMISSION_TYPES.length
-    ? await db
-        .select({
-          title: externalResources.title,
-          summary: externalResources.summary,
-          url: externalResources.url,
-          type: externalResources.type,
-          publishedAt: externalResources.publishedAt,
-        })
-        .from(externalResources)
-        .where(inArray(externalResources.type, ADMISSION_TYPES))
-        .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-        .limit(6)
-    : [];
+  const { resources } = await getCachedResourcesBySection("admissions", 1, 6);
 
   if (resources.length === 0) {
     return <Panel className="border-dashed text-sm text-ink/60">暂无招生活动推文。</Panel>;

@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 
+import { invalidatePublicCache } from "@/lib/cache";
 import { db } from "@/lib/db";
 import { activityMedia, uploadBatches } from "@/db/schema";
 import { processAndStoreImage } from "@/lib/uploads";
@@ -86,6 +87,8 @@ export async function POST(req: NextRequest) {
         finishedAt: new Date(),
       })
       .where(eq(uploadBatches.id, batchId));
+
+    invalidatePublicCache("media");
 
     return NextResponse.json({
       success: true,

@@ -4,21 +4,18 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ExternalLink } from "lucide-react";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
 
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { activityMedia, externalResources, mediaAssets } from "@/db/schema";
-import { db } from "@/lib/db";
-import { getResourceTypeLabel, getTypesBySection } from "@/lib/resource-types";
+import { getCachedActivityGallery, getCachedResourcesBySection } from "@/lib/cached-queries";
+import { getResourceTypeLabel } from "@/lib/resource-types";
 
 export const metadata: Metadata = {
   title: "特色活动",
   description: "年度论坛、访学交流等特色活动回顾。",
 };
 
-const ACTIVITY_TYPES = getTypesBySection("activities");
 const PAGE_SIZE = 6;
 
 export const dynamic = "force-dynamic";
@@ -64,25 +61,7 @@ export default async function ActivitiesPage({ searchParams }: ActivitiesPagePro
 }
 
 const ActivitiesFeed = async ({ page }: { page: number }) => {
-  const offset = (page - 1) * PAGE_SIZE;
-  const rows = ACTIVITY_TYPES.length
-    ? await db
-        .select({
-          title: externalResources.title,
-          summary: externalResources.summary,
-          url: externalResources.url,
-          type: externalResources.type,
-          publishedAt: externalResources.publishedAt,
-        })
-        .from(externalResources)
-        .where(inArray(externalResources.type, ACTIVITY_TYPES))
-        .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-        .limit(PAGE_SIZE + 1)
-        .offset(offset)
-    : [];
-
-  const hasNext = rows.length > PAGE_SIZE;
-  const resources = rows.slice(0, PAGE_SIZE);
+  const { resources, hasNext } = await getCachedResourcesBySection("activities", page, PAGE_SIZE);
 
   if (resources.length === 0) {
     return <Panel className="text-sm text-ink/60">暂无活动回顾，敬请期待。</Panel>;
@@ -121,21 +100,7 @@ const ActivitiesFeed = async ({ page }: { page: number }) => {
 };
 
 const GalleryGrid = async () => {
-  const galleryItems = await db
-    .select({
-      id: activityMedia.id,
-      title: activityMedia.title,
-      subtitle: activityMedia.subtitle,
-      linkUrl: activityMedia.linkUrl,
-      mediaId: activityMedia.mediaId,
-      width: mediaAssets.width,
-      height: mediaAssets.height,
-      ratio: mediaAssets.ratio,
-    })
-    .from(activityMedia)
-    .leftJoin(mediaAssets, eq(activityMedia.mediaId, mediaAssets.id))
-    .where(and(eq(activityMedia.slotKey, "activities_gallery"), eq(activityMedia.isActive, true)))
-    .orderBy(asc(activityMedia.sortOrder), desc(activityMedia.updatedAt));
+  const galleryItems = await getCachedActivityGallery();
 
   if (galleryItems.length === 0) {
     return <Panel className="text-sm text-ink/60">活动影像整理中，敬请期待。</Panel>;
@@ -155,7 +120,8 @@ const GalleryGrid = async () => {
                 fill
                 loading="lazy"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                src={`/api/media/${item.mediaId}`}
+                src={item.imageUrl}
+                unoptimized
               />
             </div>
             <div className="space-y-2 px-4 py-5">

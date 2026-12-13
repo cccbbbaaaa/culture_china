@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { parse } from "csv-parse/sync";
 import { NextRequest, NextResponse } from "next/server";
 
+import { invalidatePublicCache } from "@/lib/cache";
 import { db } from "@/lib/db";
 import { externalResources, uploadBatches } from "@/db/schema";
 
@@ -113,6 +114,8 @@ export async function POST(req: NextRequest) {
         notes: errors.join("\n"),
       })
       .where(eq(uploadBatches.id, batchId));
+
+    invalidatePublicCache("resources");
 
     return NextResponse.json({
       success: true,

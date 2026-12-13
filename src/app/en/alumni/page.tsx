@@ -2,16 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { and, eq, isNotNull, sql } from "drizzle-orm";
-
 import { AlumniCardList } from "@/components/alumni/alumni-card-list";
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { alumniProfiles, mediaAssets } from "@/db/schema";
-import { db } from "@/lib/db";
-import { formatAlumniNameEn } from "@/lib/i18n/alumni-en";
-import { translateMajorToEn } from "@/lib/i18n/majors-en";
+import { getCachedFeaturedAlumniPool, sampleRandomItems } from "@/lib/cached-queries";
 
 export const metadata: Metadata = {
   title: "Scholars & Alumni",
@@ -50,43 +45,12 @@ export default async function EnglishAlumniPage({ searchParams }: EnglishAlumniP
 }
 
 const RandomEnglishAlumniGrid = async () => {
-  const randomLimit = 6;
-  const rows = await db
-    .select({
-      id: alumniProfiles.id,
-      name: alumniProfiles.name,
-      cohort: alumniProfiles.cohort,
-      major: alumniProfiles.major,
-      bioEn: alumniProfiles.bioEn,
-      assetId: mediaAssets.id,
-      websiteUrl: alumniProfiles.websiteUrl,
-    })
-    .from(alumniProfiles)
-    .innerJoin(mediaAssets, eq(alumniProfiles.photoAssetId, mediaAssets.id))
-    .where(
-      and(
-        isNotNull(alumniProfiles.photoAssetId),
-        isNotNull(alumniProfiles.bioEn),
-        sql`${alumniProfiles.bioEn} ~ '[A-Za-z]{3,}'`,
-        eq(alumniProfiles.isArchived, false)
-      )
-    )
-    .orderBy(sql`random()`)
-    .limit(randomLimit);
-
-  const photoCards = rows.map((row) => ({
-    id: row.id,
-    name: formatAlumniNameEn(row.name),
-    cohort: row.cohort,
-    major: translateMajorToEn(row.major),
-    bioZh: row.bioEn,
-    photoUrl: `/api/media/${row.assetId}`,
-    websiteUrl: row.websiteUrl,
-  }));
+  const pool = await getCachedFeaturedAlumniPool("en");
+  const sampled = sampleRandomItems(pool, 6);
 
   return (
     <>
-      <AlumniCardList locale="en" noPhotoCards={[]} photoCards={photoCards} />
+      <AlumniCardList locale="en" noPhotoCards={[]} photoCards={sampled} />
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Button asChild variant="outline">

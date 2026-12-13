@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 import * as XLSX from "xlsx";
 
+import { invalidatePublicCache } from "@/lib/cache";
 import { db } from "@/lib/db";
 import {
   alumniEducations,
@@ -315,6 +316,8 @@ export async function POST(req: NextRequest) {
         notes: errors.join("\n"),
       })
       .where(eq(uploadBatches.id, batchId));
+
+    invalidatePublicCache("alumni");
 
     return NextResponse.json({
       success: true,

@@ -3,13 +3,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ExternalLink } from "lucide-react";
-import { desc, eq } from "drizzle-orm";
 
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
-import { externalResources } from "@/db/schema";
-import { db } from "@/lib/db";
+import { getCachedResourcesByExactType } from "@/lib/cached-queries";
 
 export const metadata: Metadata = {
   title: "年度论坛",
@@ -62,23 +60,7 @@ export default async function ActivitiesForumPage({ searchParams }: ActivitiesFo
 }
 
 const ForumFeed = async ({ page }: { page: number }) => {
-  const offset = (page - 1) * PAGE_SIZE;
-
-  const rows = await db
-    .select({
-      title: externalResources.title,
-      summary: externalResources.summary,
-      url: externalResources.url,
-      publishedAt: externalResources.publishedAt,
-    })
-    .from(externalResources)
-    .where(eq(externalResources.type, TYPE_VALUE))
-    .orderBy(desc(externalResources.publishedAt), desc(externalResources.createdAt))
-    .limit(PAGE_SIZE + 1)
-    .offset(offset);
-
-  const hasNext = rows.length > PAGE_SIZE;
-  const resources = rows.slice(0, PAGE_SIZE);
+  const { resources, hasNext } = await getCachedResourcesByExactType(TYPE_VALUE, page, PAGE_SIZE);
 
   if (resources.length === 0) {
     return <Panel className="text-sm text-ink/60">暂无年度论坛回顾，敬请期待。</Panel>;

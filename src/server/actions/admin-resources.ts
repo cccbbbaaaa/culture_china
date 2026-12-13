@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
+import { invalidatePublicCache } from "@/lib/cache";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -117,6 +119,7 @@ export const createResourceAction = async (_prev: ResourceActionState, formData:
   }
 
   revalidatePath("/admin/resources");
+  invalidatePublicCache("resources");
   return { success: true };
 };
 
@@ -150,6 +153,7 @@ export const updateResourceAction = async (
   }
 
   revalidatePath("/admin/resources");
+  invalidatePublicCache("resources");
   return { success: true };
 };
 
@@ -157,6 +161,7 @@ export const deleteResourceAction = async (resourceId: number, _prev: ResourceAc
   ensureResourceAccess();
   await db.delete(externalResources).where(eq(externalResources.id, resourceId));
   revalidatePath("/admin/resources");
+  invalidatePublicCache("resources");
   return { success: true };
 };
 
