@@ -57,7 +57,7 @@ export default function IntroPage() {
         </Section>
 
         <Section
-          description="从使命背景到培养宗旨，帮助访客快速理解项目定位与价值。"
+          description="进一步了解项目的历史渊源、培养理念与导师阵容。"
           title="核心页面 / Core Pages"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

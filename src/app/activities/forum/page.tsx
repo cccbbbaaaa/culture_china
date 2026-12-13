@@ -49,7 +49,7 @@ export default async function ActivitiesForumPage({ searchParams }: ActivitiesFo
         />
 
         <Section
-          description="汇总历届年度论坛回顾与嘉宾对话，点击卡片即可前往微信公众号阅读全文。"
+          description="历届年度论坛主题回顾与嘉宾思想交锋。"
           title="年度论坛推文 / Forum Highlights"
         >
           <Suspense fallback={<ListFallback message="年度论坛推文加载中..." />}>

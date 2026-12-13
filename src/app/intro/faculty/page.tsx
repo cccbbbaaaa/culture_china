@@ -28,7 +28,7 @@ export default function IntroFacultyPage() {
         />
 
         <Section
-          description="以下为部分授课导师简介，点击姓名可查看更多公开资料。"
+          description="部分授课导师简介。"
           title="导师简介 / Featured Mentors"
         >
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -67,7 +67,7 @@ export default function IntroFacultyPage() {
         </Section>
 
         <Section
-          description="项目持续邀请海内外学界与业界专家担任授课导师及特邀嘉宾，以下为部分历届授课师资名录（持续更新）。"
+          description="汇聚海内外学界与业界专家，名录持续补充中。"
           title="更多授课导师与嘉宾 / More Mentors & Guest Speakers"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -84,8 +84,8 @@ export default function IntroFacultyPage() {
         </Section>
 
         <Panel className="mt-8">
-          <p className="text-base leading-relaxed text-ink/80">
-            更多授课导师与嘉宾资料将持续更新，欢迎在课程教学与特色活动栏目中查阅历次讲座与论坛回顾。
+          <p className="text-sm leading-relaxed text-ink/70">
+            更多授课导师与嘉宾资料待补充，持续更新中。
           </p>
         </Panel>
       </PageEnter>

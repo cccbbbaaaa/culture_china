@@ -46,11 +46,11 @@ export default async function AlumniStoriesPage({ searchParams }: AlumniStoriesP
             { label: "学员风采", href: "/alumni" },
             { label: "校友故事", href: "/alumni/stories" },
           ]}
-          subtitle="沉淀于公众号的校友随笔、访谈与专栏，在这里集中浏览。"
+          subtitle="历届文化中国校友的随笔、访谈与思想记录。"
           title="校友故事 / Stories"
         />
 
-        <Section description="汇集历届校友随笔、人物访谈与专栏文章，点击卡片即可前往微信公众号阅读全文。" title="精选推文 / Articles">
+        <Section description="历届校友随笔、人物访谈与专栏精选。" title="精选推文 / Articles">
           <Suspense fallback={<ListFallback message="校友故事加载中..." />}>
             <StoriesFeed page={page} />
           </Suspense>

@@ -51,7 +51,7 @@ export const Footer = () => {
             />
             <div className="text-base text-canvas/80">
               <p className="mb-2">微信公众号</p>
-              <p className="text-sm">扫码关注获取最新动态（点击二维码可放大）</p>
+              <p className="text-sm">扫码关注官方公众号，获取最新动态</p>
             </div>
           </div>
         </div>

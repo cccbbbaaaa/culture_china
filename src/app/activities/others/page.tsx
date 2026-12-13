@@ -65,7 +65,7 @@ export default async function ActivitiesOthersPage({ searchParams }: ActivitiesO
         />
 
         <Section
-          description="收录工作坊、跨界沙龙与公益实践等专题活动回顾，点击卡片即可阅读全文。"
+          description="工作坊、跨界沙龙与公益实践等多元活动回顾。"
           title="活动推文 / Special Events"
         >
           {resources.length === 0 ? (

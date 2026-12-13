@@ -42,11 +42,11 @@ export default async function CurriculumNewsPage({ searchParams }: CurriculumNew
       <PageEnter>
         <PageHeader
           breadcrumbs={[{ label: "首页", href: "/" }, { label: "课程教学", href: "/curriculum" }, { label: "新闻场记", href: "/curriculum/news" }]}
-          subtitle="课堂纪实与教学快讯集中发布，来源于公众号推文。"
+          subtitle="记录历次课堂研讨、专题讲座与教学现场。"
           title="课程教学 · 新闻场记"
         />
 
-        <Section description="汇集历次课堂研讨与名家讲座回顾，点击卡片即可前往微信公众号阅读全文。" title="课程新闻 / Course Notes">
+        <Section description="历次课堂研讨与名家讲座回顾。" title="课程新闻 / Course Notes">
           <Suspense fallback={<ListFallback message="课程新闻加载中..." />}>
             <CurriculumNewsFeed page={page} />
           </Suspense>

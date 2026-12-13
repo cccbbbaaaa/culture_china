@@ -49,7 +49,7 @@ export default async function ActivitiesVisitsPage({ searchParams }: ActivitiesV
         />
 
         <Section
-          description="汇集历届国内外访学与文化考察纪实，点击卡片即可前往微信公众号阅读全文。"
+          description="历届国内外访学交流与文化考察纪实。"
           title="访学交流推文 / Study Visits"
         >
           <Suspense fallback={<ListFallback message="访学交流内容加载中..." />}>

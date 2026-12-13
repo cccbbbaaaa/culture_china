@@ -42,11 +42,11 @@ export default async function CurriculumPage({ searchParams }: CurriculumPagePro
       <PageEnter>
         <PageHeader
           breadcrumbs={[{ label: "首页", href: "/" }, { label: "课程教学", href: "/curriculum" }]}
-          subtitle="历史资料归档与轻量化展示；主要通过外部链接引用微信公众号内容。"
+          subtitle="经典研读、名家讲座与课堂研讨纪实。"
           title="课程教学 / Curriculum"
         />
 
-        <Section description="以时间轴/列表的方式呈现课程活动与教学内容。" title="新闻场记 / Notes">
+        <Section description="历次课程研讨、专题讲座与课堂回顾。" title="新闻场记 / Notes">
           <Suspense fallback={<ListFallback message="课程内容加载中..." />}>
             <CurriculumFeed page={page} />
           </Suspense>

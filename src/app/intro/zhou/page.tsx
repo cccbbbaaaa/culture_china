@@ -58,10 +58,10 @@ export default function IntroZhouColumnPage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <Panel>
               <h3 className="text-lg font-serif font-semibold text-ink">论文集</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/70">周生春教授学术论文集 。</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/70">周生春教授学术论文集。</p>
               <div className="mt-4">
                 <Button asChild variant="outline">
-                <Link href="https://zhoushengchun.life/docs/papers/">进入</Link>
+                  <Link href="https://zhoushengchun.life/docs/papers/" rel="noreferrer" target="_blank">进入</Link>
                 </Button>
               </div>
             </Panel>
@@ -70,18 +70,18 @@ export default function IntroZhouColumnPage() {
               <p className="mt-2 text-sm leading-relaxed text-ink/70">周老师在文中留下的影像资料。</p>
               <div className="mt-4">
                 <Button asChild variant="outline">
-                <Link href="https://zhoushengchun.life/docs/videos/">进入</Link>
+                  <Link href="https://zhoushengchun.life/docs/videos/" rel="noreferrer" target="_blank">进入</Link>
                 </Button>
-              </div>            
+              </div>
             </Panel>
             <Panel>
               <h3 className="text-lg font-serif font-semibold text-ink">纪念文章</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/70">学生与故交的追忆文章。</p>
               <div className="mt-4">
                 <Button asChild variant="outline">
-                <Link href="https://zhoushengchun.life/posts/">进入</Link>
+                  <Link href="https://zhoushengchun.life/posts/" rel="noreferrer" target="_blank">进入</Link>
                 </Button>
-              </div>            
+              </div>
             </Panel>
           </div>
         </Section>
