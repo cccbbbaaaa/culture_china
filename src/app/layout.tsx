@@ -5,16 +5,7 @@ import "@/app/globals.css";
 import { Footer } from "@/components/shared/footer";
 import { Header } from "@/components/shared/header";
 
-// 英文衬线体（本地托管变量字体，彻底消除构建期访问 Google Fonts 超时风险）
-const playfair = localFont({
-  src: "./fonts/playfair-display-latin-variable.woff2",
-  weight: "400 700",
-  style: "normal",
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-// 英文无衬线体（本地托管变量字体）
+// 界面无衬线英文字体（本地托管，构建期零外网请求）
 const inter = localFont({
   src: "./fonts/inter-latin-variable.woff2",
   weight: "400 600",
@@ -42,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="zh-CN" className={inter.variable}>
       <body className="bg-canvas font-sans text-ink antialiased">
         <Header />
         <main className="min-h-screen pt-24">{children}</main>

@@ -32,15 +32,14 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // 标题与正文衬线体 - 本地 Playfair Display + 思源宋体 / 系统宋体
+        // 标题与正文衬线体：回归之前典雅克制的宋体 + 经典学术衬线搭配（去除 Playfair Display 装饰体）
         serif: [
-          "var(--font-playfair)",
           '"Noto Serif SC"',
           '"Source Han Serif SC"',
           '"Songti SC"',
           '"STSong"',
-          '"SimSun"',
           "Georgia",
+          '"Times New Roman"',
           "serif",
         ],
         // 界面无衬线体 - 本地 Inter + 思源黑体 / 系统黑体
