@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "课程活动记录与新闻推文。",
 };
 
-export const revalidate = 604800;
+export const dynamic = "force-static";
 
 export default async function CurriculumNewsPage() {
   const resources = await getCachedAllResourcesBySection("curriculum").catch(() => []);

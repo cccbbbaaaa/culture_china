@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "@/app/globals.css";
 import { Footer } from "@/components/shared/footer";
 import { Header } from "@/components/shared/header";
+import { NavigationProgress } from "@/components/shared/navigation-progress";
 
 // 界面无衬线英文字体（本地托管，构建期零外网请求；不抢占首屏 CSS/Logo 预加载带宽）
 const inter = localFont({
@@ -36,6 +37,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className={inter.variable}>
       <body className="bg-canvas font-sans text-ink antialiased">
+        <NavigationProgress />
         <Header />
         <main className="min-h-screen pt-24">{children}</main>
         <Footer />

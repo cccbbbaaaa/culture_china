@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "文化中国系列其他主题活动。",
 };
 
-export const revalidate = 604800;
+export const dynamic = "force-static";
 const TYPE_VALUE = "活动-其他活动";
 
 export default async function ActivitiesOthersPage() {

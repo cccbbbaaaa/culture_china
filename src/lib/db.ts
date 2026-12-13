@@ -22,7 +22,9 @@ const createUnavailableDb = () => {
 export const db = env.DATABASE_URL
   ? drizzle(
       postgres(env.DATABASE_URL, {
-        max: 1, // 对于 Server Components，使用单个连接即可 / Single connection is enough for RSC
+        max: 5, // 支持构建期与并发查询 / Allow concurrent queries during static build & admin
+        connect_timeout: 15, // 避免跨洋丢包导致连接无限挂起 / Prevent indefinite hang on cross-border timeout
+        idle_timeout: 20,
       }),
       { schema },
     )

@@ -507,5 +507,9 @@ export const metadata: Metadata = {
   * `PageEnter`、`HeroCarousel`、`AlumniCardList` 全面去 `framer-motion` 改纯 CSS 动画，消除首屏 `opacity:0` 等待 JS hydration 与 1.7s 缓动阻塞，公开页 First Load JS 降至 ~96–113 kB；
   * 首页 5 位导师 PNG（1.52 MB）转为 Retina 高清 WebP（89 KB，-94%）；在 `next.config.mjs` 为 `/images/:path*` 配置 30 天 EdgeOne CDN + 1 天浏览器 `Cache-Control`；移除非首屏轮播图 `priority` 与 Header/Footer 全量并发 `prefetch`；
   * 微调中英文首页红幅底部留白带（`h-12 sm:h-14 lg:h-16`），略微增高红幅画幅同时保持首屏不露轮播边缘。
+* [x] **Wave 7.5 全站公开页 100% 纯静态直出 + 全局跳转加载动效**：
+  * 将 `/`、`/alumni*`、`/activities*`、`/curriculum*`、`/admissions`、`/en/alumni*` 全部转为纯静态预渲染（`initialRevalidateSeconds: false`），彻底消除 EdgeOne 冷节点调用云函数跨洋连美国库引发的 12–30s 导航卡死，所有板块点击均由静态 CDN 0.13–0.21s 直出；同步在 `src/lib/db.ts` 补齐 `connect_timeout: 15` 与 `max: 5`，并在 `invalidatePublicCache` 预留 `EDGEONE_DEPLOY_HOOK_URL` 自动静默重建能力；
+  * 新增全局顶部晨兴红金渐变路由进度条与延迟加载胶囊（`src/components/shared/navigation-progress.tsx`）以及中英双语路由骨架屏（`src/app/loading.tsx`、`src/app/en/loading.tsx`）；
+  * 调整导航栏「首页」右侧视觉间距（`mr-3.5`），使其与四字带下拉箭头菜单项间距协调平衡。
 
 *注：具体每个板块的设计细节（如具体的排版样式、交互特效）将在开发过程中根据实际素材进行迭代。*

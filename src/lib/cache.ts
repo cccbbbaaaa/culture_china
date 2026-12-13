@@ -13,9 +13,11 @@ export const CACHE_TAGS = {
 } as const;
 
 /**
- * 默认公开数据缓存周期（秒）：7 天长期边缘热缓存，后台写入会立即触发主动失效
+ * 公开页面采用纯静态预渲染（initialRevalidateSeconds: false），由 EdgeOne 静态 CDN 0.1–0.2s 直出，
+ * 避免边缘节点冷未命中时触发云函数跨洋查库导致 10s+ 卡死。
+ * 后台更新后可通过 EdgeOne Deploy Hook（EDGEONE_DEPLOY_HOOK_URL）自动触发 15 秒全站静默重建。
  */
-export const PUBLIC_REVALIDATE_SECONDS = 604800;
+export const PUBLIC_REVALIDATE_SECONDS: false = false;
 
 export type MediaVariant = "avatar" | "gallery" | "hero";
 
@@ -39,12 +41,21 @@ export const buildMediaUrl = (assetId: number, variant?: MediaVariant): string =
  * 后台写入成功后统一失效对应前台缓存标签与页面路由
  */
 export const invalidatePublicCache = (scope: "alumni" | "resources" | "media") => {
+  const triggerDeployHook = () => {
+    const hookUrl = process.env.EDGEONE_DEPLOY_HOOK_URL;
+    if (!hookUrl) return;
+    void fetch(hookUrl, { method: "POST" }).catch(() => {
+      // 忽略 deploy hook 网络异常，不影响后台写入结果
+    });
+  };
+
   if (scope === "alumni") {
     revalidateTag(CACHE_TAGS.ALUMNI);
     revalidatePath("/alumni");
     revalidatePath("/alumni/profiles");
     revalidatePath("/en/alumni");
     revalidatePath("/en/alumni/profiles");
+    triggerDeployHook();
     return;
   }
 
@@ -60,6 +71,7 @@ export const invalidatePublicCache = (scope: "alumni" | "resources" | "media") =
     revalidatePath("/alumni");
     revalidatePath("/alumni/stories");
     revalidatePath("/admissions");
+    triggerDeployHook();
     return;
   }
 
@@ -68,4 +80,5 @@ export const invalidatePublicCache = (scope: "alumni" | "resources" | "media") =
   revalidateTag(CACHE_TAGS.MEDIA_ASSETS);
   revalidatePath("/");
   revalidatePath("/activities");
+  triggerDeployHook();
 };

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Browse scholars and alumni across all 17 cohorts of the Morningside Cultural China Scholars Program.",
 };
 
-export const revalidate = 604800;
+export const dynamic = "force-static";
 
 export default async function EnglishAlumniProfilesPage() {
   const directoryData = await getCachedAllAlumniDirectory("en");

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Meet scholars and alumni across 17 cohorts of the Morningside Cultural China Scholars Program at Zhejiang University.",
 };
 
-export const revalidate = 604800;
+export const dynamic = "force-static";
 
 export default async function EnglishAlumniPage() {
   const pool = await getCachedFeaturedAlumniPool("en");

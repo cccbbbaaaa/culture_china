@@ -146,12 +146,15 @@ export const Header = () => {
 
           {/* Desktop Navigation + Language Switcher */}
           <div className="hidden lg:flex lg:flex-nowrap lg:items-center lg:gap-7">
-            {navigation.map((item) => {
+            {navigation.map((item, index) => {
               const hasChildren = Boolean(item.children?.length);
               const isActive = isNavItemActive(pathname, item.href);
 
               return (
-                <div key={item.name} className="group relative py-2">
+                <div
+                  key={item.name}
+                  className={cn("group relative py-2", index === 0 && !hasChildren ? "mr-3.5" : null)}
+                >
                   <Link
                     className={cn(
                       "relative inline-flex items-center gap-1 whitespace-nowrap rounded-md font-serif transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas",

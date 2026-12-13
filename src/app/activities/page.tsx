@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "年度论坛、访学交流等特色活动回顾。",
 };
 
-export const revalidate = 604800;
+export const dynamic = "force-static";
 
 export default async function ActivitiesPage() {
   const [galleryItems, resources] = await Promise.all([
