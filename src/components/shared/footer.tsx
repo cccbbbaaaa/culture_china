@@ -91,6 +91,7 @@ export const Footer = () => {
             <ImageLightbox
               alt={isEn ? "Official WeChat QR Code" : "微信公众号二维码 / WeChat QR"}
               className="h-28 w-28"
+              locale={isEn ? "en" : "zh"}
               src="/images/branding/wechat_code.jpg"
               thumbSize={112}
             />

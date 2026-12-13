@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 
-import { and, asc, count, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 
 import { activityMedia, alumniProfiles, externalResources, mediaAssets } from "@/db/schema";
 import { buildMediaUrl, CACHE_TAGS, PUBLIC_REVALIDATE_SECONDS } from "@/lib/cache";
@@ -363,6 +363,94 @@ export const getCachedFeaturedAlumniPool = (locale: "zh" | "en") => {
       }));
     },
     [`public:alumni:featured-pool:${locale}`],
+    { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [CACHE_TAGS.ALUMNI] }
+  );
+
+  return runner();
+};
+
+/**
+ * 7b. 全量学员按届次目录（单次 SQL + 300s 缓存，配合 ISR 页面与前端 0ms 切届/分页）
+ */
+export interface CachedAlumniDirectoryData {
+  cohorts: number[];
+  byCohort: Record<
+    number,
+    {
+      photoCards: CachedAlumniPhotoCard[];
+      noPhotoCards: CachedAlumniNoPhotoCard[];
+    }
+  >;
+}
+
+export const getCachedAllAlumniDirectory = (locale: "zh" | "en") => {
+  const runner = unstable_cache(
+    async (): Promise<CachedAlumniDirectoryData> => {
+      const baseWhere =
+        locale === "en"
+          ? and(isNotNull(alumniProfiles.cohort), eq(alumniProfiles.isArchived, false), hasValidEnglishBio)
+          : and(isNotNull(alumniProfiles.cohort), eq(alumniProfiles.isArchived, false));
+
+      const orderCol = locale === "en" ? asc(alumniProfiles.id) : desc(alumniProfiles.submissionTs);
+
+      const rows = await db
+        .select({
+          id: alumniProfiles.id,
+          name: alumniProfiles.name,
+          cohort: alumniProfiles.cohort,
+          major: alumniProfiles.major,
+          bioZh: alumniProfiles.bioZh,
+          bioEn: alumniProfiles.bioEn,
+          assetId: mediaAssets.id,
+          websiteUrl: alumniProfiles.websiteUrl,
+        })
+        .from(alumniProfiles)
+        .leftJoin(mediaAssets, eq(alumniProfiles.photoAssetId, mediaAssets.id))
+        .where(baseWhere)
+        .orderBy(desc(alumniProfiles.cohort), orderCol);
+
+      const byCohort: CachedAlumniDirectoryData["byCohort"] = {};
+
+      for (const row of rows) {
+        if (typeof row.cohort !== "number") continue;
+        if (!byCohort[row.cohort]) {
+          byCohort[row.cohort] = { photoCards: [], noPhotoCards: [] };
+        }
+
+        const formattedName = locale === "en" ? formatAlumniNameEn(row.name) : row.name;
+        const formattedMajor = locale === "en" ? translateMajorToEn(row.major) : row.major;
+        const bio = locale === "en" ? row.bioEn : row.bioZh;
+
+        if (typeof row.assetId === "number") {
+          byCohort[row.cohort].photoCards.push({
+            id: row.id,
+            name: formattedName,
+            cohort: row.cohort,
+            major: formattedMajor,
+            bioZh: bio,
+            photoUrl: buildMediaUrl(row.assetId, "avatar"),
+            websiteUrl: row.websiteUrl,
+          });
+        } else {
+          byCohort[row.cohort].noPhotoCards.push({
+            id: row.id,
+            name: formattedName,
+            cohort: row.cohort,
+            major: formattedMajor,
+            bioZh: bio,
+            websiteUrl: row.websiteUrl,
+          });
+        }
+      }
+
+      const cohorts = Object.keys(byCohort)
+        .map((key) => Number.parseInt(key, 10))
+        .filter((n) => Number.isFinite(n))
+        .sort((a, b) => b - a);
+
+      return { cohorts, byCohort };
+    },
+    [`public:alumni:all-directory:${locale}`],
     { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [CACHE_TAGS.ALUMNI] }
   );
 

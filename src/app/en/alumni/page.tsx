@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
 
-import { AlumniCardList } from "@/components/alumni/alumni-card-list";
+import { AlumniShowcaseClient } from "@/components/alumni/alumni-showcase-client";
 import { PageEnter } from "@/components/shared/page-enter";
-import { PageHeader, PageShell, Panel } from "@/components/shared/page-shell";
-import { Button } from "@/components/ui/button";
+import { PageHeader, PageShell } from "@/components/shared/page-shell";
 import { getCachedFeaturedAlumniPool, sampleRandomItems } from "@/lib/cached-queries";
 
 export const metadata: Metadata = {
@@ -13,16 +10,11 @@ export const metadata: Metadata = {
   description: "Meet scholars and alumni across 17 cohorts of the Morningside Cultural China Scholars Program at Zhejiang University.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
-interface EnglishAlumniPageProps {
-  searchParams?: {
-    refresh?: string;
-  };
-}
-
-export default async function EnglishAlumniPage({ searchParams }: EnglishAlumniPageProps) {
-  void searchParams?.refresh;
+export default async function EnglishAlumniPage() {
+  const pool = await getCachedFeaturedAlumniPool("en");
+  const initialIds = sampleRandomItems(pool, 6).map((item) => item.id);
 
   return (
     <PageShell>
@@ -36,41 +28,13 @@ export default async function EnglishAlumniPage({ searchParams }: EnglishAlumniP
           title="Scholars & Alumni"
         />
 
-        <Suspense fallback={<LoadingPanel />}>
-          <RandomEnglishAlumniGrid />
-        </Suspense>
+        <AlumniShowcaseClient
+          directoryHref="/en/alumni/profiles"
+          initialIds={initialIds}
+          locale="en"
+          pool={pool}
+        />
       </PageEnter>
     </PageShell>
   );
 }
-
-const RandomEnglishAlumniGrid = async () => {
-  const pool = await getCachedFeaturedAlumniPool("en");
-  const sampled = sampleRandomItems(pool, 6);
-
-  return (
-    <>
-      <AlumniCardList locale="en" noPhotoCards={[]} photoCards={sampled} />
-
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <Button asChild variant="outline">
-          <Link prefetch={false} href={`/en/alumni?refresh=${Date.now()}`}>
-            Shuffle Scholars
-          </Link>
-        </Button>
-        <Button asChild>
-          <Link prefetch={false} href="/en/alumni/profiles">
-            Browse Directory by Cohort
-          </Link>
-        </Button>
-      </div>
-    </>
-  );
-};
-
-const LoadingPanel = () => (
-  <Panel className="py-16 text-center text-sm text-ink/60">
-    <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-stone border-t-primary" />
-    <p className="mt-4">Loading scholar profiles...</p>
-  </Panel>
-);

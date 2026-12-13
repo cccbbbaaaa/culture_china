@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const ENGLISH_SLIDES: HeroSlide[] = [
   {
-    src: "/images/events/annual/2025-group-photo.png",
+    src: "/images/events/annual/2025-group-photo.webp",
     alt: "2025 Annual Forum & Graduation Ceremony Group Photo",
     title: "2025 Annual Forum & Graduation Ceremony",
     subtitle: "Scholars, mentors, and guest speakers gather at Zhejiang University to examine contemporary public discourse and humanistic values.",

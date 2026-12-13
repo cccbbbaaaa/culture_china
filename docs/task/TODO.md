@@ -160,9 +160,31 @@ git commit -m "<type>: <中文描述>"
 **Wave 3（Phase 5：英文版本与中英双语切换，已完成核心上线）**
 - [x] **中英双语切换与英文官网（`/en` & `/english`）**：已建成面向海外教授与国际合作者的完整 9 页英文数字介绍站（含首页、计划介绍体系 5 页、185 位自带真实 `bio_en` 的学员风采与届次名录、选拔与影响），Header 固定提供 `EN / 中文` 一键互切，支持直接分享 `/en` 或 `/english`。
 
-**Wave 4（性能优化：中国大陆访问加速与 EdgeOne 缓存治理，2026-12-13 已落地）**
+**Wave 4（性能优化：中国大陆访问加速与 EdgeOne 缓存治理，2026-12-13 已完成主体 + 实测）**
 - [x] **公开页面 ISR / 应用层数据缓存与并发查库**：已新建 `src/lib/cache.ts` 与 `src/lib/cached-queries.ts`，将首页 `/` 与 `/admissions` 升级为 `revalidate = 300` ISR，全站公开列表页与中英文学员风采/届次名录全部接入 300s `unstable_cache` + `Promise.all` 并行查库 + 内存随机洗牌，并在 6 个后台写入入口统一接入 `invalidatePublicCache`（`revalidateTag` + `revalidatePath`）确保后台更新即时生效。
-- [x] **图片 WebP 缩略图压缩与 7 天边缘长缓存**：已升级 `/api/media/[assetId]` 支持白名单宽度（`320/480/800/1280`）+ `sharp` 实时 WebP 压缩（头像从 ~204 KiB 压降至 ~15–25 KiB），路径查库走 1 小时缓存，边缘缓存头升级至 7 天（`s-maxage=604800`）；同步修复 `next.config.mjs` 通配符配置警告。
+- [x] **图片 WebP 缩略图压缩与 7 天边缘长缓存**：已升级 `/api/media/[assetId]` 支持白名单宽度（`320/480/800/1280`）+ `sharp` 实时 WebP 压缩（线上实测头像从 112 KB 降至 13.8 KB，降幅 **87.7%**，EdgeOne 边缘命中 **0.53s**），路径查库走 1 小时缓存，边缘缓存头升级至 7 天（`s-maxage=604800`）；同步修复 `next.config.mjs` 通配符配置警告。
+- [x] **Wave 4 线上实测验收**：Codex 实测证实 `/admissions` 与 `/en` 稳定亚秒级边缘 Hit，媒体 `?w=&fm=webp` 正常命中缓存；同时定位到 `/alumni` 与 `/alumni/profiles` 因 `force-dynamic` 跨洋查库仍存在 4.5–20s 慢响应/超时，转入 Wave 4.5 根治。
+
+**Wave 4.5（加速收尾：学员页全面转 ISR + 前端秒切，见 `MEMO.md` D-13，2026-12-13 已完成）**
+- [x] **中英文 `/alumni` 升级为 ISR（300s）+ 0ms 前端「换一批 / Shuffle」**：去除 `force-dynamic` 与 `?refresh=` 服务端重刷，新建 `src/components/alumni/alumni-showcase-client.tsx` 实现亚秒边缘直出与本地即时洗牌。
+- [x] **中英文 `/alumni/profiles` 升级为 ISR（300s）+ 0ms 前端届次筛选与分页**：在 `src/lib/cached-queries.ts` 新增单次 SQL 全量目录查询 `getCachedAllAlumniDirectory`，新建 `src/components/alumni/alumni-directory-client.tsx` 实现 0ms 切届与加载更多，同时保留 `?cohort=` URL 同步直达能力。
+- [x] **英文首图体积优化与 `ImageLightbox` 英文无障碍标签修复**：将 564 KB `2025-group-photo.png` 转为 54 KB `2025-group-photo.webp`（−90.4%），并为 `src/components/shared/image-lightbox.tsx` 补齐中英文 `locale` 独立无障碍标签。
+
+**Wave 5（2025-08 官方手册内容全面升级 — 严格按「中文先行 → 英文同步」执行，见 `MEMO.md` D-11 / D-12）**
+- **Wave 5A（中文版先行升级 & 线上调试确认）**
+  - [ ] **中文页脚补齐官方联络方式**：在 `src/components/shared/footer.tsx` 补齐官方邮箱（`cceeac@zju.edu.cn`）、联系电话（`+86-571-87951539`）与浙江大学紫金港校区地址。
+  - [ ] **中文首页新增「国际评价 / Program Praise」板块**：引入 5 位国际权威人士评语（Josette Sheeran、Jonathan Fanton、Robert Zimmer、Rafael Reif、Richard C. Levin）中文精译与原出处。
+  - [ ] **中文 `/curriculum/overview` 正式内容落地（完成 Task G）**：按手册 P5–P7 正式上线 **10 大课程模块（8 门必修 + 2 系列讲座）** 与 **9 项特色实践活动体系**，彻底替代“整理中”公告态。
+  - [ ] **中文 `/intro/faculty` 导入 70 人三分组完整名录 & 事实勘误**：保留顶部有照片 Featured Mentors，完整导入 33 位特聘授课教授 + 30 位特邀嘉宾 + 7 位特别缅怀名录（含中文姓名与头衔），修正 `Jose Friedman` → `Josh Friedman`、陈启宗与 `Josette Sheeran` 头衔。
+  - [ ] **中文统计口径补充学科分布**：继续严格沿用 17 期 / 519 人 / 459 已结业（50%/34%/16%）主口径，补充社科 39% / 工科 31% / 人文 15% / 理科 14% 学科构成展示。
+  - [ ] **Wave 5A 推送部署与中文版线上验收**（确保中文版排版与内容全部确认无误后再进入 Wave 5B）。
+- **Wave 5B（英文版对齐升级 & 官方译文精修）**
+  - [ ] **修正英文品牌锁排与 Hero 眉标**：重排 `Header` 英文品牌名（不再割裂 `Cultural China · ZJU` / `MORNINGSIDE SCHOLARS PROGRAM`），修正 Hero 眉标（移除易误读为浙大建校年份的 `ZHEJIANG UNIVERSITY · FOUNDED 2008`），并统一全站官方英文表述与人名规范。
+  - [ ] **英文页脚同步官方联络方式**：与中文版保持一致，补齐英文邮箱、电话与紫金港校区英文地址。
+  - [ ] **英文首页同步上线 `Program Praise` 板块**：展示 5 位国际前校长/领袖原汁原味的英文评语。
+  - [ ] **英文版新增 `Curriculum & Experience` 页面（`/en/curriculum`）**：同步中文版 10 大课程模块 + 9 项实践活动体系（使用手册官方英文原文并修掉手册小拼写瑕疵），接入导航与双语互切映射。
+  - [ ] **英文 `/en/intro/faculty` 同步启用 70 人三分组完整名录**：对应 `Distinguished Professors` / `Distinguished Guests` / `Special Remembrance`。
+  - [ ] **Wave 5B 推送部署与中英文双语线上终验**。
 
 ---
 

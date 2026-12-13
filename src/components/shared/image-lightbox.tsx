@@ -24,15 +24,20 @@ export interface ImageLightboxProps {
    * 额外类名 / Extra class names
    */
   className?: string;
+  /**
+   * 语言环境 / Locale
+   */
+  locale?: "zh" | "en";
 }
 
 /**
  * 可点击放大图片（用于二维码等小图）
  * Click-to-zoom image (for QR code etc.)
  */
-export const ImageLightbox = ({ src, alt, thumbSize = 96, className }: ImageLightboxProps) => {
+export const ImageLightbox = ({ src, alt, thumbSize = 96, className, locale = "zh" }: ImageLightboxProps) => {
   const [open, setOpen] = useState(false);
   const titleId = useId();
+  const isEn = locale === "en";
 
   useEffect(() => {
     if (!open) return;
@@ -48,7 +53,7 @@ export const ImageLightbox = ({ src, alt, thumbSize = 96, className }: ImageLigh
   return (
     <>
       <button
-        aria-label="点击放大 / Click to enlarge"
+        aria-label={isEn ? "Click to enlarge" : "点击放大"}
         className={cn(
           "group relative flex items-center justify-center overflow-hidden rounded bg-stone/20 outline-none ring-offset-2 ring-offset-ink focus-visible:ring-2 focus-visible:ring-accent",
           className
@@ -74,10 +79,10 @@ export const ImageLightbox = ({ src, alt, thumbSize = 96, className }: ImageLigh
           >
             <div className="flex items-center justify-between gap-4">
               <p className="text-sm font-medium text-canvas" id={titleId}>
-                微信公众号二维码
+                {isEn ? "Official WeChat QR Code" : "微信公众号二维码"}
               </p>
               <button
-                aria-label="关闭 / Close"
+                aria-label={isEn ? "Close" : "关闭"}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-canvas/20 bg-ink/20 text-canvas transition hover:bg-ink/35"
                 onClick={() => setOpen(false)}
                 type="button"
@@ -93,8 +98,8 @@ export const ImageLightbox = ({ src, alt, thumbSize = 96, className }: ImageLigh
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-canvas/70">
-              按 ESC 键关闭。
-                </p>
+              {isEn ? "Press ESC to close." : "按 ESC 键关闭。"}
+            </p>
           </div>
         </div>
       ) : null}
