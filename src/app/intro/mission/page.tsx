@@ -153,6 +153,22 @@ export default function MissionPage() {
           </div>
           <p className="mt-4 text-center text-xs text-ink/55">{SITE_STATS.outcomes.footnote}</p>
         </div>
+
+        <div className="mt-10">
+          <h3 className="mb-2 text-center text-xl font-serif font-semibold text-ink">学科背景分布 / Academic Disciplines</h3>
+          <p className="mb-6 text-center text-sm text-ink/65">
+            每期均兼顾性别与跨学科均衡，覆盖理、工、农、医及人文社会科学各领域。
+          </p>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {SITE_STATS.disciplines.map((item) => (
+              <Panel key={item.key} className="border border-stone/80 bg-canvas-pure text-center">
+                <p className="text-sm font-medium text-ink/75">{item.labelZh}</p>
+                <p className="mt-2 font-serif text-3xl font-semibold text-primary">{item.rate}</p>
+                <p className="mt-1 text-xs tracking-wide text-ink/50">{item.labelEn}</p>
+              </Panel>
+            ))}
+          </div>
+        </div>
       </Section>
       </PageEnter>
     </PageShell>

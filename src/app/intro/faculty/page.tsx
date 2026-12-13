@@ -2,15 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
-import { FEATURED_MENTORS, MORE_MENTORS_AND_GUESTS } from "@/lib/faculty-data";
+import {
+  DISTINGUISHED_GUESTS,
+  DISTINGUISHED_PROFESSORS,
+  FEATURED_MENTORS,
+  SPECIAL_REMEMBRANCE,
+} from "@/lib/faculty-data";
 
 export const metadata: Metadata = {
   title: "师资嘉宾",
-  description: "海内外学界与业界授课导师及历届特邀嘉宾名录。",
+  description: "汇聚海内外顶尖学府特聘授课教授、政商学界特邀嘉宾及特别缅怀师长名录。",
 };
 
 export default function IntroFacultyPage() {
@@ -23,13 +28,14 @@ export default function IntroFacultyPage() {
             { label: "计划介绍", href: "/intro" },
             { label: "师资嘉宾", href: "/intro/faculty" },
           ]}
-          subtitle="汇聚海内外学界与业界名师，共同陪伴文化中国学子成长。"
-          title="师资嘉宾 / Faculty & Guests"
+          subtitle="汇聚海内外顶尖高校教授与政商学界杰出人士，共同担任授课导师与嘉宾，陪伴文化中国学子终身成长。"
+          title="师资嘉宾 / Our Mentors"
         />
 
+        {/* 精选有照导师 */}
         <Section
-          description="部分授课导师简介。"
-          title="导师简介 / Featured Mentors"
+          description="部分常驻与代表性授课导师简介，点击姓名可查阅公开资料。"
+          title="导师风采 / Featured Mentors"
         >
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURED_MENTORS.map((mentor) => (
@@ -66,15 +72,34 @@ export default function IntroFacultyPage() {
           </div>
         </Section>
 
+        {/* 第一组：特聘授课教授 */}
         <Section
-          description="汇聚海内外学界与业界专家，名录持续补充中。"
-          title="更多授课导师与嘉宾 / More Mentors & Guest Speakers"
+          description={`来自海内外知名高校与研究机构的 ${DISTINGUISHED_PROFESSORS.length} 位特聘授课教授（按英文姓氏字母排序）。`}
+          title="特聘授课教授 / Distinguished Professors"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {MORE_MENTORS_AND_GUESTS.map((guest) => (
+            {DISTINGUISHED_PROFESSORS.map((prof) => (
               <div
-                key={guest.name}
-                className="rounded-2xl border border-stone/60 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                key={prof.nameEn}
+                className="rounded-2xl border border-stone/65 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+              >
+                <p className="font-serif text-lg font-semibold text-ink">{prof.name}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">{prof.title}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* 第二组：特邀嘉宾 */}
+        <Section
+          description={`曾受邀为文化中国学子授课、对话或交流的 ${DISTINGUISHED_GUESTS.length} 位海内外各界特邀嘉宾。`}
+          title="特邀嘉宾 / Distinguished Guests"
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DISTINGUISHED_GUESTS.map((guest) => (
+              <div
+                key={guest.nameEn}
+                className="rounded-2xl border border-stone/65 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
               >
                 <p className="font-serif text-lg font-semibold text-ink">{guest.name}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">{guest.title}</p>
@@ -83,11 +108,48 @@ export default function IntroFacultyPage() {
           </div>
         </Section>
 
-        <Panel className="mt-8">
-          <p className="text-sm leading-relaxed text-ink/70">
-            更多授课导师与嘉宾资料待补充，持续更新中。
-          </p>
-        </Panel>
+        {/* 第三组：特别缅怀 */}
+        <Section
+          description="深切缅怀曾以学识、德望与热忱滋养文化中国学子的前辈师长。"
+          title="特别缅怀 / Special Remembrance"
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SPECIAL_REMEMBRANCE.map((person) => {
+              const isProfZhou = person.nameEn === "Shengchun Zhou";
+
+              if (isProfZhou) {
+                return (
+                  <Link
+                    key={person.nameEn}
+                    className="group flex flex-col justify-between rounded-2xl border border-primary/20 bg-gradient-to-br from-canvas-pure to-[#fbf7f2] p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                    href="/intro/zhou"
+                  >
+                    <div>
+                      <p className="font-serif text-lg font-semibold text-ink transition-colors group-hover:text-primary">
+                        {person.name}
+                      </p>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/70">{person.title}</p>
+                    </div>
+                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+                      <span>进入周老师专栏</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </p>
+                  </Link>
+                );
+              }
+
+              return (
+                <div
+                  key={person.nameEn}
+                  className="rounded-2xl border border-stone/70 bg-gradient-to-br from-canvas-pure to-stone/10 p-5 shadow-sm"
+                >
+                  <p className="font-serif text-lg font-semibold text-ink">{person.name}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/70">{person.title}</p>
+                </div>
+              );
+            })}
+          </div>
+        </Section>
       </PageEnter>
     </PageShell>
   );

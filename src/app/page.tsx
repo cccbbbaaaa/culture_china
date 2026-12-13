@@ -11,6 +11,7 @@ import { PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
 import { getCachedHeroSlides, getCachedLatestUpdates } from "@/lib/cached-queries";
 import { FEATURED_MENTORS } from "@/lib/faculty-data";
+import { PROGRAM_PRAISE } from "@/lib/program-praise";
 import { getResourceTypeLabel } from "@/lib/resource-types";
 import { SITE_STATS } from "@/lib/site-stats";
 
@@ -18,7 +19,7 @@ export const revalidate = 300;
 
 const FALLBACK_SLIDES: HeroSlide[] = [
   {
-    src: "/images/events/annual/2025-group-photo.png",
+    src: "/images/events/annual/2025-group-photo.webp",
     alt: "年度论坛合影 / Annual forum group photo",
     title: "浙江大学晨兴文化中国人才计划",
     subtitle: "Zhejiang University Morningside Cultural China Scholars Program",
@@ -389,6 +390,73 @@ export default async function HomePage() {
                   </Button>
                 </div>
               </Panel>
+            </div>
+          </Section>
+
+          <Section
+            description="海内外顶尖高校校长与国际知名人士对文化中国学子的寄语与评价。"
+            title="国际评价 / Program Praise"
+          >
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {PROGRAM_PRAISE.slice(0, 2).map((item) => (
+                  <Panel
+                    key={item.id}
+                    className="relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-primary/12 bg-gradient-to-br from-canvas-pure via-canvas-pure to-[#fbf7f2] p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-8"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-primary/25 via-accent/45 to-transparent"
+                    />
+                    <blockquote className="font-serif text-base leading-8 text-ink/85 sm:text-[1.0625rem]">
+                      <span aria-hidden="true" className="mr-1.5 font-serif text-3xl leading-none text-primary/30">
+                        “
+                      </span>
+                      {item.quoteZh}
+                      <span aria-hidden="true" className="ml-1 font-serif text-2xl leading-none text-primary/30">
+                        ”
+                      </span>
+                    </blockquote>
+                    <div className="mt-6 border-t border-primary/10 pt-4">
+                      <p className="font-serif text-base font-semibold text-primary">
+                        {item.authorZh}
+                        <span className="ml-2 font-sans text-xs font-normal tracking-wide text-ink/50">
+                          {item.authorEn}
+                        </span>
+                      </p>
+                      <p className="mt-1 text-sm text-ink/65">{item.roleZh}</p>
+                    </div>
+                  </Panel>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                {PROGRAM_PRAISE.slice(2).map((item) => (
+                  <Panel
+                    key={item.id}
+                    className="relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-stone/80 bg-canvas-pure p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md"
+                  >
+                    <blockquote className="font-serif text-base leading-relaxed text-ink/85">
+                      <span aria-hidden="true" className="mr-1 font-serif text-2xl leading-none text-primary/30">
+                        “
+                      </span>
+                      {item.quoteZh}
+                      <span aria-hidden="true" className="ml-1 font-serif text-2xl leading-none text-primary/30">
+                        ”
+                      </span>
+                    </blockquote>
+                    <div className="mt-6 border-t border-stone/60 pt-4">
+                      <p className="font-serif text-base font-semibold text-primary">
+                        {item.authorZh}
+                        <span className="ml-2 font-sans text-xs font-normal tracking-wide text-ink/50">
+                          {item.authorEn}
+                        </span>
+                      </p>
+                      <p className="mt-1 text-sm text-ink/65">{item.roleZh}</p>
+                    </div>
+                  </Panel>
+                ))}
+              </div>
             </div>
           </Section>
         </PageEnter>

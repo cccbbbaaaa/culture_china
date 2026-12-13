@@ -1,34 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ArrowRight, BookOpen, Clock3, Compass, ScrollText } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Mic2 } from "lucide-react";
 
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
+import {
+  COMPULSORY_MODULES,
+  PRACTICAL_EXPERIENCES,
+  SERIAL_LECTURES,
+} from "@/lib/curriculum-data";
 
 export const metadata: Metadata = {
   title: "课程介绍",
-  description: "文化中国课程体系介绍。",
+  description: "浙江大学晨兴文化中国人才计划十大课程模块（八门必修核心模块与两大系列讲座）及九项特色实践育人体系。",
 };
 
-const UPCOMING_SECTIONS = [
-  {
-    title: "课程主线与年度主题",
-    description: "按年度梳理经典会读与专题研讨脉络，帮助了解文化中国的核心议题与思想传统。",
-    icon: BookOpen,
-  },
-  {
-    title: "培养模块与学习路径",
-    description: "系统呈现课堂研讨、经典研读、年度论坛与海内外访学之间的衔接关系。",
-    icon: Compass,
-  },
-  {
-    title: "历年书单与讲座资料",
-    description: "汇集代表性课程大纲、推荐阅读书目与名家讲座精华，便于查阅与回溯。",
-    icon: ScrollText,
-  },
-] as const;
+const humanitiesModules = COMPULSORY_MODULES.filter((item) => item.pillar === "humanities");
+const leadershipModules = COMPULSORY_MODULES.filter((item) => item.pillar === "leadership");
 
 export default function CurriculumOverviewPage() {
   return (
@@ -40,92 +30,172 @@ export default function CurriculumOverviewPage() {
             { label: "课程教学", href: "/curriculum" },
             { label: "课程介绍", href: "/curriculum/overview" },
           ]}
-          subtitle="课程体系与历年专题资料正在系统整理中，敬请期待。"
-          title="课程教学 · 课程介绍"
+          subtitle="以人文经典为根基、以领导力与社会洞察为双翼，结合多元海内外实践，构成两年制跨学科荣誉培养体系。"
+          title="课程介绍 / Curriculum Overview"
         />
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.95fr)]">
-          <Panel className="relative overflow-hidden border-primary/15 bg-[radial-gradient(circle_at_top_left,rgba(156,99,56,0.18),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(164,120,84,0.14),transparent_38%),linear-gradient(135deg,rgba(255,252,247,0.98),rgba(248,241,231,0.96))]">
-            <div className="pointer-events-none absolute -right-10 top-8 hidden h-44 w-44 rounded-full border border-primary/10 bg-canvas/50 blur-2xl lg:block" />
-            <div className="relative">
-              <p className="text-xs uppercase tracking-[0.32em] text-primary/70">Curriculum Overview</p>
-              <h2 className="mt-4 max-w-3xl font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-                课程体系内容正在整理上线
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-ink/75">
-                我们正在系统梳理历届文化中国的核心课程模块、经典阅读书单与名家专题讲座，完善后将在本页陆续呈现。在此期间，欢迎通过课程教学与新闻场记了解近期课堂与讲座动态。
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
+        {/* 总览引言卡 */}
+        <section className="mb-4">
+          <div className="relative overflow-hidden rounded-[28px] border border-primary/15 bg-[radial-gradient(circle_at_top_left,rgba(150,46,42,0.08),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(226,186,62,0.12),transparent_45%),linear-gradient(135deg,#ffffff_0%,#fbf7f1_100%)] px-6 py-8 shadow-[0_12px_36px_-24px_rgba(150,46,42,0.22)] sm:px-10 sm:py-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-primary/30 via-accent/60 to-transparent"
+            />
+            <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+              <div className="max-w-3xl border-l-[3px] border-primary pl-5 sm:pl-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary/65">
+                  Ten-Module Curriculum
+                </p>
+                <p className="mt-3 font-serif text-xl font-medium leading-relaxed text-ink sm:text-2xl">
+                  项目课程体系由十大模块构成，包含八门必修核心模块与两大系列专题讲座；学员在保持原主修专业学习的基础上，于两年内完成全部模块修习。
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/70 sm:text-base">
+                  课程强调“博学、审问、慎思、明辨、笃行”与“知行合一、经世致用”，采用 30 人小班研讨、海内外名师授课与终身制导师陪伴。
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-3 lg:flex-col">
                 <Button asChild>
                   <Link href="/curriculum">
-                    浏览课程教学
+                    近期课程教学
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link href="/curriculum/news">查看新闻场记</Link>
+                  <Link href="/curriculum/news">浏览新闻场记</Link>
                 </Button>
               </div>
             </div>
-          </Panel>
+          </div>
+        </section>
 
-          <Panel className="flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-3">
-                <div className="rounded-full border border-primary/15 bg-primary/5 p-2 text-primary">
-                  <Clock3 className="h-4 w-4" />
+        {/* 八大必修模块 */}
+        <Section
+          description="贯通中西古典人文与当代领导力、社会分析，构筑文理兼修的知识底色。"
+          title="八大必修模块 / Compulsory Modules"
+        >
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {/* 左列：中华经典与文明史 */}
+            <Panel className="border-primary/15 bg-gradient-to-b from-canvas-pure to-[#fbf7f2]">
+              <div className="flex items-center gap-3 border-b border-primary/10 pb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <BookOpen className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-[0.26em] text-ink/50">Quick Links</p>
-                  <p className="mt-1 text-lg font-serif font-semibold text-ink">当前可浏览</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/60">
+                    Humanities & Civilizations
+                  </p>
+                  <h3 className="font-serif text-lg font-semibold text-ink">人文经典与文明视野</h3>
                 </div>
               </div>
 
-              <div className="mt-5 space-y-3">
-                <Link
-                  className="group flex items-center justify-between rounded-2xl border border-stone/70 bg-canvas-pure px-4 py-4 transition hover:border-primary/40 hover:bg-primary/5"
-                  href="/curriculum"
-                >
-                  <div>
-                    <p className="font-serif text-base font-semibold text-ink">课程教学总览</p>
-                    <p className="mt-1 text-sm text-ink/65">查看近期课程动态与精选课堂回顾。</p>
+              <div className="mt-5 divide-y divide-stone/50">
+                {humanitiesModules.map((mod) => (
+                  <div key={mod.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/5 font-serif text-sm font-semibold text-primary">
+                      {mod.id}
+                    </span>
+                    <div>
+                      <h4 className="font-serif text-base font-semibold text-ink sm:text-lg">{mod.titleZh}</h4>
+                      <p className="mt-0.5 text-xs tracking-wide text-ink/50">{mod.titleEn}</p>
+                      {mod.detailZh ? (
+                        <p className="mt-2 text-sm leading-relaxed text-ink/75">{mod.detailZh}</p>
+                      ) : null}
+                    </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-ink/45 transition group-hover:translate-x-0.5 group-hover:text-primary" />
-                </Link>
-                <Link
-                  className="group flex items-center justify-between rounded-2xl border border-stone/70 bg-canvas-pure px-4 py-4 transition hover:border-primary/40 hover:bg-primary/5"
-                  href="/curriculum/news"
-                >
-                  <div>
-                    <p className="font-serif text-base font-semibold text-ink">新闻场记</p>
-                    <p className="mt-1 text-sm text-ink/65">阅读历次名家讲座与课程活动纪实。</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-ink/45 transition group-hover:translate-x-0.5 group-hover:text-primary" />
-                </Link>
+                ))}
               </div>
-            </div>
-          </Panel>
-        </div>
+            </Panel>
 
-        <Section
-          description="以下模块正在逐步校订与归档，完成后将在本页陆续发布。"
-          title="即将呈现 / Upcoming"
-        >
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {UPCOMING_SECTIONS.map((item) => {
-              const Icon = item.icon;
+            {/* 右列：领导力与社会分析 */}
+            <Panel className="border-stone/80 bg-canvas-pure">
+              <div className="flex items-center gap-3 border-b border-stone/60 pb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink/8 text-ink">
+                  <Compass className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-ink/50">
+                    Leadership & Social Analysis
+                  </p>
+                  <h3 className="font-serif text-lg font-semibold text-ink">领导力与社会洞察</h3>
+                </div>
+              </div>
 
-              return (
-                <Panel key={item.title} className="h-full border-stone/80">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/8 text-primary">
-                    <Icon className="h-5 w-5" />
+              <div className="mt-5 divide-y divide-stone/50">
+                {leadershipModules.map((mod) => (
+                  <div key={mod.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stone bg-canvas font-serif text-sm font-semibold text-ink/80">
+                      {mod.id}
+                    </span>
+                    <div>
+                      <h4 className="font-serif text-base font-semibold text-ink sm:text-lg">{mod.titleZh}</h4>
+                      <p className="mt-0.5 text-xs tracking-wide text-ink/50">{mod.titleEn}</p>
+                      {mod.detailZh ? (
+                        <p className="mt-2 text-sm leading-relaxed text-ink/75">{mod.detailZh}</p>
+                      ) : null}
+                    </div>
                   </div>
-                  <h3 className="mt-5 text-xl font-serif font-semibold text-ink">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-ink/70">{item.description}</p>
-                </Panel>
-              );
-            })}
+                ))}
+              </div>
+            </Panel>
+          </div>
+        </Section>
+
+        {/* 两大系列讲座 */}
+        <Section
+          description="配合必修核心课程，邀请各领域名家开设人文礼仪与时代前沿系列讲座。"
+          title="两大系列讲座 / Serial Lectures"
+        >
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {SERIAL_LECTURES.map((lecture) => (
+              <Panel
+                key={lecture.id}
+                className="flex items-start gap-4 border-primary/15 bg-canvas-pure transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <Mic2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <h3 className="font-serif text-lg font-semibold text-ink">{lecture.titleZh}</h3>
+                    <span className="text-xs tracking-wide text-ink/50">{lecture.titleEn}</span>
+                  </div>
+                  {lecture.detailZh ? (
+                    <p className="mt-2 text-sm leading-relaxed text-ink/75">{lecture.detailZh}</p>
+                  ) : null}
+                </div>
+              </Panel>
+            ))}
+          </div>
+        </Section>
+
+        {/* 九大实践育人体系 */}
+        <Section
+          description="从海内外访学、年度论坛到公益实践与经典会读，让思想在真实世界中落地生根。"
+          title="实践育人体系 / Practical Experience"
+        >
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PRACTICAL_EXPERIENCES.map((item, index) => (
+              <Panel
+                key={item.id}
+                className="flex h-full flex-col justify-between rounded-2xl border border-stone/75 bg-canvas-pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-serif text-lg font-semibold text-ink">{item.titleZh}</h3>
+                      <p className="mt-0.5 text-xs tracking-wide text-ink/50">{item.titleEn}</p>
+                    </div>
+                    <span className="rounded-full border border-primary/15 bg-primary/5 px-2.5 py-0.5 font-serif text-xs text-primary/70">
+                      {`0${index + 1}`}
+                    </span>
+                  </div>
+                  {item.highlightZh ? (
+                    <p className="mt-3 font-serif text-sm font-medium text-primary">{item.highlightZh}</p>
+                  ) : null}
+                  <p className="mt-3 text-sm leading-relaxed text-ink/75">{item.descriptionZh}</p>
+                </div>
+              </Panel>
+            ))}
           </div>
         </Section>
       </PageEnter>

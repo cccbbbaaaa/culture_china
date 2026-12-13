@@ -155,7 +155,7 @@ git commit -m "<type>: <中文描述>"
   - 已升级 `Header` 为磨砂玻璃导航栏 + 当前路由晨兴红金下划线激活态；
   - 已升级 `PageHeader`（红金细分割线、统一标题字号与顶部留白）与 `Section`（左红书签线 + 思源宋体标题）；
   - 已重构 `/intro/purpose`（去除生硬直角大红横幅，换上新中式暖金书卷引言卡）、`/intro`（双栏概览 + 红金数字快照卡）、`/intro/mission`（舒适行宽书卷引言卡）、`/intro/zhou`（卡片化人物传记）与 `/admissions`（招生对象与亮点双列并排消灭桌面右空、升级公众号卡片）。
-- [ ] **Task G（后续）— 「课程介绍」正式内容填充**（待 `OD-03` 内容结构与资料就绪后在 `/curriculum/overview` 原地补齐）。
+- [x] **Task G（后续）— 「课程介绍」正式内容填充**：已按 2025-08 官方手册正式落地十大课程模块（八门必修 + 两大系列讲座）与九项实践育人体系。
 
 **Wave 3（Phase 5：英文版本与中英双语切换，已完成核心上线）**
 - [x] **中英双语切换与英文官网（`/en` & `/english`）**：已建成面向海外教授与国际合作者的完整 9 页英文数字介绍站（含首页、计划介绍体系 5 页、185 位自带真实 `bio_en` 的学员风采与届次名录、选拔与影响），Header 固定提供 `EN / 中文` 一键互切，支持直接分享 `/en` 或 `/english`。
@@ -171,12 +171,12 @@ git commit -m "<type>: <中文描述>"
 - [x] **英文首图体积优化与 `ImageLightbox` 英文无障碍标签修复**：将 564 KB `2025-group-photo.png` 转为 54 KB `2025-group-photo.webp`（−90.4%），并为 `src/components/shared/image-lightbox.tsx` 补齐中英文 `locale` 独立无障碍标签。
 
 **Wave 5（2025-08 官方手册内容全面升级 — 严格按「中文先行 → 英文同步」执行，见 `MEMO.md` D-11 / D-12）**
-- **Wave 5A（中文版先行升级 & 线上调试确认）**
-  - [ ] **中文页脚补齐官方联络方式**：在 `src/components/shared/footer.tsx` 补齐官方邮箱（`cceeac@zju.edu.cn`）、联系电话（`+86-571-87951539`）与浙江大学紫金港校区地址。
-  - [ ] **中文首页新增「国际评价 / Program Praise」板块**：引入 5 位国际权威人士评语（Josette Sheeran、Jonathan Fanton、Robert Zimmer、Rafael Reif、Richard C. Levin）中文精译与原出处。
-  - [ ] **中文 `/curriculum/overview` 正式内容落地（完成 Task G）**：按手册 P5–P7 正式上线 **10 大课程模块（8 门必修 + 2 系列讲座）** 与 **9 项特色实践活动体系**，彻底替代“整理中”公告态。
-  - [ ] **中文 `/intro/faculty` 导入 70 人三分组完整名录 & 事实勘误**：保留顶部有照片 Featured Mentors，完整导入 33 位特聘授课教授 + 30 位特邀嘉宾 + 7 位特别缅怀名录（含中文姓名与头衔），修正 `Jose Friedman` → `Josh Friedman`、陈启宗与 `Josette Sheeran` 头衔。
-  - [ ] **中文统计口径补充学科分布**：继续严格沿用 17 期 / 519 人 / 459 已结业（50%/34%/16%）主口径，补充社科 39% / 工科 31% / 人文 15% / 理科 14% 学科构成展示。
+- **Wave 5A（中文版先行升级 & 线上调试确认，代码已完成待线上验收）**
+  - [x] **中文页脚补齐官方联络方式**：在 `src/components/shared/footer.tsx` 补齐官方邮箱（`cceeac@zju.edu.cn`）、联系电话（`+86-571-87951539`）与浙江大学紫金港校区地址（基于共享常量 `src/lib/contact-info.ts`）。
+  - [x] **中文首页新增「国际评价 / Program Praise」板块**：抽离 `src/lib/program-praise.ts`，在中文首页以 2+3 均衡布局上线 5 位国际权威人士评语（Josette Sheeran、Jonathan Fanton、Robert Zimmer、Rafael Reif、Richard C. Levin）。
+  - [x] **中文 `/curriculum/overview` 正式内容落地（完成 Task G）**：抽离 `src/lib/curriculum-data.ts`，正式上线 **10 大课程模块（8 门必修 + 2 系列讲座）** 与 **9 项特色实践活动体系**，彻底替代“整理中”公告态。
+  - [x] **中文 `/intro/faculty` 导入 70 人三分组完整名录 & 事实勘误**：保留顶部有照片 Featured Mentors，完整导入 33 位特聘授课教授 + 30 位特邀嘉宾 + 7 位特别缅怀名录（含中文姓名与头衔、周生春专栏直链），修正 `Jose Friedman` → `Josh Friedman`、陈启宗与 `Josette Sheeran` 头衔。
+  - [x] **中文统计口径补充学科分布**：在 `src/lib/site-stats.ts` 与 `/intro/mission` 继续严格沿用 17 期 / 519 人 / 459 已结业（50%/34%/16%）主口径，补充社科 39% / 工科 31% / 人文 15% / 理科 14% 学科构成展示。
   - [ ] **Wave 5A 推送部署与中文版线上验收**（确保中文版排版与内容全部确认无误后再进入 Wave 5B）。
 - **Wave 5B（英文版对齐升级 & 官方译文精修）**
   - [ ] **修正英文品牌锁排与 Hero 眉标**：重排 `Header` 英文品牌名（不再割裂 `Cultural China · ZJU` / `MORNINGSIDE SCHOLARS PROGRAM`），修正 Hero 眉标（移除易误读为浙大建校年份的 `ZHEJIANG UNIVERSITY · FOUNDED 2008`），并统一全站官方英文表述与人名规范。
@@ -397,7 +397,7 @@ export const metadata: Metadata = {
 * [x] 保留 Header 中 `课程介绍` 导航入口
 * [x] 保留 `/curriculum/overview` 独立页面路由
 * [x] 将 `课程介绍` 页面优化为可公开访问的“待建设”状态页
-* [ ] 在当前公开页面基础上持续补齐 `课程介绍` 的正式内容与 metadata
+* [x] 在当前公开页面基础上持续补齐 `课程介绍` 的正式内容与 metadata
 
 ---
 
