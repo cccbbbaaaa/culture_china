@@ -201,17 +201,13 @@ export default async function HomePage() {
                       key={pillar.id}
                       className="group relative flex gap-4 rounded-2xl border border-transparent p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/5"
                     >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/8 text-primary">
                         <span className="font-serif text-lg font-bold">{pillar.id}</span>
                       </div>
                       <div>
                         <h4 className="font-serif font-semibold text-ink group-hover:text-primary">{pillar.title}</h4>
                         <p className="mt-1 text-sm leading-relaxed text-ink/65">{pillar.description}</p>
                       </div>
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-4 left-10 hidden w-px bg-primary/15 sm:block"
-                      />
                     </div>
                   ))}
                 </div>
