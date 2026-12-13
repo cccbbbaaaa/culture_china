@@ -138,7 +138,7 @@ export default async function HomePage() {
             >
               <div className="flex flex-col gap-10 md:pl-6 lg:pl-10">
                 <div className="space-y-5 md:w-3/4 lg:w-2/3">
-                  <h1 className="text-4xl font-serif font-semibold leading-tight sm:text-5xl lg:text-6xl">
+                  <h1 className="text-4xl font-serif font-semibold leading-tight sm:whitespace-nowrap sm:text-5xl lg:text-6xl">
                     沉潜人文，观照当代
                   </h1>
                   <p className="max-w-3xl text-canvas/95">
