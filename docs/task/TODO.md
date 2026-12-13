@@ -169,6 +169,7 @@ git commit -m "<type>: <中文描述>"
 - [x] **中英文 `/alumni` 升级为 ISR（300s）+ 0ms 前端「换一批 / Shuffle」**：去除 `force-dynamic` 与 `?refresh=` 服务端重刷，新建 `src/components/alumni/alumni-showcase-client.tsx` 实现亚秒边缘直出与本地即时洗牌。
 - [x] **中英文 `/alumni/profiles` 升级为 ISR（300s）+ 0ms 前端届次筛选与分页**：在 `src/lib/cached-queries.ts` 新增单次 SQL 全量目录查询 `getCachedAllAlumniDirectory`，新建 `src/components/alumni/alumni-directory-client.tsx` 实现 0ms 切届与加载更多，同时保留 `?cohort=` URL 同步直达能力。
 - [x] **英文首图体积优化与 `ImageLightbox` 英文无障碍标签修复**：将 564 KB `2025-group-photo.png` 转为 54 KB `2025-group-photo.webp`（−90.4%），并为 `src/components/shared/image-lightbox.tsx` 补齐中英文 `locale` 独立无障碍标签。
+- [x] **彻底消除 EdgeOne Pages 构建期 Google Fonts 拉取超时**：将 `src/app/layout.tsx` 改为 `next/font/local` 本地托管 `Playfair Display` + `Inter` 变量字体（仅 2 文件 86 KB，取代原 213 个 11 MB `fonts.gstatic.com` 切片请求），并修复 `tailwind.config.ts` / `globals.css` 字体变量映射。
 
 **Wave 5（2025-08 官方手册内容全面升级 — 严格按「中文先行 → 英文同步」执行，见 `MEMO.md` D-11 / D-12）**
 - **Wave 5A（中文版先行升级 & 线上调试确认，代码已完成待线上验收）**

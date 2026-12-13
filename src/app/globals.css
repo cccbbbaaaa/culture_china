@@ -3,11 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-serif: "Noto Serif SC", "Playfair Display", serif;
-    --font-sans: "Noto Sans SC", "Inter", sans-serif;
-  }
-
   body {
     @apply font-sans;
   }

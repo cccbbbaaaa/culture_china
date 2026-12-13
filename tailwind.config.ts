@@ -32,10 +32,28 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // 标题字体 - 思源宋体 / Playfair Display
-        serif: ["Noto Serif SC", "Playfair Display", "serif"],
-        // 正文字体 - 思源黑体 / Inter
-        sans: ["Noto Sans SC", "Inter", "sans-serif"],
+        // 标题与正文衬线体 - 本地 Playfair Display + 思源宋体 / 系统宋体
+        serif: [
+          "var(--font-playfair)",
+          '"Noto Serif SC"',
+          '"Source Han Serif SC"',
+          '"Songti SC"',
+          '"STSong"',
+          '"SimSun"',
+          "Georgia",
+          "serif",
+        ],
+        // 界面无衬线体 - 本地 Inter + 思源黑体 / 系统黑体
+        sans: [
+          "var(--font-inter)",
+          '"Noto Sans SC"',
+          '"Source Han Sans SC"',
+          '"PingFang SC"',
+          '"Hiragino Sans GB"',
+          '"Microsoft YaHei"',
+          "system-ui",
+          "sans-serif",
+        ],
       },
       fontSize: {
         "hero": ["3rem", { lineHeight: "1.2", fontWeight: "700" }],

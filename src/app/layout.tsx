@@ -1,38 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_SC, Noto_Serif_SC, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 
 import "@/app/globals.css";
 import { Footer } from "@/components/shared/footer";
 import { Header } from "@/components/shared/header";
 
-// 标题字体 - 思源宋体 / Playfair Display
-// Heading fonts - Noto Serif SC / Playfair Display
-const notoSerif = Noto_Serif_SC({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
+// 英文衬线体（本地托管变量字体，彻底消除构建期访问 Google Fonts 超时风险）
+const playfair = localFont({
+  src: "./fonts/playfair-display-latin-variable.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-playfair",
   display: "swap",
 });
 
-// 正文字体 - 思源黑体 / Inter
-// Body fonts - Noto Sans SC / Inter
-const notoSans = Noto_Sans_SC({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const inter = Inter({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
+// 英文无衬线体（本地托管变量字体）
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
+  weight: "400 600",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
 });
@@ -56,10 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="zh-CN"
-      className={`${notoSerif.variable} ${playfair.variable} ${notoSans.variable} ${inter.variable}`}
-    >
+    <html lang="zh-CN" className={`${playfair.variable} ${inter.variable}`}>
       <body className="bg-canvas font-sans text-ink antialiased">
         <Header />
         <main className="min-h-screen pt-24">{children}</main>
@@ -68,12 +51,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-
-
-
-
-
-
-
-
