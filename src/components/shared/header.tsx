@@ -151,7 +151,7 @@ export const Header = () => {
                 <div key={item.name} className="group relative py-2">
                   <Link
                     className={cn(
-                      "relative inline-flex items-center gap-1 whitespace-nowrap font-serif transition-colors duration-200",
+                      "relative inline-flex items-center gap-1 whitespace-nowrap rounded-md font-serif transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas",
                       isEn ? "text-base tracking-wide xl:text-[1.0625rem]" : "text-lg xl:text-[1.1875rem]",
                       isActive ? "font-semibold text-primary" : "text-ink/85 hover:text-primary"
                     )}
