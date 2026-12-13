@@ -139,10 +139,11 @@ export default async function HomePage() {
                   沉潜人文，观照当代
                 </h1>
                 <p className="max-w-3xl text-canvas/95">
-                  <span className="block text-base leading-7 sm:text-xl sm:leading-relaxed">
-                    培养秉承中华文化之精神、具有全球视野的未来社会各界领袖人才
+                  <span className="text-[1.0625rem] leading-8 sm:text-xl sm:leading-relaxed">
+                    <span className="block sm:inline">培养秉承中华文化之精神，</span>
+                    <span className="block sm:inline">具有全球视野的未来社会各界领袖人才</span>
                   </span>
-                  <span className="mt-3 block max-w-[32ch] text-sm leading-6 text-canvas/80 sm:mt-3 sm:max-w-none sm:text-lg sm:leading-relaxed sm:text-canvas/90">
+                  <span className="mt-3 block max-w-[24ch] text-sm leading-6 text-canvas/80 [text-wrap:pretty] sm:max-w-none sm:text-lg sm:leading-relaxed sm:text-canvas/90">
                     Cultivating future leaders grounded in Chinese culture and equipped with a global horizon
                   </span>
                 </p>

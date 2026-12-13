@@ -37,7 +37,7 @@ export default async function ActivitiesPage({ searchParams }: ActivitiesPagePro
       <PageEnter>
         <PageHeader
           breadcrumbs={[{ label: "首页", href: "/" }, { label: "特色活动", href: "/activities" }]}
-          subtitle="展现项目活力与对外交流成果。"
+          subtitle="文中人的活动常为自发组织，每个人都可以做一个项目的牵头人。"
           title="特色活动 / Featured Activities"
         />
 
