@@ -1,9 +1,8 @@
-import { eq } from "drizzle-orm";
 import { NextResponse, type NextRequest } from "next/server";
+import sharp from "sharp";
 import { z } from "zod";
 
-import { mediaAssets } from "@/db/schema";
-import { db } from "@/lib/db";
+import { getCachedMediaStoragePath } from "@/lib/cached-queries";
 import { env } from "@/lib/env";
 import { getSupabaseAdminClient, getSupabaseBucketName } from "@/lib/storage";
 
@@ -13,34 +12,37 @@ const paramsSchema = z.object({
   assetId: z.string().regex(/^\d+$/, "assetId must be a number"),
 });
 
+// 白名单宽度，防止任意尺寸参数造成缓存穿透或 CPU 滥用
+const ALLOWED_WIDTHS = new Set([320, 480, 800, 1280]);
+
+const parseTargetWidth = (raw: string | null): number | null => {
+  if (!raw) return null;
+  const parsed = Number.parseInt(raw, 10);
+  return ALLOWED_WIDTHS.has(parsed) ? parsed : null;
+};
+
 /**
- * 通过服务端代理读取 Supabase Storage 图片，避免 signed URL 在浏览器侧 400。
- * Proxy media download via server to avoid signed URL 400 in browser.
+ * 通过服务端代理读取 Supabase Storage 图片，支持受白名单保护的 WebP 缩放压缩与长周期边缘缓存。
  *
- * - URL: /api/media/:assetId
- * - 仅允许访问已入库的 media_assets 记录 / Only allow assets in DB
+ * - URL: /api/media/:assetId(?w=320&fm=webp)
+ * - 仅允许访问已入库的 media_assets 记录（assetId 不可变，新上传会分配新 ID）
  */
-export async function GET(_req: NextRequest, ctx: { params: { assetId: string } }) {
+export async function GET(req: NextRequest, ctx: { params: { assetId: string } }) {
   const parsed = paramsSchema.safeParse(ctx.params);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid asset id" }, { status: 400 });
   }
 
   const assetId = Number(parsed.data.assetId);
-  const rows = await db
-    .select({ storagePath: mediaAssets.storagePath })
-    .from(mediaAssets)
-    .where(eq(mediaAssets.id, assetId))
-    .limit(1);
+  const storagePath = await getCachedMediaStoragePath(assetId);
 
-  if (rows.length === 0) {
+  if (!storagePath) {
     return NextResponse.json({ error: "Media asset not found" }, { status: 404 });
   }
 
   const supabase = getSupabaseAdminClient();
   const readBucket = getSupabaseBucketName();
   const uploadBucket = env.SUPABASE_STORAGE_UPLOAD_BUCKET?.trim();
-  const storagePath = rows[0].storagePath;
 
   let { data, error } = await supabase.storage.from(readBucket).download(storagePath);
   if ((error || !data) && uploadBucket && uploadBucket !== readBucket) {
@@ -56,19 +58,43 @@ export async function GET(_req: NextRequest, ctx: { params: { assetId: string } 
     );
   }
 
-  const arrayBuffer = await data.arrayBuffer();
-  const contentType = data.type || "application/octet-stream";
+  const targetWidth = parseTargetWidth(req.nextUrl.searchParams.get("w"));
+  const wantWebp = req.nextUrl.searchParams.get("fm") === "webp";
 
-  return new NextResponse(arrayBuffer, {
+  const sourceBuffer = Buffer.from(await data.arrayBuffer());
+  let outputBuffer: Buffer = sourceBuffer;
+  let contentType = data.type || "application/octet-stream";
+
+  if ((targetWidth !== null || wantWebp) && contentType.startsWith("image/") && !contentType.includes("svg")) {
+    try {
+      let pipeline = sharp(sourceBuffer).rotate();
+      if (targetWidth !== null) {
+        pipeline = pipeline.resize({
+          width: targetWidth,
+          withoutEnlargement: true,
+        });
+      }
+      if (wantWebp) {
+        outputBuffer = await pipeline.webp({ quality: 80 }).toBuffer();
+        contentType = "image/webp";
+      } else {
+        outputBuffer = await pipeline.jpeg({ quality: 82 }).toBuffer();
+        contentType = "image/jpeg";
+      }
+    } catch {
+      // 压缩异常时优雅降级返回原图，保证页面不破图
+      outputBuffer = sourceBuffer;
+    }
+  }
+
+  return new NextResponse(new Uint8Array(outputBuffer), {
     status: 200,
     headers: {
       "Content-Type": contentType,
-      // 允许 CDN/浏览器缓存，降低对 Storage 的压力 / Allow caching to reduce Storage load
-      "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "Content-Length": String(outputBuffer.byteLength),
+      // 浏览器缓存 1 天，CDN/EdgeOne 边缘节点缓存 7 天，过期后 30 天内后台异步刷新
+      "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
+      "CDN-Cache-Control": "public, max-age=604800",
     },
   });
 }
-
-
-
-

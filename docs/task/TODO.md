@@ -160,9 +160,9 @@ git commit -m "<type>: <中文描述>"
 **Wave 3（Phase 5：英文版本与中英双语切换，已完成核心上线）**
 - [x] **中英双语切换与英文官网（`/en` & `/english`）**：已建成面向海外教授与国际合作者的完整 9 页英文数字介绍站（含首页、计划介绍体系 5 页、185 位自带真实 `bio_en` 的学员风采与届次名录、选拔与影响），Header 固定提供 `EN / 中文` 一键互切，支持直接分享 `/en` 或 `/english`。
 
-**Wave 4（性能优化：中国大陆访问加速与 EdgeOne 缓存治理，2026-12-13 Codex 实测诊断新增）**
-- [ ] **公开页面 ISR / 应用层数据缓存与并发查库**：移除首页与公开列表页的无必要 `force-dynamic`，引入 `revalidate` / `unstable_cache` + `Promise.all` 并行查库 + 后台写入时 `revalidatePath` / `revalidateTag` 主动失效，解决中国大陆首次打开页面 3.5–5.4s 的跨洋查库瓶颈。
-- [ ] **图片缩略图变体与 CDN 长缓存**：为 1000×1400 学员头像生成轻量 WebP 缩略图变体（320/480px），并配合 EdgeOne Pages / CDN 缓存规则进一步缩短冷回源时间。
+**Wave 4（性能优化：中国大陆访问加速与 EdgeOne 缓存治理，2026-12-13 已落地）**
+- [x] **公开页面 ISR / 应用层数据缓存与并发查库**：已新建 `src/lib/cache.ts` 与 `src/lib/cached-queries.ts`，将首页 `/` 与 `/admissions` 升级为 `revalidate = 300` ISR，全站公开列表页与中英文学员风采/届次名录全部接入 300s `unstable_cache` + `Promise.all` 并行查库 + 内存随机洗牌，并在 6 个后台写入入口统一接入 `invalidatePublicCache`（`revalidateTag` + `revalidatePath`）确保后台更新即时生效。
+- [x] **图片 WebP 缩略图压缩与 7 天边缘长缓存**：已升级 `/api/media/[assetId]` 支持白名单宽度（`320/480/800/1280`）+ `sharp` 实时 WebP 压缩（头像从 ~204 KiB 压降至 ~15–25 KiB），路径查库走 1 小时缓存，边缘缓存头升级至 7 天（`s-maxage=604800`）；同步修复 `next.config.mjs` 通配符配置警告。
 
 ---
 

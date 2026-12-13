@@ -33,10 +33,10 @@ const nextConfig = {
         "culture.zh-cn.edgeone.cool",
         "new.ccsper.com",
         "pages-pro-19-6883.pages-scf-gz-pro.qcloudteo.com",
-        // 允许所有 EdgeOne 代理域名（通配符匹配）
-        // Allow all EdgeOne proxy domains (wildcard match)
-        /\.edgeone\.cool$/,
-        /\.qcloudteo\.com$/,
+        // 允许所有 EdgeOne 代理域名（Next.js 14 通配符字符串语法）
+        // Allow all EdgeOne proxy domains (Next.js 14 wildcard string syntax)
+        "*.edgeone.cool",
+        "*.qcloudteo.com",
       ],
     },
   },

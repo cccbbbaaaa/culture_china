@@ -149,6 +149,7 @@ export const AlumniCardList = ({ photoCards, noPhotoCards, locale = "zh" }: Alum
                       fill
                       sizes="(max-width: 640px) 100vw, 152px"
                       src={row.photoUrl}
+                      unoptimized
                     />
                   ) : null}
                 </div>
