@@ -5,13 +5,14 @@ import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
 import { and, desc, eq, or } from "drizzle-orm";
 
-import { FacultyCarousel, type Faculty } from "@/components/alumni/faculty-carousel";
+import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
 import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
 import { PageEnter } from "@/components/shared/page-enter";
 import { PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
 import { activityMedia, externalResources, mediaAssets } from "@/db/schema";
 import { db } from "@/lib/db";
+import { FEATURED_MENTORS } from "@/lib/faculty-data";
 import { getResourceTypeLabel } from "@/lib/resource-types";
 
 export const dynamic = "force-dynamic";
@@ -325,38 +326,12 @@ export default async function HomePage() {
                 <p className="mt-3 text-base leading-relaxed text-ink/75">海内外学者、企业家、社会领袖担任导师，提供长期陪伴式指导。</p>
 
                 <FacultyCarousel
-                  faculty={[
-                    {
-                      name: "陈启宗",
-                      title: "香港恒隆集团主席",
-                      img: "/images/people/faculty_portrait/chenqizong.png",
-                      url: "https://zh.wikipedia.org/wiki/%E9%99%B3%E5%95%9F%E5%AE%97",
-                    },
-                    {
-                      name: "杜维明",
-                      title: "哈佛燕京学社前社长",
-                      img: "/images/people/faculty_portrait/duweiming.png",
-                      url: "https://zh.wikipedia.org/wiki/%E6%9D%9C%E7%BB%B4%E6%98%8E",
-                    },
-                    {
-                      name: "蒋岳祥",
-                      title: "浙江大学经济学院教授",
-                      img: "/images/people/faculty_portrait/jiangyuexiang.png",
-                      url: "https://baike.baidu.com/item/%E8%92%8B%E5%B2%B3%E7%A5%A5/148831",
-                    },
-                    {
-                      name: "梁元生",
-                      title: "香港中文大学教授",
-                      img: "/images/people/faculty_portrait/liangyuansheng.png",
-                      url: "https://zh.wikipedia.org/wiki/%E6%A2%81%E5%85%83%E7%94%9F",
-                    },
-                    {
-                      name: "郑培凯",
-                      title: "香港城市大学教授",
-                      img: "/images/people/faculty_portrait/zhengpeikai.png",
-                      url: "https://baike.baidu.com/item/%E9%83%91%E5%9F%B9%E5%87%AF/10222268",
-                    },
-                  ]}
+                  faculty={FEATURED_MENTORS.map((mentor) => ({
+                    name: mentor.name,
+                    title: mentor.shortTitle,
+                    img: mentor.img,
+                    url: mentor.url,
+                  }))}
                 />
 
                 <div className="mt-8">

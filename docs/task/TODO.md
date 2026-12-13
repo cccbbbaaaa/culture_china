@@ -139,8 +139,8 @@ git commit -m "<type>: <中文描述>"
   - 已修复首页 `Latest Updates` 分类标签并升级徽章对比度，重写 `/curriculum/overview` 访客公告，清理全部公开列表页中的后台/推文类型/自动同步及实现细节措辞。
 - [x] **Task J — 真实渲染视觉缺陷修复（2026-12-13 巡检新增）**
   - 已完成首页轮播图宽屏铺满改造、师资墙左右渐隐遮罩与触摸暂停、学员风采卡片期数格式统一与长简介展开、`/activities/*` 补齐面包屑、`/intro` 周老师专栏正式卡片化与图片加载底色占位。
-- **Task C — 师资嘉宾页可扩展布局与分组优化**
-  - 按 `MEMO.md` D-06 原则改造：适配导师人数持续新增（不写死 5 人布局），补齐导师简介描述与“更多授课导师与嘉宾”二级分组标题（纠正原“访问学者”误称），并抽离首页与师资页共享静态数据源。
+- [x] **Task C — 师资嘉宾页可扩展布局与分组优化**
+  - 已抽离共享数据源 `src/lib/faculty-data.ts` 统一首页与师资页名单，采用可扩展响应式网格，拆分为「导师简介 / Featured Mentors」与「更多授课导师与嘉宾 / More Mentors & Guest Speakers」两个独立 Section（彻底纠正原“访问学者”误称）。
 - **Task D — 全站 SEO Metadata 补全**
   - 升级 `src/app/layout.tsx` 的 `title.template` 与中文 `description`，补齐 17 个公开页的 `metadata`（注意在 Task C 完成后再改 `src/app/intro/faculty/page.tsx`）。
 - **Task H（收尾）— 项目数据口径常量化**
@@ -257,10 +257,10 @@ git commit -m "<type>: <中文描述>"
 4. 抽离共享静态配置文件，让首页 `FacultyCarousel` 与 `/intro/faculty` 共用同一份数据源，避免长期不同步。
 
 * [x] 确认 `/intro/faculty` 展示形态、分组称呼与共享静态数据源方案（见 `MEMO.md` D-06）
-* [ ] 保持/优化导师可扩展网格布局，支持任意人数动态扩展（不针对 5 人硬编码）
-* [ ] 改写 Section description 为用户友好文字（如：“以下为部分授课导师简介，点击姓名可查看更多公开资料。”）
-* [ ] 为下方纯文字名录添加准确分组标题（如 `更多授课导师与嘉宾 / More Mentors & Guest Speakers`，避免误称“访问学者”）
-* [ ] 抽离共享静态数据源（`src/lib/faculty-data.ts`），统一首页 `FacultyCarousel` 与 `/intro/faculty` 名单
+* [x] 保持/优化导师可扩展网格布局，支持任意人数动态扩展（不针对 5 人硬编码）
+* [x] 改写 Section description 为用户友好文字（如：“以下为部分授课导师简介，点击姓名可查看更多公开资料。”）
+* [x] 为下方纯文字名录添加准确分组标题（如 `更多授课导师与嘉宾 / More Mentors & Guest Speakers`，避免误称“访问学者”）
+* [x] 抽离共享静态数据源（`src/lib/faculty-data.ts`），统一首页 `FacultyCarousel` 与 `/intro/faculty` 名单
 
 ---
 
