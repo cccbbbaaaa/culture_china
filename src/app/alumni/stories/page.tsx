@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "校友随笔、访谈与专栏精选。",
 };
 
-export const revalidate = 3600;
+export const revalidate = 604800;
 
 export default async function AlumniStoriesPage() {
   const resources = await getCachedAllResourcesBySection("stories").catch(() => []);

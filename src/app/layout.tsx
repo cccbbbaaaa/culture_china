@@ -5,13 +5,14 @@ import "@/app/globals.css";
 import { Footer } from "@/components/shared/footer";
 import { Header } from "@/components/shared/header";
 
-// 界面无衬线英文字体（本地托管，构建期零外网请求）
+// 界面无衬线英文字体（本地托管，构建期零外网请求；不抢占首屏 CSS/Logo 预加载带宽）
 const inter = localFont({
   src: "./fonts/inter-latin-variable.woff2",
   weight: "400 600",
   style: "normal",
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

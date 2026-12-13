@@ -13,9 +13,9 @@ export const CACHE_TAGS = {
 } as const;
 
 /**
- * 默认公开数据缓存周期（秒）：1 小时自动刷新，同时后台写入会立即触发主动失效
+ * 默认公开数据缓存周期（秒）：7 天长期边缘热缓存，后台写入会立即触发主动失效
  */
-export const PUBLIC_REVALIDATE_SECONDS = 3600;
+export const PUBLIC_REVALIDATE_SECONDS = 604800;
 
 export type MediaVariant = "avatar" | "gallery" | "hero";
 

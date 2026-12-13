@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "国内外访学交流活动精彩瞬间。",
 };
 
-export const revalidate = 3600;
+export const revalidate = 604800;
 const TYPE_VALUE = "活动-访学交流";
 
 export default async function ActivitiesVisitsPage() {

@@ -32,19 +32,19 @@
   }
 
   /**
-   * 页面开屏淡入（纯 CSS，无需等待 JS hydration，避免首屏长时间空白）
-   * Page enter animation (pure CSS, zero JS hydration blocking)
+   * 页面开屏淡入（纯 CSS，零 JS hydration 阻塞，快速利落避免体感拖慢）
+   * Page enter animation (pure CSS, zero hydration delay, snappy 0.26–0.32s)
    */
   .page-enter {
-    animation: page-enter-y 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: page-enter-y 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .page-enter-slide-x {
-    animation: page-enter-x 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: page-enter-x 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .hero-slide-fade {
-    animation: hero-slide-fade 420ms ease-out both;
+    animation: hero-slide-fade 360ms ease-out both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -57,8 +57,8 @@
 
   @keyframes page-enter-y {
     from {
-      opacity: 0;
-      transform: translateY(10px);
+      opacity: 0.35;
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
@@ -68,8 +68,8 @@
 
   @keyframes page-enter-x {
     from {
-      opacity: 0;
-      transform: translateX(-20px);
+      opacity: 0.35;
+      transform: translateX(-12px);
     }
     to {
       opacity: 1;

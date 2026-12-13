@@ -112,10 +112,10 @@ export default function EnglishHomePage() {
 
                 <div className="flex w-full flex-wrap items-start gap-4">
                   <Button asChild size="lg" variant="secondary">
-                    <Link href="/en/intro">Explore the Program</Link>
+                    <Link href="/en/intro" prefetch={false}>Explore the Program</Link>
                   </Button>
                   <Button asChild size="lg" variant="outline">
-                    <Link href="/en/alumni">Meet Our Scholars</Link>
+                    <Link href="/en/alumni" prefetch={false}>Meet Our Scholars</Link>
                   </Button>
                 </div>
               </div>

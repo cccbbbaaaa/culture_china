@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "按届次浏览历届文化中国学员名录。",
 };
 
-export const revalidate = 3600;
+export const revalidate = 604800;
 
 export default async function AlumniProfilesPage() {
   const directoryData = await getCachedAllAlumniDirectory("zh");

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "文化中国年度论坛历届回顾与精选推文。",
 };
 
-export const revalidate = 3600;
+export const revalidate = 604800;
 const TYPE_VALUE = "活动-年度论坛";
 
 export default async function ActivitiesForumPage() {
