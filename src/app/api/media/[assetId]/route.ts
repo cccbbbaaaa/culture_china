@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { mediaAssets } from "@/db/schema";
 import { db } from "@/lib/db";
+import { env } from "@/lib/env";
 import { getSupabaseAdminClient, getSupabaseBucketName } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -37,10 +38,17 @@ export async function GET(_req: NextRequest, ctx: { params: { assetId: string } 
   }
 
   const supabase = getSupabaseAdminClient();
-  const bucket = getSupabaseBucketName();
+  const readBucket = getSupabaseBucketName();
+  const uploadBucket = env.SUPABASE_STORAGE_UPLOAD_BUCKET?.trim();
   const storagePath = rows[0].storagePath;
 
-  const { data, error } = await supabase.storage.from(bucket).download(storagePath);
+  let { data, error } = await supabase.storage.from(readBucket).download(storagePath);
+  if ((error || !data) && uploadBucket && uploadBucket !== readBucket) {
+    const fallback = await supabase.storage.from(uploadBucket).download(storagePath);
+    data = fallback.data;
+    error = fallback.error;
+  }
+
   if (error || !data) {
     return NextResponse.json(
       { error: `Failed to download media: ${error?.message ?? "unknown error"}` },

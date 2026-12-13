@@ -128,8 +128,8 @@ git commit -m "<type>: <中文描述>"
 **Wave 0（收口基线、环境安全 & 决策确认，必须最先完成）**
 - [x] **Task 0 — 本地工作区与分支收口**
   - 已保留 `src/app/page.tsx`、`src/app/activities/page.tsx` 两处实质改动，清理 40+ 文件无意义末尾换行符 diff，将 `.playwright-cli/` 与 `output/` 加入 `.gitignore`，并同步推送本地 commit。
-- **Task 0.5 — 开发环境与生产数据库/存储分离（P0，工程安全前置）**
-  - 按 `MEMO.md` D-08 落地本地 Docker PostgreSQL（5433 端口）+ 最新生产备份快照导入 + 环境变量隔离与防误连护栏。
+- [x] **Task 0.5 — 开发环境与生产数据库/存储分离（P0，工程安全前置）**
+  - 已落地 `docker-compose.dev.yml`（本地 Docker PostgreSQL 5433 端口）、`scripts/restore-dev-db.ts`（`pnpm db:dev:up` / `pnpm db:dev:sync`）、`.env.local` 隔离配置以及数据库/存储防误连护栏，并验证 `/api/health/db` 仅连 `127.0.0.1:5433/culture_china_dev`。
 - **线上真实渲染盘点 & 决策确认（见 `MEMO.md` D-07 ~ D-09）**
   - [x] 已于 2026-12-13 配合 Codex 完成 `https://new.ccsper.com/` 8 个核心页面、Desktop/Mobile 共 21 张真实渲染截图巡检（存档于 `output/site-review/`，无 404/控制台报错），新发现问题已合入 Task I、Task C、Task H 与 Task J。
   - [x] 替换旧站前全部关键决策已在 `MEMO.md`（D-05 ~ D-09）拍板锁死。
@@ -178,11 +178,11 @@ git commit -m "<type>: <中文描述>"
 - 本地开发（`pnpm dev` / 本地脚本联调）默认只连接**独立开发库**，与线上生产库完全隔离。
 - 提供可复用的开发库初始化与快照同步流程，方便本地安全联调前后台功能。
 
-* [ ] 确定开发库与媒体存储隔离方案（见 `MEMO.md` OD-05：本地 Docker PostgreSQL vs 远端独立 Dev 库）
-* [ ] 新增 `.env.example` 模板，规范 `.env.local`（本地开发）与生产环境变量隔离（确保密钥文件不入库）
-* [ ] 跑通开发库建表迁移（`pnpm db:migrate`）与生产备份数据安全导入脚本
-* [ ] 为开发环境增加防误连护栏与环境提示（防止本地开发或测试脚本误操作生产库）
-* [ ] 验证本地 `pnpm dev` + `/api/health/db` + `/admin` 联调均只读写开发库，不影响 `https://new.ccsper.com/` 生产数据
+* [x] 确定开发库与媒体存储隔离方案（本地 Docker PostgreSQL 5433 + 读取沿用线上只读桶、上传隔离独立 Dev Bucket）
+* [x] 更新 `env.example` 模板，规范 `.env.local`（本地开发）与生产环境变量隔离（确保密钥文件不入库）
+* [x] 跑通开发库建表同步（`drizzle-kit push`）与生产备份数据安全导入脚本（`scripts/restore-dev-db.ts`）
+* [x] 为开发环境增加防误连护栏与环境提示（`src/lib/env.ts`、`src/lib/storage.ts`、`/api/health/db`）
+* [x] 验证本地 `pnpm dev` + `/api/health/db` + 前后台页面均只读写本地 Docker 开发库，不影响 `https://new.ccsper.com/` 生产数据
 
 ---
 

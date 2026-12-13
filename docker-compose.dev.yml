@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: culture-china-dev-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: culture_china_dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - culture_china_dev_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d culture_china_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  culture_china_dev_pgdata:

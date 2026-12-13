@@ -18,8 +18,33 @@ export const getSupabaseAdminClient = () => {
   return supabaseClient;
 };
 
+/**
+ * 读取媒体使用的 Bucket（开发环境默认可只读线上 Bucket 以正常预览图片）
+ */
 export const getSupabaseBucketName = () => {
   return env.SUPABASE_STORAGE_BUCKET || "media";
+};
+
+/**
+ * 上传媒体使用的 Bucket（开发环境必须隔离到独立 Dev Bucket，防止污染生产存储）
+ */
+export const getSupabaseUploadBucketName = () => {
+  const readBucket = getSupabaseBucketName();
+  const uploadBucket = env.SUPABASE_STORAGE_UPLOAD_BUCKET?.trim();
+
+  if (process.env.NODE_ENV === "development") {
+    if (uploadBucket && uploadBucket !== readBucket) {
+      return uploadBucket;
+    }
+
+    if (env.ALLOW_PROD_STORAGE_UPLOAD_IN_DEV !== "true") {
+      throw new Error(
+        `安全拦截：开发环境禁止直接向生产存储桶 "${readBucket}" 上传文件。请在 .env.local 中设置独立的 SUPABASE_STORAGE_UPLOAD_BUCKET（如 "media-dev"）。`,
+      );
+    }
+  }
+
+  return uploadBucket || readBucket;
 };
 
 /**
@@ -40,8 +65,3 @@ export const getSignedMediaUrl = async (storagePath: string, expiresInSeconds = 
 
   return data.signedUrl;
 };
-
-
-
-
-

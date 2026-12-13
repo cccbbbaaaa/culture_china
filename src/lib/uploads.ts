@@ -2,10 +2,7 @@ import sharp from "sharp";
 
 import { db } from "@/lib/db";
 import { mediaAssets } from "@/db/schema";
-import { getSupabaseAdminClient } from "@/lib/storage";
-import { env } from "@/lib/env";
-
-const DEFAULT_BUCKET = "media";
+import { getSupabaseAdminClient, getSupabaseUploadBucketName } from "@/lib/storage";
 
 const toSafeFileName = (value: string) => {
   return value
@@ -59,7 +56,7 @@ const encodeImage = async (
 
 export const processAndStoreImage = async (options: ProcessImageOptions) => {
   const supabase = getSupabaseAdminClient();
-  const bucket = env.SUPABASE_STORAGE_BUCKET || DEFAULT_BUCKET;
+  const bucket = getSupabaseUploadBucketName();
   const format = options.format ?? "jpeg";
 
   let quality = 82;

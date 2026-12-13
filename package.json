@@ -10,7 +10,12 @@
     "typecheck": "tsc --noEmit --incremental false",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:dev:up": "docker compose -f docker-compose.dev.yml up -d",
+    "db:dev:down": "docker compose -f docker-compose.dev.yml down",
+    "db:dev:sync": "tsx scripts/restore-dev-db.ts",
+    "db:dev:sync:fresh": "tsx scripts/restore-dev-db.ts --fresh"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.0",
