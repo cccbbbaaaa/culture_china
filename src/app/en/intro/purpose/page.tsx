@@ -90,7 +90,7 @@ export default function EnglishPurposePage() {
                     <h3 className="mt-1 font-serif text-xl font-semibold text-primary">Three Dimensions</h3>
                   </div>
                   <div className="relative h-12 w-12 shrink-0">
-                    <Image alt="Cultural China Emblem" className="object-contain" fill src="/images/branding/icon.svg" />
+                    <Image alt="Cultural China Emblem" className="object-contain" fill src="/images/branding/icon.png" unoptimized />
                   </div>
                 </div>
 

@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { motion } from "framer-motion";
-
 import { isValidWebsiteUrl, normalizeUrl } from "@/lib/utils";
 
 interface AlumniCard {
@@ -123,23 +121,17 @@ export const AlumniCardList = ({ photoCards, noPhotoCards, locale = "zh" }: Alum
   return (
     <>
       {photoCards.length > 0 ? (
-        <motion.div
-          animate={{ opacity: 1 }}
-          className="grid grid-cols-1 gap-4 lg:grid-cols-2"
-          initial={{ opacity: 0 }}
+        <div
+          className="page-enter grid grid-cols-1 gap-4 lg:grid-cols-2"
           key={`cards-${photoCards.map((c) => c.id).join("-")}`}
-          transition={{ duration: 0.3 }}
         >
-          {photoCards.map((row, index) => {
+          {photoCards.map((row) => {
             const bioLines = splitBioLines(row.bioZh ?? "", isEn);
 
             return (
-              <motion.div
-                animate={{ opacity: 1, y: 0 }}
+              <div
                 className="flex flex-col overflow-hidden rounded-xl border border-stone bg-canvas-pure shadow-sm transition hover:shadow-md sm:flex-row"
-                initial={{ opacity: 0, y: 20 }}
                 key={row.id}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
               >
                 <div className="relative h-60 w-full bg-stone/15 sm:h-auto sm:min-h-[210px] sm:w-[152px] sm:shrink-0">
                   {row.photoUrl ? (
@@ -179,28 +171,26 @@ export const AlumniCardList = ({ photoCards, noPhotoCards, locale = "zh" }: Alum
                     </p>
                   ) : null}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       ) : null}
 
       {noPhotoCards.length > 0 ? (
-        <motion.div
-          animate={{ opacity: 1 }}
-          className={photoCards.length > 0 ? "mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2" : "grid grid-cols-1 gap-4 lg:grid-cols-2"}
-          initial={{ opacity: 0 }}
-          transition={{ duration: 0.3, delay: photoCards.length * 0.05 + 0.15 }}
+        <div
+          className={
+            photoCards.length > 0
+              ? "page-enter mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2"
+              : "page-enter grid grid-cols-1 gap-4 lg:grid-cols-2"
+          }
         >
-          {noPhotoCards.map((row, index) => {
+          {noPhotoCards.map((row) => {
             const bioLines = splitBioLines(row.bioZh ?? "", isEn);
             return (
-              <motion.div
-                animate={{ opacity: 1, y: 0 }}
+              <div
                 className="flex flex-col justify-between rounded-xl border border-stone/70 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                initial={{ opacity: 0, y: 20 }}
                 key={row.id}
-                transition={{ duration: 0.4, delay: (photoCards.length + index) * 0.05 + 0.15 }}
               >
                 <div>
                   <p className="font-serif text-lg font-semibold tracking-wide text-ink">{row.name}</p>
@@ -220,10 +210,10 @@ export const AlumniCardList = ({ photoCards, noPhotoCards, locale = "zh" }: Alum
                     </a>
                   </p>
                 ) : null}
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       ) : null}
     </>
   );

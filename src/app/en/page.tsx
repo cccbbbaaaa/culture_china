@@ -133,7 +133,7 @@ export default function EnglishHomePage() {
         </div>
 
         {/* Bottom breathing strip matching top header symmetry */}
-        <div aria-hidden="true" className="h-20 shrink-0 bg-canvas sm:h-24 lg:h-28" />
+        <div aria-hidden="true" className="h-12 shrink-0 bg-canvas sm:h-14 lg:h-16" />
       </section>
 
       {/* Program Moments Carousel */}
@@ -211,7 +211,7 @@ export default function EnglishHomePage() {
                     <h3 className="mt-1 font-serif text-xl font-semibold text-primary">A Word from the Founders</h3>
                   </div>
                   <div className="relative h-12 w-12 shrink-0">
-                    <Image alt="Cultural China Emblem" className="object-contain" fill src="/images/branding/icon.svg" />
+                    <Image alt="Cultural China Emblem" className="object-contain" fill src="/images/branding/icon.png" unoptimized />
                   </div>
                 </div>
 

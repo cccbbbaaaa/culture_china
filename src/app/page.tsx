@@ -175,7 +175,7 @@ export default async function HomePage() {
         </div>
 
         {/* 底部留白带：视觉收束红幅，并确保首屏不露出下方轮播边缘 */}
-        <div aria-hidden="true" className="h-20 shrink-0 bg-canvas sm:h-24 lg:h-28" />
+        <div aria-hidden="true" className="h-12 shrink-0 bg-canvas sm:h-14 lg:h-16" />
       </section>
 
       <div id="home-moments" className="scroll-mt-24 bg-gradient-to-b from-canvas via-canvas to-stone/20 pb-10 pt-2">
@@ -258,7 +258,7 @@ export default async function HomePage() {
                     <span className="hidden text-sm tracking-[0.6em] text-primary/30 [writing-mode:vertical-rl] sm:inline-flex">文化中国</span>
                     {/* 项目 Logo 恢复原色 / Project logo */}
                     <div className="relative h-12 w-12">
-                      <Image alt="Project Icon" className="object-contain" fill src="/images/branding/icon.svg" />
+                      <Image alt="Project Icon" className="object-contain" fill src="/images/branding/icon.png" unoptimized />
                     </div>
                   </div>
                 </div>

@@ -109,12 +109,14 @@ export const Header = () => {
         <div className="flex h-24 items-center justify-between gap-4">
           {/* Logo */}
           <div className="flex min-w-0 items-center">
-            <Link className="flex items-center gap-3" href={homeHref}>
+            <Link className="flex items-center gap-3" href={homeHref} prefetch={false}>
               <Image
                 alt={isEn ? "Morningside Cultural China Scholars Program" : "晨兴文化中国人才计划"}
                 className="shrink-0 object-contain"
                 height={58}
-                src="/images/branding/icon.svg"
+                priority
+                src="/images/branding/icon.png"
+                unoptimized
                 width={58}
               />
               {isEn ? (
@@ -157,6 +159,7 @@ export const Header = () => {
                       isActive ? "font-semibold text-primary" : "text-ink/85 hover:text-primary"
                     )}
                     href={item.href}
+                    prefetch={false}
                   >
                     {item.name}
                     {hasChildren ? (
@@ -191,6 +194,7 @@ export const Header = () => {
                                   : "text-ink/80 hover:bg-canvas hover:text-primary"
                               )}
                               href={child.href}
+                              prefetch={false}
                             >
                               {child.name}
                             </Link>
@@ -207,6 +211,7 @@ export const Header = () => {
               aria-label={switchAriaLabel}
               className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-canvas-pure px-3.5 py-1.5 text-sm font-medium text-primary shadow-sm transition hover:border-primary hover:bg-primary/5"
               href={switchHref}
+              prefetch={false}
             >
               <Globe aria-hidden="true" className="h-3.5 w-3.5" />
               <span>{switchLabel}</span>
@@ -219,6 +224,7 @@ export const Header = () => {
               aria-label={switchAriaLabel}
               className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-canvas-pure px-2.5 py-1 text-xs font-medium text-primary shadow-sm transition hover:border-primary hover:bg-primary/5"
               href={switchHref}
+              prefetch={false}
               onClick={() => {
                 setMobileMenuOpen(false);
                 setMobileSubmenu(null);
@@ -263,6 +269,7 @@ export const Header = () => {
                     <Link
                       className={cn("font-serif text-base", isActive ? "font-semibold text-primary" : "text-ink")}
                       href={item.href}
+                      prefetch={false}
                       onClick={() => {
                         setMobileMenuOpen(false);
                         setMobileSubmenu(null);
@@ -298,6 +305,7 @@ export const Header = () => {
                               isChildActive ? "bg-primary/10 font-medium text-primary" : "hover:bg-canvas hover:text-primary"
                             )}
                             href={child.href}
+                            prefetch={false}
                             onClick={() => {
                               setMobileMenuOpen(false);
                               setMobileSubmenu(null);

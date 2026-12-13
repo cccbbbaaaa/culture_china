@@ -41,7 +41,7 @@ export const FEATURED_MENTORS: FeaturedMentor[] = [
     bio: "恒隆集团及恒隆地产荣誉董事长，晨兴集团联合创办人，亚洲协会荣誉理事长",
     bioEn:
       "Honorary Chair, Hang Lung Group Limited and its subsidiary Hang Lung Properties Limited; Co-Founder, Morningside Group",
-    img: "/images/people/faculty_portrait/chenqizong.png",
+    img: "/images/people/faculty_portrait/chenqizong.webp",
     url: "https://zh.wikipedia.org/wiki/%E9%99%B3%E5%95%9F%E5%AE%97",
     urlEn: "https://en.wikipedia.org/wiki/Ronnie_Chan",
   },
@@ -53,7 +53,7 @@ export const FEATURED_MENTORS: FeaturedMentor[] = [
     bio: "哈佛燕京中国历史哲学及儒学研究荣休教授，哈佛大学亚洲中心高级研究员，北京大学人文讲席教授，美国人文与科学院院士",
     bioEn:
       "Harvard-Yenching Professor Emeritus of Chinese History and Philosophy and of Confucian Studies; Professor Emeritus and Senior Fellow of Asia Center at Harvard University; Chair Professor of Humanities at Peking University",
-    img: "/images/people/faculty_portrait/duweiming.png",
+    img: "/images/people/faculty_portrait/duweiming.webp",
     url: "https://zh.wikipedia.org/wiki/%E6%9D%9C%E7%BB%B4%E6%98%8E",
     urlEn: "https://en.wikipedia.org/wiki/Tu_Weiming",
   },
@@ -65,7 +65,7 @@ export const FEATURED_MENTORS: FeaturedMentor[] = [
     bio: "浙江大学晨兴文化中国人才计划责任教授（2022 至今），浙江大学经济学院教授、博士生导师，证券与期货研究所所长",
     bioEn:
       "Faculty Chair of the Morningside Cultural China Scholars Program (2022–present); Professor & PhD Supervisor, School of Economics, Zhejiang University",
-    img: "/images/people/faculty_portrait/jiangyuexiang.png",
+    img: "/images/people/faculty_portrait/jiangyuexiang.webp",
     url: "https://baike.baidu.com/item/%E8%92%8B%E5%B2%B3%E7%A5%A5/148831",
   },
   {
@@ -76,7 +76,7 @@ export const FEATURED_MENTORS: FeaturedMentor[] = [
     bio: "香港中文大学中国文化研究所当代中国文化研究中心主任、历史系荣休教授、文学院原院长",
     bioEn:
       "Director of Research Centre for Contemporary Chinese Culture, Institute of Chinese Studies and Emeritus Professor at Department of History, The Chinese University of Hong Kong",
-    img: "/images/people/faculty_portrait/liangyuansheng.png",
+    img: "/images/people/faculty_portrait/liangyuansheng.webp",
     url: "https://zh.wikipedia.org/wiki/%E6%A2%81%E5%85%83%E7%94%9F",
     urlEn: "https://en.wikipedia.org/wiki/Leung_Yuen-sang",
   },
@@ -88,7 +88,7 @@ export const FEATURED_MENTORS: FeaturedMentor[] = [
     bio: "中国民间文艺家协会香港分会主席，香港城市大学中国文化中心创所主任、荣休教授",
     bioEn:
       "Chairman of Hong Kong Branch of Chinese Folk Literature and Art Association; Founding Director Emeritus, Chinese Civilisation Centre, City University of Hong Kong",
-    img: "/images/people/faculty_portrait/zhengpeikai.png",
+    img: "/images/people/faculty_portrait/zhengpeikai.webp",
     url: "https://baike.baidu.com/item/%E9%83%91%E5%9F%B9%E5%87%AF/10222268",
     urlEn: "https://en.wikipedia.org/wiki/Cheng_Pei-kai",
   },

@@ -74,27 +74,27 @@ export const Footer = () => {
             {isEn ? (
               <>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/intro">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/intro" prefetch={false}>
                     About the Program
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/curriculum">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/curriculum" prefetch={false}>
                     Curriculum & Experience
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/intro/faculty">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/intro/faculty" prefetch={false}>
                     Our Mentors
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/alumni">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/alumni" prefetch={false}>
                     Scholars & Alumni
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/admissions">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/en/admissions" prefetch={false}>
                     Selection & Impact
                   </Link>
                 </li>
@@ -102,27 +102,27 @@ export const Footer = () => {
             ) : (
               <>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/intro">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/intro" prefetch={false}>
                     计划介绍
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/curriculum/overview">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/curriculum/overview" prefetch={false}>
                     课程体系
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/intro/faculty">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/intro/faculty" prefetch={false}>
                     师资嘉宾
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/alumni">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/alumni" prefetch={false}>
                     学员风采
                   </Link>
                 </li>
                 <li>
-                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/admissions">
+                  <Link className="text-canvas/80 transition-colors hover:text-accent" href="/admissions" prefetch={false}>
                     招生信息
                   </Link>
                 </li>

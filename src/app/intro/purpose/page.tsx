@@ -94,7 +94,7 @@ export default function PurposePage() {
                   <div className="flex items-center gap-4">
                     <span className="hidden text-sm tracking-[0.6em] text-primary/30 [writing-mode:vertical-rl] sm:inline-flex">文化中国</span>
                     <div className="relative h-12 w-12">
-                      <Image alt="Project Icon" className="object-contain" fill src="/images/branding/icon.svg" />
+                      <Image alt="Project Icon" className="object-contain" fill src="/images/branding/icon.png" unoptimized />
                     </div>
                   </div>
                 </div>

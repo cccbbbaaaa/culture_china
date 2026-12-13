@@ -1,10 +1,17 @@
-"use client";
-
 import type { ReactNode } from "react";
 
-import { type MotionProps, motion } from "framer-motion";
-
 import { cn } from "@/lib/utils";
+
+interface MotionStateLike {
+  opacity?: number;
+  x?: number;
+  y?: number;
+}
+
+interface TransitionLike {
+  duration?: number;
+  ease?: string | number[];
+}
 
 export interface PageEnterProps {
   /**
@@ -16,42 +23,24 @@ export interface PageEnterProps {
    */
   className?: string;
   /**
-   * 自定义初始动画状态 / Custom initial animation state
+   * 兼容保留：若指定了横向位移 x，则启用水平滑入纯 CSS 动画
    */
-  initial?: MotionProps["initial"];
+  initial?: MotionStateLike;
   /**
-   * 自定义目标动画状态 / Custom animate state
+   * 兼容保留 / Retained for API compatibility
    */
-  animate?: MotionProps["animate"];
+  animate?: MotionStateLike;
   /**
-   * 自定义过渡参数 / Custom transition
+   * 兼容保留 / Retained for API compatibility
    */
-  transition?: MotionProps["transition"];
+  transition?: TransitionLike;
 }
 
 /**
- * 页面进入动画（轻量淡入上移）
- * Page enter animation (subtle fade + slide)
+ * 页面进入动画（纯 CSS 实现，零客户端 JS 阻塞，HTML+CSS 到达即刻呈现）
+ * Page enter animation (pure CSS, zero hydration delay)
  */
-export const PageEnter = ({
-  children,
-  className,
-  initial,
-  animate,
-  transition,
-}: PageEnterProps) => {
-  const initialDefault: MotionProps["initial"] = { opacity: 0, y: 10 };
-  const animateDefault: MotionProps["animate"] = { opacity: 1, y: 0 };
-  const transitionDefault: MotionProps["transition"] = { duration: 0.45, ease: "easeOut" };
-
-  return (
-    <motion.div
-      animate={animate ?? animateDefault}
-      className={cn(className)}
-      initial={initial ?? initialDefault}
-      transition={transition ?? transitionDefault}
-    >
-      {children}
-    </motion.div>
-  );
+export const PageEnter = ({ children, className, initial }: PageEnterProps) => {
+  const animClass = initial && typeof initial.x === "number" && initial.x !== 0 ? "page-enter-slide-x" : "page-enter";
+  return <div className={cn(animClass, className)}>{children}</div>;
 };

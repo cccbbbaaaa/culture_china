@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 
@@ -123,27 +122,17 @@ export const HeroCarousel = ({ slides, isFullBleed = false, locale = "zh", class
         >
           {/* 响应式宽屏比例容器 + object-cover 铺满，消除桌面左右白边与移动端顶部大片空白 */}
           <div className="relative aspect-[16/10] max-h-[580px] w-full overflow-hidden bg-stone/20 sm:aspect-[16/9]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.src}
-                animate={{ opacity: 1 }}
-                className="absolute inset-0"
-                exit={{ opacity: 0 }}
-                initial={{ opacity: 0 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
-              >
-                <Image
-                  alt={activeSlide.alt}
-                  className="object-cover object-center"
-                  fill
-                  priority
-                  sizes="(min-width: 1536px) 1536px, 100vw"
-                  src={activeSlide.src}
-                  unoptimized
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/35 via-ink/10 to-transparent" />
-              </motion.div>
-            </AnimatePresence>
+            <div key={activeSlide.src} className="hero-slide-fade absolute inset-0">
+              <Image
+                alt={activeSlide.alt}
+                className="object-cover object-center"
+                fill
+                sizes="(min-width: 1536px) 1536px, 100vw"
+                src={activeSlide.src}
+                unoptimized
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/35 via-ink/10 to-transparent" />
+            </div>
 
             {/* 控制按钮 */}
             <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20">

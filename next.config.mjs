@@ -25,6 +25,29 @@ const nextConfig = {
         basePath: process.env.EDGEONE_BASE_PATH || "",
       }
     : {}),
+  // 为 public/images 与 favicon 设置长期 CDN + 浏览器缓存，避免每次打开重复回源
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=31536000",
+          },
+        ],
+      },
+      {
+        source: "/favicon.ico",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, s-maxage=2592000",
+          },
+        ],
+      },
+    ];
+  },
   // EdgeOne Server Actions 兼容：允许代理域名访问
   // EdgeOne Server Actions compatibility: allow proxy domain access
   experimental: {

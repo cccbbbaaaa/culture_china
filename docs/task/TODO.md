@@ -502,5 +502,10 @@ export const metadata: Metadata = {
 * [x] **动态数据双语适配**：对接数据库 185 位自带真实 `bio_en` 的学员风采与按届名录（`/en/alumni`、`/en/alumni/profiles`），实现 96 个浙大专业全量英文映射（`src/lib/i18n/majors-en.ts`）与中文姓名「标准拼音 · 汉字」格式化（`src/lib/i18n/alumni-en.ts`）
 * [x] **英文版 SEO 配置**：配置 `/en/layout.tsx` 独立英文 `metadata`、`title.template`、`hreflang` 及全部英文子页独立 `metadata`
 * [x] **线上双语复验**：已通过 Codex 完成 `https://new.ccsper.com/en` 与 `/english` 9 页 Desktop + Mobile 真实渲染验收，并即时修复英文首页 `<title>` 后缀、过滤 4 条非英文占位 `bio_en`、去除重复拼音姓名及为 `/en/alumni` 接入简介展开功能
+* [x] **Wave 7 首屏加载极速优化与 LOGO 稳定性根治**：
+  * 将 101 KB 内嵌 JPEG+`<pattern>`+`mix-blend-mode` 的 `icon.svg` 替换为 11 KB 原生透明 `public/images/branding/icon.png` 并加 `priority`，彻底根治 Safari/Chrome 顶部 LOGO 偶发空白失效；
+  * `PageEnter`、`HeroCarousel`、`AlumniCardList` 全面去 `framer-motion` 改纯 CSS 动画，消除首屏 `opacity:0` 等待 JS hydration 与 1.7s 缓动阻塞，公开页 First Load JS 降至 ~96–113 kB；
+  * 首页 5 位导师 PNG（1.52 MB）转为 Retina 高清 WebP（89 KB，-94%）；在 `next.config.mjs` 为 `/images/:path*` 配置 30 天 EdgeOne CDN + 1 天浏览器 `Cache-Control`；移除非首屏轮播图 `priority` 与 Header/Footer 全量并发 `prefetch`；
+  * 微调中英文首页红幅底部留白带（`h-12 sm:h-14 lg:h-16`），略微增高红幅画幅同时保持首屏不露轮播边缘。
 
 *注：具体每个板块的设计细节（如具体的排版样式、交互特效）将在开发过程中根据实际素材进行迭代。*
