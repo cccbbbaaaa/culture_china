@@ -69,14 +69,13 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
           {photoCards.map((row, index) => {
             const bioLines = splitBioLines(row.bioZh ?? "");
             const isExpanded = Boolean(expandedIds[row.id]);
-            const fullBioText = bioLines.join(" ");
-            const isLongBio = bioLines.length > 3 || fullBioText.length > 110;
-            const visibleLines = isExpanded ? bioLines : bioLines.slice(0, 3);
+            const fullBioText = bioLines.join("；");
+            const isLongBio = bioLines.length > 2 || fullBioText.length > 72;
 
             return (
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
-                className="flex flex-col overflow-hidden rounded-xl border border-stone bg-canvas/pure shadow-sm transition hover:shadow-md sm:flex-row"
+                className="flex flex-col overflow-hidden rounded-xl border border-stone bg-canvas-pure shadow-sm transition hover:shadow-md sm:flex-row"
                 initial={{ opacity: 0, y: 20 }}
                 key={row.id}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
@@ -98,13 +97,19 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
                     <p className="font-serif text-lg font-semibold tracking-wide text-ink">{row.name}</p>
                     <p className="mt-1 text-sm text-ink/65">{formatCohortMajor(row.cohort, row.major)}</p>
 
-                    <div className="mt-3 space-y-1.5 text-sm leading-relaxed text-ink/75">
-                      {visibleLines.length > 0 ? (
-                        visibleLines.map((line, idx) => (
-                          <p key={idx} className={isExpanded ? "break-words" : "line-clamp-2 break-words"}>
-                            {line}
-                          </p>
-                        ))
+                    <div className="mt-3 text-sm leading-relaxed text-ink/75">
+                      {bioLines.length > 0 ? (
+                        isExpanded ? (
+                          <div className="space-y-1.5">
+                            {bioLines.map((line, idx) => (
+                              <p key={idx} className="break-words">
+                                {line}
+                              </p>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="line-clamp-3 break-words">{fullBioText}</p>
+                        )
                       ) : (
                         <p className="text-ink/50">暂无个人简介</p>
                       )}
@@ -149,11 +154,14 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
           transition={{ duration: 0.3, delay: photoCards.length * 0.05 + 0.15 }}
         >
           {noPhotoCards.map((row, index) => {
-            const bioLines = splitBioLines(row.bioZh ?? "").slice(0, 3);
+            const bioLines = splitBioLines(row.bioZh ?? "");
+            const isExpanded = Boolean(expandedIds[row.id]);
+            const fullBioText = bioLines.join("；");
+            const isLongBio = bioLines.length > 2 || fullBioText.length > 84;
             return (
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
-                className="flex flex-col justify-between rounded-xl border border-stone/70 bg-canvas/pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex flex-col justify-between rounded-xl border border-stone/70 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 initial={{ opacity: 0, y: 20 }}
                 key={row.id}
                 transition={{ duration: 0.4, delay: (photoCards.length + index) * 0.05 + 0.15 }}
@@ -162,13 +170,28 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
                   <p className="font-serif text-lg font-semibold tracking-wide text-ink">{row.name}</p>
                   <p className="mt-1 text-sm text-ink/65">{formatCohortMajor(row.cohort, row.major)}</p>
                   {bioLines.length > 0 ? (
-                    <div className="mt-3 space-y-1.5 text-sm leading-relaxed text-ink/75">
-                      {bioLines.map((line, idx) => (
-                        <p key={idx} className="line-clamp-2 break-words">
-                          {line}
-                        </p>
-                      ))}
+                    <div className="mt-3 text-sm leading-relaxed text-ink/75">
+                      {isExpanded ? (
+                        <div className="space-y-1.5">
+                          {bioLines.map((line, idx) => (
+                            <p key={idx} className="break-words">
+                              {line}
+                            </p>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="line-clamp-3 break-words">{fullBioText}</p>
+                      )}
                     </div>
+                  ) : null}
+                  {isLongBio ? (
+                    <button
+                      className="mt-2 text-xs font-medium text-primary/85 transition hover:text-primary hover:underline"
+                      onClick={() => toggleExpand(row.id)}
+                      type="button"
+                    >
+                      {isExpanded ? "收起简介" : "展开全文"}
+                    </button>
                   ) : null}
                 </div>
                 {isValidWebsiteUrl(row.websiteUrl) ? (

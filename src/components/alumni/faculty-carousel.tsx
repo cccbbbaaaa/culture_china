@@ -86,14 +86,14 @@ export const FacultyCarousel = ({ faculty }: FacultyCarouselProps) => {
 
   return (
     <div className="relative mt-6">
-      {/* 左右渐隐遮罩：避免边缘文字与头像被生硬裁切 */}
+      {/* 左右渐隐遮罩：使用合法的 canvas 色值 (#FAFAF9) 与背景无缝融合，避免边缘文字与头像被生硬裁切 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-canvas/pure via-canvas/pure/80 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-canvas via-canvas/90 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-canvas/pure via-canvas/pure/80 to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-canvas via-canvas/90 to-transparent"
       />
 
       <div
