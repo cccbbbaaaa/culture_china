@@ -1,0 +1,324 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
+import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
+import { PageEnter } from "@/components/shared/page-enter";
+import { PageShell, Panel, Section } from "@/components/shared/page-shell";
+import { Button } from "@/components/ui/button";
+import { FEATURED_MENTORS } from "@/lib/faculty-data";
+import { SITE_STATS } from "@/lib/site-stats";
+
+const ENGLISH_SLIDES: HeroSlide[] = [
+  {
+    src: "/images/events/annual/2025-group-photo.png",
+    alt: "2025 Annual Forum & Graduation Ceremony Group Photo",
+    title: "2025 Annual Forum & Graduation Ceremony",
+    subtitle: "Scholars, mentors, and guest speakers gather at Zhejiang University to examine contemporary public discourse and humanistic values.",
+  },
+  {
+    src: "/images/events/visits/2024-hk1.jpg",
+    alt: "2024 Hong Kong & Macao Cultural Study Visit",
+    title: "Cross-Regional Cultural Immersion",
+    subtitle: "Engaging with leading scholars, cultural institutions, and civic leaders in Hong Kong and Macao.",
+  },
+  {
+    src: "/images/events/course/bao-20251202.jpeg",
+    alt: "Intensive Humanities Seminar at Zhejiang University",
+    title: "Intensive Seminars & Classical Reading",
+    subtitle: "Small-group dialogues bridging Chinese intellectual traditions and global scholarship.",
+  },
+  {
+    src: "/images/events/visits/2023-us2.jpg",
+    alt: "Overseas Study Tour in the United States",
+    title: "Global Study Tours & Intercultural Dialogue",
+    subtitle: "Experiencing world-class universities and cultural dialogues across North America, Europe, and Asia.",
+  },
+];
+
+const PROGRAM_PILLARS = [
+  {
+    id: "01",
+    title: "Selective Cohort & Mentorship",
+    description: `Approximately ${SITE_STATS.annualIntakeApprox} undergraduates are selected university-wide each year for a non-credit, seminar-based fellowship with lifelong faculty mentorship.`,
+  },
+  {
+    id: "02",
+    title: "Lifelong Global Community",
+    description: "Through classical reading groups, annual forums, international study tours, and civic initiatives, scholars forge enduring intellectual bonds across generations.",
+  },
+] as const;
+
+const HIGHLIGHT_CARDS = [
+  {
+    title: "Mission & Heritage",
+    summary: "“To ordain conscience for Heaven and Earth, and establish peace for all future generations.”",
+    support: "Grounded in Chinese humanistic spirit, cultivating leaders of moral conviction and civic responsibility.",
+    cta: "Explore Mission",
+    href: "/en/intro/mission",
+  },
+  {
+    title: "Educational Philosophy",
+    summary: "Horizon · Empathy · Perspective",
+    support: "A four-stage journey of Cognition, Experience, Reflection, and Action uniting classical wisdom with contemporary inquiry.",
+    cta: "Read Philosophy",
+    href: "/en/intro/purpose",
+  },
+  {
+    title: "Faculty & Scholars",
+    summary: "Distinguished scholars, entrepreneurs, and public leaders worldwide.",
+    support: "An interdisciplinary network of mentors and alumni advancing scholarship, enterprise, and public good.",
+    cta: "Meet Our Faculty",
+    href: "/en/intro/faculty",
+  },
+] as const;
+
+export default function EnglishHomePage() {
+  return (
+    <div>
+      {/* Hero Banner */}
+      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
+        <PageShell className="py-24 sm:py-28">
+          <PageEnter
+            className="w-full"
+            initial={{ opacity: 0, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="flex flex-col gap-9 md:pl-6 lg:pl-10">
+              <div className="space-y-5 md:w-4/5 lg:w-3/4">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent-light/95">
+                  Zhejiang University · Founded {SITE_STATS.foundedYear}
+                </p>
+                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-[3.5rem]">
+                  Rooted in the Humanities,
+                  <span className="mt-1 block">Engaging the Contemporary World</span>
+                </h1>
+                <p className="max-w-2xl text-base leading-relaxed text-canvas/90 sm:text-lg">
+                  The Morningside Cultural China Scholars Program cultivates future leaders grounded in the spirit of Chinese culture and equipped with a truly global horizon.
+                </p>
+              </div>
+
+              <div className="flex w-full flex-wrap items-start gap-4">
+                <Button asChild size="lg" variant="secondary">
+                  <Link href="/en/intro">Explore the Program</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/en/alumni">Meet Our Scholars</Link>
+                </Button>
+              </div>
+            </div>
+          </PageEnter>
+        </PageShell>
+      </div>
+
+      {/* Program Moments Carousel */}
+      <div className="bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
+        <HeroCarousel locale="en" slides={ENGLISH_SLIDES} />
+      </div>
+
+      <PageShell className="pt-10">
+        <PageEnter>
+          {/* Overview + Founders' Message */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <Panel className="relative overflow-hidden rounded-[28px] border border-stone bg-gradient-to-b from-canvas-pure to-stone/5 shadow-[0_25px_70px_-50px_rgba(15,23,42,0.35)] transition hover:-translate-y-0.5 hover:shadow-md lg:col-span-2">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/30" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,136,118,0.09),_transparent_60%)]" />
+
+              <div className="relative z-10">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <h2 className="font-serif text-3xl font-bold tracking-tight text-ink">Program Overview</h2>
+                  <span className="text-xs font-sans uppercase tracking-[0.3em] text-ink/50">Since {SITE_STATS.foundedYear}</span>
+                </div>
+
+                <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-ink/85">
+                  <p>
+                    Co-founded in {SITE_STATS.foundedYear} at Zhejiang University by Prof. Tu Weiming (Harvard University) and Prof. Zhou Shengchun (Zhejiang University), the Morningside Cultural China Scholars Program is a non-credit, interdisciplinary honors fellowship. As of {SITE_STATS.asOfYear}, it has nurtured {SITE_STATS.cohorts} cohorts totaling {SITE_STATS.totalAlumni} scholars.
+                  </p>
+                  <p>
+                    Guided by our three-dimensional framework—
+                    <span className="mx-1 font-serif font-semibold text-primary underline decoration-primary/30 underline-offset-4">
+                      Horizon · Empathy · Perspective
+                    </span>
+                    —the program fosters cultural reflection, independent inquiry, and cross-cultural dialogue in an interconnected world.
+                  </p>
+                </div>
+
+                <div className="mt-8 grid gap-4 border-t border-stone/40 pt-8 sm:grid-cols-2">
+                  {PROGRAM_PILLARS.map((pillar) => (
+                    <div
+                      key={pillar.id}
+                      className="group relative flex gap-4 rounded-2xl border border-transparent p-4 transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/5"
+                    >
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <span className="font-serif text-lg font-bold">{pillar.id}</span>
+                      </div>
+                      <div>
+                        <h3 className="font-serif font-semibold text-ink group-hover:text-primary">{pillar.title}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-ink/65">{pillar.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-5">
+                  <Button asChild size="lg" className="px-7 shadow-md shadow-primary/15 transition hover:-translate-y-0.5">
+                    <Link href="/en/intro">About the Program</Link>
+                  </Button>
+                  <Link
+                    className="inline-flex items-center text-base font-medium text-primary/85 transition hover:text-primary"
+                    href="/en/intro/mission"
+                  >
+                    <span>Mission & History</span>
+                    <span aria-hidden="true" className="ml-2 text-lg">→</span>
+                  </Link>
+                </div>
+              </div>
+            </Panel>
+
+            <Panel className="relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-primary/10 bg-gradient-to-b from-[#fffefd] via-[#fbf7f2] to-[#f7f1ec] shadow-[0_25px_70px_-55px_rgba(150,46,42,0.45)] transition hover:-translate-y-0.5 hover:shadow-md">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(180,117,80,0.12),_transparent_65%)]" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-primary/15 to-transparent" />
+
+              <div className="relative z-10 flex flex-col gap-6">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary/55">Founders&apos; Vision</p>
+                    <h3 className="mt-1 font-serif text-xl font-semibold text-primary">A Word from the Founders</h3>
+                  </div>
+                  <div className="relative h-12 w-12 shrink-0">
+                    <Image alt="Cultural China Emblem" className="object-contain" fill src="/images/branding/icon.svg" />
+                  </div>
+                </div>
+
+                <blockquote className="font-serif text-base leading-relaxed text-ink/90 sm:text-[1.05rem]">
+                  <span aria-hidden="true" className="mr-1.5 text-3xl leading-none text-primary/30">“</span>
+                  The renewal of China and the peaceful development of the world require not only technical specialists, but future leaders endowed with a profound
+                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">sense of historical mission</span>,
+                  <span className="mx-1 border-b border-primary/30 pb-0.5 text-primary">social responsibility</span>, and exemplary leadership.
+                  <span aria-hidden="true" className="ml-1.5 text-3xl leading-none text-primary/30">”</span>
+                </blockquote>
+
+                <div className="flex items-center justify-end gap-3">
+                  <div className="h-px w-8 bg-primary/30" />
+                  <p className="font-serif text-base text-primary">Tu Weiming · Zhou Shengchun</p>
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-6 flex justify-end border-t border-primary/10 pt-4">
+                <Button asChild size="sm" variant="ghost" className="text-ink/70 transition hover:bg-primary/5 hover:text-primary">
+                  <Link href="/en/intro/mission">Read Full History →</Link>
+                </Button>
+              </div>
+            </Panel>
+          </div>
+
+          {/* Highlights */}
+          <Section className="mt-8" title="Program Highlights">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              {HIGHLIGHT_CARDS.map((card, index) => (
+                <Panel
+                  key={card.title}
+                  className="group relative flex h-full flex-col rounded-[26px] border border-stone bg-canvas-pure p-8 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <div className="flex flex-1 flex-col gap-3">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary/45">Highlight</p>
+                        <h3 className="mt-1 font-serif text-lg font-semibold text-ink">{card.title}</h3>
+                      </div>
+                      <span className="rounded-full border border-primary/15 bg-primary/5 px-3 py-1 font-serif text-sm text-primary/65">
+                        {`0${index + 1}`}
+                      </span>
+                    </div>
+                    <p className="font-serif text-sm italic leading-relaxed text-ink/75">{card.summary}</p>
+                    <p className="text-sm leading-relaxed text-ink/65">{card.support}</p>
+                  </div>
+                  <Button
+                    asChild
+                    className="mt-6 w-full justify-center border-primary/20 text-primary transition group-hover:-translate-y-0.5 group-hover:border-primary group-hover:bg-primary/5 group-hover:text-primary"
+                    variant="outline"
+                  >
+                    <Link href={card.href}>{card.cta}</Link>
+                  </Button>
+                </Panel>
+              ))}
+            </div>
+          </Section>
+
+          {/* Faculty & Community */}
+          <Section title="Faculty & Global Community">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <Panel className="hover:-translate-y-1 hover:shadow-xl lg:col-span-2">
+                <h3 className="font-serif text-xl font-semibold text-ink">Mentors & Distinguished Faculty</h3>
+                <p className="mt-2.5 text-base leading-relaxed text-ink/75">
+                  Renowned scholars, entrepreneurs, and public figures from around the world serve as mentors and seminar speakers, offering sustained guidance.
+                </p>
+
+                <FacultyCarousel
+                  faculty={FEATURED_MENTORS.map((mentor) => ({
+                    name: mentor.nameEn,
+                    title: mentor.shortTitleEn,
+                    img: mentor.img,
+                    url: mentor.urlEn ?? mentor.url,
+                  }))}
+                  locale="en"
+                />
+
+                <div className="mt-8">
+                  <Button
+                    asChild
+                    className="group w-full border-primary/20 text-primary transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary/5 hover:shadow-md sm:w-auto"
+                    size="lg"
+                    variant="outline"
+                  >
+                    <Link className="inline-flex items-center gap-2" href="/en/intro/faculty">
+                      <span>View Faculty Directory</span>
+                      <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                  </Button>
+                </div>
+              </Panel>
+
+              <Panel className="flex h-full flex-col hover:-translate-y-1 hover:shadow-xl">
+                <div className="flex-1">
+                  <h3 className="font-serif text-xl font-semibold text-ink">Community in Numbers</h3>
+                  <dl className="mt-5 space-y-4">
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-sm text-ink/70 sm:text-base">Cohorts Nurtured</dt>
+                      <dd className="font-serif text-3xl font-semibold text-primary">{SITE_STATS.cohorts}</dd>
+                    </div>
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-sm text-ink/70 sm:text-base">Total Scholars</dt>
+                      <dd className="font-serif text-3xl font-semibold text-primary">{SITE_STATS.totalAlumni}</dd>
+                    </div>
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-sm text-ink/70 sm:text-base">Annual Programs</dt>
+                      <dd className="font-serif text-3xl font-semibold text-primary">{SITE_STATS.annualEventsLabel}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-6 text-sm leading-relaxed text-ink/75 sm:text-base">
+                    As of {SITE_STATS.asOfYear}, {SITE_STATS.totalAlumni} scholars across {SITE_STATS.cohorts} cohorts ({SITE_STATS.graduatedAlumni} alumni) have joined the fellowship—with {SITE_STATS.outcomes.overseasStudyRate} pursuing graduate studies at Harvard, MIT, Oxford, Cambridge, and peer institutions worldwide, and {SITE_STATS.outcomes.domesticStudyRate} at leading Chinese universities.
+                  </p>
+                </div>
+                <div className="mt-8">
+                  <Button
+                    asChild
+                    className="group w-full border-primary/20 text-primary transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary/5 hover:shadow-md"
+                    size="lg"
+                    variant="outline"
+                  >
+                    <Link className="inline-flex items-center gap-2" href="/en/alumni">
+                      <span>Meet Our Scholars</span>
+                      <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                  </Button>
+                </div>
+              </Panel>
+            </div>
+          </Section>
+        </PageEnter>
+      </PageShell>
+    </div>
+  );
+}
