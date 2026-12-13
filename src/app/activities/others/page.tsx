@@ -49,6 +49,11 @@ export default async function ActivitiesOthersPage({ searchParams }: ActivitiesO
     <PageShell>
       <PageEnter>
         <PageHeader
+          breadcrumbs={[
+            { label: "首页", href: "/" },
+            { label: "特色活动", href: "/activities" },
+            { label: "其他活动", href: "/activities/others" },
+          ]}
           title="特色活动 · 其他"
           subtitle="涵盖工作坊、跨院系联动、公益实践等更多板块，集中展示多元文化交流。"
         />

@@ -142,7 +142,7 @@ const GalleryGrid = async () => {
         const paddingTop = `${(1 / ratio) * 100}%`;
         const cardContent = (
           <>
-            <div className="relative w-full" style={{ paddingTop }}>
+            <div className="relative w-full bg-stone/15" style={{ paddingTop }}>
               <Image
                 alt={item.title}
                 className="object-cover transition duration-300 group-hover:scale-[1.03]"

@@ -48,6 +48,7 @@
 ### D-07 线上真实渲染优先原则 & Codex 协作验证流程
 - **状态**：已确认（2026-12-13）
 - **线上地址**：`https://new.ccsper.com/`
+- **部署平台**：Vercel + 腾讯云 EdgeOne Pages（推送 `main` 后自动更新；EdgeOne 控制台：`https://console.tencentcloud.com/edgeone/makers/zone-3k1tk9nf7tiz/pages-u54xwr9lb2sb/index?name=culture`）
 - **决策内容**：
   - 网站已部署至远端服务器并可公开访问。后续在确认任何 UI、排版、交互或文案优化点时，**必须结合线上真实渲染效果进行判断**，不得仅凭源码主观推断。
   - **协作方式**：由 Codex（借助 T3 Preview / Computer Use 能力）对线上实际页面进行浏览、检查与截图，再基于真实渲染截图与反馈进行迭代修复与复验。

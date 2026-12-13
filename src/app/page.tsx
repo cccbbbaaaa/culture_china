@@ -530,7 +530,7 @@ const LatestUpdatesSection = async () => {
 
 const HeroSkeleton = () => (
   <div className="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
-    <div className="h-[clamp(380px,58vh,620px)] animate-pulse rounded-3xl border border-dashed border-stone bg-stone/10" />
+    <div className="aspect-[16/10] max-h-[580px] w-full animate-pulse rounded-3xl border border-stone/60 bg-stone/15 sm:aspect-[16/9]" />
   </div>
 );
 

@@ -33,6 +33,11 @@ export default async function ActivitiesVisitsPage({ searchParams }: ActivitiesV
     <PageShell>
       <PageEnter>
         <PageHeader
+          breadcrumbs={[
+            { label: "首页", href: "/" },
+            { label: "特色活动", href: "/activities" },
+            { label: "访学交流", href: "/activities/visits" },
+          ]}
           title="特色活动 · 访学交流"
           subtitle="记录国内外访学、实地走访与沉浸式研习的精彩瞬间。"
         />

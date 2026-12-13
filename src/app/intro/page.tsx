@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ArrowRight } from "lucide-react";
+
 import { PageHeader, PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { PageEnter } from "@/components/shared/page-enter";
 import { Button } from "@/components/ui/button";
@@ -106,13 +108,20 @@ export default function IntroPage() {
         </Section>
 
         <Section title="资料与专栏 / Resources">
-          <Panel className="border-dashed">
-            <ul className="space-y-2 text-sm leading-relaxed text-ink/70">
-              <li>
-                · <Link href="/intro/zhou" className="transition-colors hover:text-primary">周老师专栏 / Column（观点文章与随笔）</Link>
-              </li>
-            </ul>
-          </Panel>
+          <Link
+            className="group flex items-center justify-between rounded-2xl border border-stone bg-canvas/pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+            href="/intro/zhou"
+          >
+            <div>
+              <h3 className="font-serif text-lg font-semibold text-ink transition-colors group-hover:text-primary">
+                周老师专栏 / Column
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
+                阅读周生春教授关于文化中国、人文教育与当代思考的专栏文章与随笔精选。
+              </p>
+            </div>
+            <ArrowRight className="ml-4 h-5 w-5 shrink-0 text-ink/45 transition group-hover:translate-x-1 group-hover:text-primary" />
+          </Link>
         </Section>
       </PageEnter>
     </PageShell>

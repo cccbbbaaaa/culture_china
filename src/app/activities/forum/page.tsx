@@ -33,6 +33,11 @@ export default async function ActivitiesForumPage({ searchParams }: ActivitiesFo
     <PageShell>
       <PageEnter>
         <PageHeader
+          breadcrumbs={[
+            { label: "首页", href: "/" },
+            { label: "特色活动", href: "/activities" },
+            { label: "年度论坛", href: "/activities/forum" },
+          ]}
           title="特色活动 · 年度论坛"
           subtitle="年度论坛聚焦人文与当代议题，这里汇总每届论坛的嘉宾阵容、议程亮点与精选推文回顾。"
         />
