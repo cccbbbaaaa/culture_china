@@ -41,7 +41,7 @@ export const ShowMoreButton = ({ cohort, currentTake, totalCount }: ShowMoreButt
   return (
     <div className="mt-6 flex flex-col items-center gap-4">
       <button
-        className="rounded-xl border border-stone bg-canvas/pure px-6 py-3 text-sm font-medium text-ink shadow-sm transition hover:-translate-y-0.5 hover:bg-canvas hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-xl border border-stone bg-canvas-pure px-6 py-3 text-sm font-medium text-ink shadow-sm transition hover:-translate-y-0.5 hover:bg-canvas hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
         disabled={isPending}
         onClick={handleClick}
         type="button"

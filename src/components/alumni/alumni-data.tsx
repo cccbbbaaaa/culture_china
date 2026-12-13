@@ -12,7 +12,7 @@ interface AlumniDataProps {
 export const AlumniData = async ({ cohort, take }: AlumniDataProps) => {
   if (cohort === null) {
     return (
-      <div className="rounded-xl border border-dashed border-stone bg-canvas/pure p-6 text-sm text-ink/70">
+      <div className="rounded-xl border border-dashed border-stone bg-canvas-pure p-6 text-sm text-ink/70">
         请选择期数 / Please select a cohort
       </div>
     );

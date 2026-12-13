@@ -20,7 +20,7 @@ export interface PageShellProps {
  */
 export const PageShell = ({ children, className }: PageShellProps) => {
   return (
-    <div className={cn("mx-auto max-w-screen-2xl px-4 py-12 sm:px-6 lg:px-8", className)}>
+    <div className={cn("mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8", className)}>
       {children}
     </div>
   );
@@ -42,14 +42,14 @@ export interface PageHeaderProps {
 }
 
 /**
- * 页面标题区（可选面包屑）
- * Page header (optional breadcrumbs)
+ * 页面标题区（统一面包屑、衬线标题层级与红金细分割线）
+ * Page header (unified breadcrumbs, serif hierarchy & red-gold divider)
  */
 export const PageHeader = ({ title, subtitle, breadcrumbs }: PageHeaderProps) => {
   return (
-    <header className="mb-10">
+    <header className="mb-8 sm:mb-10">
       {breadcrumbs && breadcrumbs.length > 0 ? (
-        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-base text-ink/70">
+        <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-2 text-sm text-ink/60">
           {breadcrumbs.map((item, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return (
@@ -59,19 +59,28 @@ export const PageHeader = ({ title, subtitle, breadcrumbs }: PageHeaderProps) =>
                     {item.label}
                   </Link>
                 ) : (
-                  <span className="text-ink/90">{item.label}</span>
+                  <span className="font-medium text-ink/85">{item.label}</span>
                 )}
-                {!isLast ? <span className="text-ink/40">/</span> : null}
+                {!isLast ? <span className="text-ink/35">/</span> : null}
               </span>
             );
           })}
         </nav>
       ) : null}
 
-      <h1 className="text-hero font-serif text-primary">{title}</h1>
+      <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl lg:text-[2.75rem]">
+        {title}
+      </h1>
       {subtitle ? (
-        <p className="mt-4 max-w-4xl text-lg leading-relaxed tracking-wide text-ink/80">{subtitle}</p>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed tracking-wide text-ink/75 sm:text-lg">{subtitle}</p>
       ) : null}
+
+      {/* 新中式红金细分割线，延续首页品牌质感 */}
+      <div aria-hidden="true" className="mt-6 flex items-center gap-2">
+        <span className="h-0.5 w-12 rounded-full bg-primary" />
+        <span className="h-0.5 w-4 rounded-full bg-accent/80" />
+        <span className="h-px flex-1 bg-gradient-to-r from-stone via-stone/60 to-transparent" />
+      </div>
     </header>
   );
 };
@@ -90,16 +99,20 @@ export interface SectionProps {
 }
 
 /**
- * 页面分区（标题 + 内容）
- * Page section (heading + content)
+ * 页面分区（新中式左红书签线 + 思源宋体标题）
+ * Page section (accent bar + serif heading)
  */
 export const Section = ({ title, description, children, className }: SectionProps) => {
   return (
-    <section className={cn("py-8", className)}>
+    <section className={cn("py-6 sm:py-8", className)}>
       <div className="mb-6">
-        <h2 className="text-section text-ink">{title}</h2>
+        <h2 className="border-l-[3px] border-primary pl-3.5 font-serif text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-[1.75rem]">
+          {title}
+        </h2>
         {description ? (
-          <p className="mt-2 max-w-4xl text-sm leading-relaxed text-ink/70 sm:text-base">{description}</p>
+          <p className="mt-2.5 max-w-3xl pl-4 text-sm leading-relaxed tracking-wide text-ink/70 sm:text-base">
+            {description}
+          </p>
         ) : null}
       </div>
       {children}
@@ -116,12 +129,17 @@ export interface PanelProps {
 }
 
 /**
- * 轻量卡片容器（非 shadcn Card，避免引入额外依赖）
- * Lightweight panel (not shadcn Card to keep baseline minimal)
+ * 轻量卡片容器（纯白纸面微浮于宣纸暖底之上）
+ * Lightweight panel (pure white paper surface floating over warm rice-paper canvas)
  */
 export const Panel = ({ children, className }: PanelProps) => {
   return (
-    <div className={cn("rounded-2xl border border-stone bg-canvas/pure p-6 shadow-sm transition duration-300 sm:p-7 lg:p-8", className)}>
+    <div
+      className={cn(
+        "rounded-2xl border border-stone/80 bg-canvas-pure p-6 shadow-[0_1px_2px_rgba(31,41,55,0.04),0_8px_24px_-16px_rgba(31,41,55,0.08)] transition duration-300 sm:p-7 lg:p-8",
+        className
+      )}
+    >
       {children}
     </div>
   );

@@ -88,7 +88,7 @@ const CurriculumFeed = async ({ page }: { page: number }) => {
         {resources.map((item) => (
           <Link
             key={`${item.title}-${item.url}`}
-            className="group block rounded-xl border border-stone bg-canvas/pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group block rounded-xl border border-stone bg-canvas-pure p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             href={item.url}
             prefetch={false}
             rel="noreferrer"

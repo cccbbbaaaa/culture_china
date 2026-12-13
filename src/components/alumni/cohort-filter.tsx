@@ -30,7 +30,7 @@ export const CohortFilter = ({ cohorts, currentCohort }: CohortFilterProps) => {
       <div className="relative w-full max-w-xs">
         <select
           id="cohort-select"
-          className="w-full appearance-none rounded-xl border border-stone bg-canvas/pure px-4 py-2 text-sm text-ink shadow-sm transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-60"
+          className="w-full appearance-none rounded-xl border border-stone bg-canvas-pure px-4 py-2 text-sm text-ink shadow-sm transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-60"
           defaultValue={currentCohort ?? ""}
           disabled={isPending}
           onChange={(event) => {

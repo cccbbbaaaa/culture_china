@@ -174,7 +174,7 @@ export default async function HomePage() {
       <PageShell className="pt-12">
         <PageEnter>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <Panel className="relative overflow-hidden rounded-[28px] border border-stone bg-gradient-to-b from-canvas/pure to-stone/5 shadow-[0_25px_70px_-50px_rgba(15,23,42,0.35)] transition hover:-translate-y-0.5 hover:shadow-md lg:col-span-2">
+            <Panel className="relative overflow-hidden rounded-[28px] border border-stone bg-gradient-to-b from-canvas-pure to-stone/5 shadow-[0_25px_70px_-50px_rgba(15,23,42,0.35)] transition hover:-translate-y-0.5 hover:shadow-md lg:col-span-2">
               {/* 装饰纹理与高光 / Decorative texture and highlight */}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/30" />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,136,118,0.09),_transparent_60%)]" />
@@ -286,7 +286,7 @@ export default async function HomePage() {
               {HIGHLIGHT_CARDS.map((card, index) => (
                 <Panel
                   key={card.title}
-                  className="group relative flex h-full flex-col rounded-[26px] border border-stone bg-canvas/pure p-8 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="group relative flex h-full flex-col rounded-[26px] border border-stone bg-canvas-pure p-8 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div className="flex flex-1 flex-col gap-3">
                     <div className="flex items-start justify-between gap-4">
@@ -471,7 +471,7 @@ const LatestUpdatesSection = async () => {
         {rows.map((item) => (
           <Link
             key={`${item.title}-${item.href}`}
-            className="group block rounded-xl border border-stone bg-canvas/pure p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group block rounded-xl border border-stone bg-canvas-pure p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             href={item.href}
             prefetch={false}
             rel="noreferrer"

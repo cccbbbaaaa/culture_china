@@ -74,7 +74,7 @@ export default function IntroFacultyPage() {
             {MORE_MENTORS_AND_GUESTS.map((guest) => (
               <div
                 key={guest.name}
-                className="rounded-2xl border border-stone/60 bg-canvas/pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="rounded-2xl border border-stone/60 bg-canvas-pure p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <p className="font-serif text-lg font-semibold text-ink">{guest.name}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">{guest.title}</p>

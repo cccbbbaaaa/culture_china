@@ -46,7 +46,7 @@ export const AlumniCardList = ({ photoCards, noPhotoCards }: AlumniCardListProps
 
   if (photoCards.length === 0 && noPhotoCards.length === 0) {
     return (
-      <div className="rounded-xl border border-stone/60 bg-canvas/pure p-6 text-sm text-ink/70">
+      <div className="rounded-xl border border-stone/60 bg-canvas-pure p-6 text-sm text-ink/70">
         暂无学员资料
       </div>
     );

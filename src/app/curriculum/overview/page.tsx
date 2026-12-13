@@ -84,7 +84,7 @@ export default function CurriculumOverviewPage() {
 
               <div className="mt-5 space-y-3">
                 <Link
-                  className="group flex items-center justify-between rounded-2xl border border-stone/70 bg-canvas/pure px-4 py-4 transition hover:border-primary/40 hover:bg-primary/5"
+                  className="group flex items-center justify-between rounded-2xl border border-stone/70 bg-canvas-pure px-4 py-4 transition hover:border-primary/40 hover:bg-primary/5"
                   href="/curriculum"
                 >
                   <div>
@@ -94,7 +94,7 @@ export default function CurriculumOverviewPage() {
                   <ArrowRight className="h-4 w-4 text-ink/45 transition group-hover:translate-x-0.5 group-hover:text-primary" />
                 </Link>
                 <Link
-                  className="group flex items-center justify-between rounded-2xl border border-stone/70 bg-canvas/pure px-4 py-4 transition hover:border-primary/40 hover:bg-primary/5"
+                  className="group flex items-center justify-between rounded-2xl border border-stone/70 bg-canvas-pure px-4 py-4 transition hover:border-primary/40 hover:bg-primary/5"
                   href="/curriculum/news"
                 >
                   <div>

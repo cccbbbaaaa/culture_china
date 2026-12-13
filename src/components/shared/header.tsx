@@ -52,6 +52,12 @@ const navigation: NavItem[] = [
   { name: "招生信息", href: "/admissions" },
 ];
 
+const isNavItemActive = (pathname: string | null, href: string) => {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+
 export const Header = () => {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -66,53 +72,81 @@ export const Header = () => {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-stone bg-canvas shadow-sm">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-stone/80 bg-canvas/85 shadow-[0_1px_12px_-4px_rgba(31,41,55,0.08)] backdrop-blur-md">
       <nav aria-label="Global" className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-24 items-center justify-between">
-          {/* Logo / 标识 Logo */}
+          {/* Logo */}
           <div className="flex items-center">
             <Link className="flex items-center gap-3" href="/">
               <Image
                 alt="晨兴文化中国人才计划 Icon / Program icon"
                 className="object-contain"
-                height={64}
+                height={60}
                 src="/images/branding/icon.svg"
-                width={64}
+                width={60}
               />
               <div className="hidden sm:block">
-                <p className="text-lg font-serif font-semibold leading-tight text-primary md:text-xl xl:text-2xl">
+                <p className="font-serif text-lg font-semibold leading-tight text-primary md:text-xl xl:text-2xl">
                   晨兴文化中国人才计划
                 </p>
               </div>
-              <span className="text-lg font-serif font-semibold text-primary sm:hidden">文化中国</span>
+              <span className="font-serif text-lg font-semibold text-primary sm:hidden">文化中国</span>
             </Link>
           </div>
 
-          {/* Desktop Navigation / 桌面端导航 Desktop */}
+          {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:flex-nowrap lg:items-center lg:gap-8">
             {navigation.map((item) => {
               const hasChildren = Boolean(item.children?.length);
+              const isActive = isNavItemActive(pathname, item.href);
+
               return (
-                <div key={item.name} className="group relative">
+                <div key={item.name} className="group relative py-2">
                   <Link
-                    className="inline-flex items-center gap-1 whitespace-nowrap text-lg font-serif text-ink transition-colors duration-200 hover:text-primary xl:text-xl"
+                    className={cn(
+                      "relative inline-flex items-center gap-1 whitespace-nowrap font-serif text-lg transition-colors duration-200 xl:text-[1.1875rem]",
+                      isActive ? "font-semibold text-primary" : "text-ink/85 hover:text-primary"
+                    )}
                     href={item.href}
                   >
                     {item.name}
-                    {hasChildren ? <ChevronDown aria-hidden className="h-4 w-4 text-ink/60 transition group-hover:text-primary" /> : null}
+                    {hasChildren ? (
+                      <ChevronDown
+                        aria-hidden
+                        className={cn(
+                          "h-4 w-4 transition duration-200 group-hover:rotate-180 group-hover:text-primary",
+                          isActive ? "text-primary/80" : "text-ink/55"
+                        )}
+                      />
+                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-primary via-primary to-accent transition-opacity duration-200",
+                        isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                      )}
+                    />
                   </Link>
                   {hasChildren ? (
-                    <div className="pointer-events-none absolute left-1/2 top-full z-40 w-56 -translate-x-1/2 pt-4 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
-                      <div className="rounded-2xl border border-stone bg-canvas p-4 shadow-xl">
-                        {item.children?.map((child) => (
-                          <Link
-                            key={child.name}
-                            className="block rounded-lg px-3 py-2 text-base font-medium text-ink/80 transition hover:bg-stone/30 hover:text-primary"
-                            href={child.href}
-                          >
-                            {child.name}
-                          </Link>
-                        ))}
+                    <div className="pointer-events-none absolute left-1/2 top-full z-40 w-56 -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
+                      <div className="rounded-2xl border border-stone/80 bg-canvas-pure/95 p-3 shadow-xl backdrop-blur-md">
+                        {item.children?.map((child) => {
+                          const isChildActive = pathname === child.href;
+                          return (
+                            <Link
+                              key={child.name}
+                              className={cn(
+                                "block rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
+                                isChildActive
+                                  ? "bg-primary/10 text-primary"
+                                  : "text-ink/80 hover:bg-canvas hover:text-primary"
+                              )}
+                              href={child.href}
+                            >
+                              {child.name}
+                            </Link>
+                          );
+                        })}
                       </div>
                     </div>
                   ) : null}
@@ -121,11 +155,11 @@ export const Header = () => {
             })}
           </div>
 
-          {/* Mobile menu button / 移动端菜单按钮 Mobile */}
+          {/* Mobile menu button */}
           <div className="flex lg:hidden">
             <button
               aria-label={mobileMenuOpen ? "关闭菜单" : "打开菜单"}
-              className="inline-flex items-center justify-center p-2 text-ink hover:text-primary"
+              className="inline-flex items-center justify-center rounded-lg p-2 text-ink transition hover:bg-stone/30 hover:text-primary"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               type="button"
             >
@@ -134,17 +168,30 @@ export const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation / 移动端导航 Mobile */}
-        <div className={cn("lg:hidden transition-all duration-300 ease-in-out", mobileMenuOpen ? "max-h-[90vh] opacity-100" : "max-h-0 overflow-hidden opacity-0")}>
-          <div className="space-y-3 border-t border-stone px-2 pb-4 pt-4">
+        {/* Mobile Navigation */}
+        <div
+          className={cn(
+            "transition-all duration-300 ease-in-out lg:hidden",
+            mobileMenuOpen ? "max-h-[90vh] opacity-100" : "max-h-0 overflow-hidden opacity-0"
+          )}
+        >
+          <div className="space-y-2.5 border-t border-stone/80 px-1 pb-5 pt-4">
             {navigation.map((item) => {
               const hasChildren = Boolean(item.children?.length);
               const isOpen = mobileSubmenu === item.name;
+              const isActive = isNavItemActive(pathname, item.href);
+
               return (
-                <div key={item.name} className="rounded-xl border border-stone/60 bg-canvas/90 px-3 py-2">
+                <div
+                  key={item.name}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-2.5 transition",
+                    isActive ? "border-primary/30 bg-canvas-pure" : "border-stone/60 bg-canvas-pure/80"
+                  )}
+                >
                   <div className="flex items-center justify-between gap-2">
                     <Link
-                      className="text-base font-serif text-ink"
+                      className={cn("font-serif text-base", isActive ? "font-semibold text-primary" : "text-ink")}
                       href={item.href}
                       onClick={() => {
                         setMobileMenuOpen(false);
@@ -165,20 +212,31 @@ export const Header = () => {
                     ) : null}
                   </div>
                   {hasChildren ? (
-                    <div className={cn("space-y-1 overflow-hidden text-sm text-ink/80 transition-all", isOpen ? "max-h-96 pt-2" : "max-h-0")}>
-                      {item.children?.map((child) => (
-                        <Link
-                          key={child.name}
-                          className="block rounded-lg px-3 py-2 hover:bg-stone/40 hover:text-primary"
-                          href={child.href}
-                          onClick={() => {
-                            setMobileMenuOpen(false);
-                            setMobileSubmenu(null);
-                          }}
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
+                    <div
+                      className={cn(
+                        "space-y-1 overflow-hidden text-sm text-ink/80 transition-all",
+                        isOpen ? "max-h-96 pt-2" : "max-h-0"
+                      )}
+                    >
+                      {item.children?.map((child) => {
+                        const isChildActive = pathname === child.href;
+                        return (
+                          <Link
+                            key={child.name}
+                            className={cn(
+                              "block rounded-lg px-3 py-2 transition",
+                              isChildActive ? "bg-primary/10 font-medium text-primary" : "hover:bg-canvas hover:text-primary"
+                            )}
+                            href={child.href}
+                            onClick={() => {
+                              setMobileMenuOpen(false);
+                              setMobileSubmenu(null);
+                            }}
+                          >
+                            {child.name}
+                          </Link>
+                        );
+                      })}
                     </div>
                   ) : null}
                 </div>
@@ -190,9 +248,3 @@ export const Header = () => {
     </header>
   );
 };
-
-
-
-
-
-

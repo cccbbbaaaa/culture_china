@@ -115,7 +115,7 @@ export const HeroCarousel = ({ slides, isFullBleed = false, className }: HeroCar
       <div className={cn("mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8", isFullBleed ? "max-w-none px-0" : null)}>
         <div
           className={cn(
-            "overflow-hidden border border-stone bg-canvas/pure shadow-sm",
+            "overflow-hidden border border-stone bg-canvas-pure shadow-sm",
             isFullBleed ? "rounded-none border-x-0" : "rounded-3xl"
           )}
         >
