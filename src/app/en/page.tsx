@@ -86,7 +86,7 @@ export default function EnglishHomePage() {
     <div>
       {/* Hero Banner */}
       <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-        <PageShell className="py-24 sm:py-28">
+        <PageShell className="py-24 sm:py-32 lg:py-40">
           <PageEnter
             className="w-full"
             initial={{ opacity: 0, x: -36 }}

@@ -128,7 +128,7 @@ export default async function HomePage() {
   return (
     <div>
       <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-        <PageShell className="py-28">
+        <PageShell className="py-28 sm:py-36 lg:py-44">
           <PageEnter
             className="w-full"
             initial={{ opacity: 0, x: -48 }}
