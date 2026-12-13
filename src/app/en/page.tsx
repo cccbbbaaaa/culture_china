@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { ChevronDown } from "lucide-react";
-
 import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
 import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
 import { PageEnter } from "@/components/shared/page-enter";
@@ -86,13 +84,9 @@ const HIGHLIGHT_CARDS = [
 export default function EnglishHomePage() {
   return (
     <div>
-      {/* Full-Viewport Hero Banner */}
-      <section className="relative flex min-h-[calc(100svh-6rem)] flex-col justify-center overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_24%,rgba(226,186,62,0.14),transparent_45%),radial-gradient(circle_at_12%_88%,rgba(0,0,0,0.22),transparent_50%)]"
-        />
-        <PageShell className="relative z-10 py-20 pb-28 sm:py-24 sm:pb-32">
+      {/* Hero Banner */}
+      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
+        <PageShell className="py-24 sm:py-28">
           <PageEnter
             className="w-full"
             initial={{ opacity: 0, x: -36 }}
@@ -100,15 +94,15 @@ export default function EnglishHomePage() {
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex flex-col gap-9 md:pl-6 lg:pl-10">
-              <div className="space-y-6 md:w-4/5 lg:w-3/4">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent-light/95 sm:text-[0.8125rem]">
+              <div className="space-y-5 md:w-4/5 lg:w-3/4">
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent-light/95">
                   Morningside Cultural China Scholars Program · Est. {SITE_STATS.foundedYear}
                 </p>
-                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-[3.75rem]">
+                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-[3.5rem]">
                   Rooted in the Humanities,
                   <span className="mt-1 block">Engaging the Contemporary World</span>
                 </h1>
-                <p className="max-w-2xl text-base leading-relaxed text-canvas/90 sm:text-lg lg:text-xl lg:leading-relaxed">
+                <p className="max-w-2xl text-base leading-relaxed text-canvas/90 sm:text-lg">
                   An interdisciplinary undergraduate honors fellowship at Zhejiang University cultivating future global leaders deeply rooted in Chinese civilization.
                 </p>
               </div>
@@ -124,19 +118,10 @@ export default function EnglishHomePage() {
             </div>
           </PageEnter>
         </PageShell>
-
-        <a
-          aria-label="Scroll down to explore more"
-          className="group absolute bottom-7 left-1/2 z-10 inline-flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs uppercase tracking-[0.24em] text-canvas/65 transition hover:text-canvas"
-          href="#en-home-moments"
-        >
-          <span>Explore</span>
-          <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
-        </a>
-      </section>
+      </div>
 
       {/* Program Moments Carousel */}
-      <div id="en-home-moments" className="scroll-mt-24 bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
+      <div className="bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
         <HeroCarousel locale="en" slides={ENGLISH_SLIDES} />
       </div>
 

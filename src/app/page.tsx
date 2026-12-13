@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
 import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
@@ -127,12 +127,8 @@ const HIGHLIGHT_CARDS: HighlightCard[] = [
 export default async function HomePage() {
   return (
     <div>
-      <section className="relative flex min-h-[calc(100svh-6rem)] flex-col justify-center overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_24%,rgba(226,186,62,0.14),transparent_45%),radial-gradient(circle_at_12%_88%,rgba(0,0,0,0.22),transparent_50%)]"
-        />
-        <PageShell className="relative z-10 py-20 pb-28 sm:py-24 sm:pb-32">
+      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
+        <PageShell className="py-28">
           <PageEnter
             className="w-full"
             initial={{ opacity: 0, x: -48 }}
@@ -140,19 +136,16 @@ export default async function HomePage() {
             transition={{ duration: 1.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex flex-col gap-10 md:pl-6 lg:pl-10">
-              <div className="space-y-6 md:w-4/5 lg:w-3/4">
-                <p className="text-xs font-medium tracking-[0.35em] text-accent-light/90 sm:text-sm">
-                  浙江大学晨兴文化中国人才计划 · 始于 {SITE_STATS.foundedYear}
-                </p>
-                <h1 className="text-4xl font-serif font-semibold leading-tight tracking-wide sm:text-5xl lg:text-6xl xl:text-[4rem]">
+              <div className="space-y-5 md:w-3/4 lg:w-2/3">
+                <h1 className="text-4xl font-serif font-semibold leading-tight sm:text-5xl lg:text-6xl">
                   沉潜人文，观照当代
                 </h1>
                 <p className="max-w-3xl text-canvas/95">
-                  <span className="text-[1.0625rem] leading-8 sm:text-xl sm:leading-relaxed lg:text-2xl lg:leading-relaxed">
+                  <span className="text-[1.0625rem] leading-8 sm:text-xl sm:leading-relaxed">
                     <span className="block sm:inline">培养秉承中华文化之精神，</span>
                     <span className="block sm:inline">具有全球视野的未来社会各界领袖人才</span>
                   </span>
-                  <span className="mt-4 block max-w-[26ch] text-sm leading-6 text-canvas/80 [text-wrap:pretty] sm:max-w-none sm:text-lg sm:leading-relaxed sm:text-canvas/85">
+                  <span className="mt-3 block max-w-[24ch] text-sm leading-6 text-canvas/80 [text-wrap:pretty] sm:max-w-none sm:text-lg sm:leading-relaxed sm:text-canvas/90">
                     Cultivating future leaders grounded in Chinese culture and equipped with a global horizon
                   </span>
                 </p>
@@ -169,18 +162,9 @@ export default async function HomePage() {
             </div>
           </PageEnter>
         </PageShell>
+      </div>
 
-        <a
-          aria-label="向下浏览更多内容"
-          className="group absolute bottom-7 left-1/2 z-10 inline-flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs tracking-[0.25em] text-canvas/65 transition hover:text-canvas"
-          href="#home-moments"
-        >
-          <span>向下探索</span>
-          <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
-        </a>
-      </section>
-
-      <div id="home-moments" className="scroll-mt-24 bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
+      <div className="bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
         <Suspense fallback={<HeroSkeleton />}>
           <HeroSection fallbackSlides={FALLBACK_SLIDES} />
         </Suspense>
