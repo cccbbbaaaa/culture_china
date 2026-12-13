@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 
 import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
 import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
@@ -127,44 +127,58 @@ const HIGHLIGHT_CARDS: HighlightCard[] = [
 export default async function HomePage() {
   return (
     <div>
-      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-        <PageShell className="py-28 sm:py-36 lg:py-44">
-          <PageEnter
-            className="w-full"
-            initial={{ opacity: 0, x: -48 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.7, ease: [0.16, 1, 0.3, 1] }}
+      <section className="flex min-h-[calc(100svh-6rem)] flex-col">
+        <div className="relative flex flex-1 flex-col justify-center bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
+          <PageShell className="py-16 pb-20 sm:py-20 sm:pb-24">
+            <PageEnter
+              className="w-full"
+              initial={{ opacity: 0, x: -48 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="flex flex-col gap-10 md:pl-6 lg:pl-10">
+                <div className="space-y-5 md:w-3/4 lg:w-2/3">
+                  <h1 className="text-4xl font-serif font-semibold leading-tight sm:text-5xl lg:text-6xl">
+                    沉潜人文，观照当代
+                  </h1>
+                  <p className="max-w-3xl text-canvas/95">
+                    <span className="text-[1.0625rem] leading-8 sm:text-xl sm:leading-relaxed">
+                      <span className="block sm:inline">培养秉承中华文化之精神，</span>
+                      <span className="block sm:inline">具有全球视野的未来社会各界领袖人才</span>
+                    </span>
+                    <span className="mt-3 block max-w-[24ch] text-sm leading-6 text-canvas/80 [text-wrap:pretty] sm:max-w-none sm:text-lg sm:leading-relaxed sm:text-canvas/90">
+                      Cultivating future leaders grounded in Chinese culture and equipped with a global horizon
+                    </span>
+                  </p>
+                </div>
+
+                <div className="flex w-full flex-wrap items-start gap-4">
+                  <Button asChild size="lg" variant="secondary">
+                    <Link href="/intro">了解文化中国</Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link href="/admissions">加入文化中国</Link>
+                  </Button>
+                </div>
+              </div>
+            </PageEnter>
+          </PageShell>
+
+          <a
+            aria-label="向下滑动浏览更多内容"
+            className="group absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 flex-col items-center gap-1 text-xs tracking-[0.22em] text-canvas/70 transition hover:text-canvas"
+            href="#home-moments"
           >
-            <div className="flex flex-col gap-10 md:pl-6 lg:pl-10">
-              <div className="space-y-5 md:w-3/4 lg:w-2/3">
-                <h1 className="text-4xl font-serif font-semibold leading-tight sm:text-5xl lg:text-6xl">
-                  沉潜人文，观照当代
-                </h1>
-                <p className="max-w-3xl text-canvas/95">
-                  <span className="text-[1.0625rem] leading-8 sm:text-xl sm:leading-relaxed">
-                    <span className="block sm:inline">培养秉承中华文化之精神，</span>
-                    <span className="block sm:inline">具有全球视野的未来社会各界领袖人才</span>
-                  </span>
-                  <span className="mt-3 block max-w-[24ch] text-sm leading-6 text-canvas/80 [text-wrap:pretty] sm:max-w-none sm:text-lg sm:leading-relaxed sm:text-canvas/90">
-                    Cultivating future leaders grounded in Chinese culture and equipped with a global horizon
-                  </span>
-                </p>
-              </div>
+            <span>向下滑动</span>
+            <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
+          </a>
+        </div>
 
-              <div className="flex w-full flex-wrap items-start gap-4">
-                <Button asChild size="lg" variant="secondary">
-                  <Link href="/intro">了解文化中国</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/admissions">加入文化中国</Link>
-                </Button>
-              </div>
-            </div>
-          </PageEnter>
-        </PageShell>
-      </div>
+        {/* 底部留白带：视觉收束红幅，并确保首屏不露出下方轮播边缘 */}
+        <div aria-hidden="true" className="h-20 shrink-0 bg-canvas sm:h-24 lg:h-28" />
+      </section>
 
-      <div className="bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
+      <div id="home-moments" className="scroll-mt-24 bg-gradient-to-b from-canvas via-canvas to-stone/20 pb-10 pt-2">
         <Suspense fallback={<HeroSkeleton />}>
           <HeroSection fallbackSlides={FALLBACK_SLIDES} />
         </Suspense>

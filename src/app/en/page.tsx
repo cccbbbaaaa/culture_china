@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { ChevronDown } from "lucide-react";
+
 import { FacultyCarousel } from "@/components/alumni/faculty-carousel";
 import { HeroCarousel, type HeroSlide } from "@/components/home/hero-carousel";
 import { PageEnter } from "@/components/shared/page-enter";
@@ -85,43 +87,57 @@ export default function EnglishHomePage() {
   return (
     <div>
       {/* Hero Banner */}
-      <div className="bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
-        <PageShell className="py-24 sm:py-32 lg:py-40">
-          <PageEnter
-            className="w-full"
-            initial={{ opacity: 0, x: -36 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="flex flex-col gap-9 md:pl-6 lg:pl-10">
-              <div className="space-y-5 md:w-4/5 lg:w-3/4">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent-light/95">
-                  Morningside Cultural China Scholars Program · Est. {SITE_STATS.foundedYear}
-                </p>
-                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-[3.5rem]">
-                  Rooted in the Humanities,
-                  <span className="mt-1 block">Engaging the Contemporary World</span>
-                </h1>
-                <p className="max-w-2xl text-base leading-relaxed text-canvas/90 sm:text-lg">
-                  An interdisciplinary undergraduate honors fellowship at Zhejiang University cultivating future global leaders deeply rooted in Chinese civilization.
-                </p>
-              </div>
+      <section className="flex min-h-[calc(100svh-6rem)] flex-col">
+        <div className="relative flex flex-1 flex-col justify-center bg-gradient-to-r from-primary-dark via-primary to-primary-light text-canvas shadow-inner">
+          <PageShell className="py-16 pb-20 sm:py-20 sm:pb-24">
+            <PageEnter
+              className="w-full"
+              initial={{ opacity: 0, x: -36 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="flex flex-col gap-9 md:pl-6 lg:pl-10">
+                <div className="space-y-5 md:w-4/5 lg:w-3/4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent-light/95">
+                    Morningside Cultural China Scholars Program · Est. {SITE_STATS.foundedYear}
+                  </p>
+                  <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-[3.5rem]">
+                    Rooted in the Humanities,
+                    <span className="mt-1 block">Engaging the Contemporary World</span>
+                  </h1>
+                  <p className="max-w-2xl text-base leading-relaxed text-canvas/90 sm:text-lg">
+                    An interdisciplinary undergraduate honors fellowship at Zhejiang University cultivating future global leaders deeply rooted in Chinese civilization.
+                  </p>
+                </div>
 
-              <div className="flex w-full flex-wrap items-start gap-4">
-                <Button asChild size="lg" variant="secondary">
-                  <Link href="/en/intro">Explore the Program</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/en/alumni">Meet Our Scholars</Link>
-                </Button>
+                <div className="flex w-full flex-wrap items-start gap-4">
+                  <Button asChild size="lg" variant="secondary">
+                    <Link href="/en/intro">Explore the Program</Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link href="/en/alumni">Meet Our Scholars</Link>
+                  </Button>
+                </div>
               </div>
-            </div>
-          </PageEnter>
-        </PageShell>
-      </div>
+            </PageEnter>
+          </PageShell>
+
+          <a
+            aria-label="Scroll down to explore more"
+            className="group absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 flex-col items-center gap-1 text-xs uppercase tracking-[0.22em] text-canvas/70 transition hover:text-canvas"
+            href="#en-home-moments"
+          >
+            <span>Scroll</span>
+            <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
+          </a>
+        </div>
+
+        {/* Bottom breathing strip matching top header symmetry */}
+        <div aria-hidden="true" className="h-20 shrink-0 bg-canvas sm:h-24 lg:h-28" />
+      </section>
 
       {/* Program Moments Carousel */}
-      <div className="bg-gradient-to-b from-canvas via-canvas to-stone/20 py-10">
+      <div id="en-home-moments" className="scroll-mt-24 bg-gradient-to-b from-canvas via-canvas to-stone/20 pb-10 pt-2">
         <HeroCarousel locale="en" slides={ENGLISH_SLIDES} />
       </div>
 
