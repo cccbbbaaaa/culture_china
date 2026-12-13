@@ -96,7 +96,8 @@ const toPlainPinyin = (hanzi: string) => {
 
 /**
  * 将中文学员姓名转为「标准拼音 · 中文原名」（如 "Zhao Jinye · 赵金烨"），便于海外教授阅读同时保留原名。
- * 若姓名本身为英文/拉丁字母，直接原样返回。
+ * - 若姓名本身为纯拉丁字母，直接原样返回；
+ * - 若姓名已同时包含汉字与英文/拼音（如 "何锋锋 He Fengfeng"），直接规整为 "He Fengfeng · 何锋锋" 避免重复拼接。
  */
 export const formatAlumniNameEn = (rawName: string): string => {
   const name = rawName.trim();
@@ -105,6 +106,11 @@ export const formatAlumniNameEn = (rawName: string): string => {
   if (!/[\u4e00-\u9fff]/.test(name)) return name;
 
   const onlyHan = name.replace(/[^\u4e00-\u9fff]/g, "");
+  const existingLatin = name.replace(/[\u4e00-\u9fff]+/g, " ").replace(/\s+/g, " ").trim();
+  if (/[A-Za-z]{2,}/.test(existingLatin)) {
+    return `${existingLatin} · ${onlyHan}`;
+  }
+
   if (onlyHan.length <= 1) {
     return `${toPlainPinyin(onlyHan)} · ${name}`;
   }

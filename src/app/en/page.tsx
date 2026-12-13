@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -8,6 +9,12 @@ import { PageShell, Panel, Section } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
 import { FEATURED_MENTORS } from "@/lib/faculty-data";
 import { SITE_STATS } from "@/lib/site-stats";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Morningside Cultural China Scholars Program | Zhejiang University",
+  },
+};
 
 const ENGLISH_SLIDES: HeroSlide[] = [
   {

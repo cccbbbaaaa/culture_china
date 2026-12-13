@@ -113,7 +113,7 @@ export const HeroCarousel = ({ slides, isFullBleed = false, locale = "zh", class
   };
 
   return (
-    <section className={cn("relative", className)} aria-label="首页轮播 / Homepage hero carousel">
+    <section className={cn("relative", className)} aria-label={isEn ? "Homepage hero carousel" : "首页轮播"}>
       <div className={cn("mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8", isFullBleed ? "max-w-none px-0" : null)}>
         <div
           className={cn(
@@ -149,7 +149,7 @@ export const HeroCarousel = ({ slides, isFullBleed = false, locale = "zh", class
             <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20">
               <div className="mx-auto flex h-full max-w-screen-2xl items-center justify-between px-3 sm:px-6 lg:px-8">
                 <button
-                  aria-label="上一张 / Previous"
+                  aria-label={isEn ? "Previous slide" : "上一张"}
                   className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 text-ink shadow-sm backdrop-blur transition hover:bg-canvas sm:h-12 sm:w-12"
                   onClick={goPrev}
                   type="button"
@@ -157,7 +157,7 @@ export const HeroCarousel = ({ slides, isFullBleed = false, locale = "zh", class
                   <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
                 </button>
                 <button
-                  aria-label="下一张 / Next"
+                  aria-label={isEn ? "Next slide" : "下一张"}
                   className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 text-ink shadow-sm backdrop-blur transition hover:bg-canvas sm:h-12 sm:w-12"
                   onClick={goNext}
                   type="button"
@@ -174,7 +174,7 @@ export const HeroCarousel = ({ slides, isFullBleed = false, locale = "zh", class
                 return (
                   <button
                     key={slide.src}
-                    aria-label={`跳到第 ${index + 1} 张 / Go to slide ${index + 1}`}
+                    aria-label={isEn ? `Go to slide ${index + 1}` : `跳到第 ${index + 1} 张`}
                     className={cn(
                       "h-2.5 w-2.5 rounded-full transition-all",
                       isActive ? "bg-primary" : "bg-ink/25 hover:bg-ink/45"

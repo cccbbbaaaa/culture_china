@@ -13,7 +13,7 @@ interface EnglishAlumniDataProps {
 
 const hasEnglishBio = and(
   isNotNull(alumniProfiles.bioEn),
-  sql`btrim(${alumniProfiles.bioEn}) <> ''`
+  sql`${alumniProfiles.bioEn} ~ '[A-Za-z]{3,}'`
 );
 
 export const EnglishAlumniData = async ({ cohort, take }: EnglishAlumniDataProps) => {

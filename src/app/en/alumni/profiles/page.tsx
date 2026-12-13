@@ -33,7 +33,7 @@ const parsePositiveInt = (value: string | undefined | null) => {
 
 const hasEnglishBio = and(
   isNotNull(alumniProfiles.bioEn),
-  sql`btrim(${alumniProfiles.bioEn}) <> ''`
+  sql`${alumniProfiles.bioEn} ~ '[A-Za-z]{3,}'`
 );
 
 export default async function EnglishAlumniProfilesPage({ searchParams }: EnglishAlumniProfilesPageProps) {
