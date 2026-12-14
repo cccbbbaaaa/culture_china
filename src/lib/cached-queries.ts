@@ -267,16 +267,21 @@ export const getCachedAllResourcesByExactType = (typeValue: string) => {
   return runner();
 };
 
+const isPubliclyVisible = and(
+  eq(alumniProfiles.isArchived, false),
+  or(eq(alumniProfiles.allowBio, true), eq(alumniProfiles.allowPhoto, true))
+);
+
 /**
- * 5. 学员届次列表（缓存 300s）
+ * 5. 学员届次列表
  */
 export const getCachedAlumniCohorts = (locale: "zh" | "en") => {
   const runner = unstable_cache(
     async () => {
       const baseWhere =
         locale === "en"
-          ? and(isNotNull(alumniProfiles.cohort), eq(alumniProfiles.isArchived, false), hasValidEnglishBio)
-          : and(isNotNull(alumniProfiles.cohort), eq(alumniProfiles.isArchived, false));
+          ? and(isNotNull(alumniProfiles.cohort), isPubliclyVisible, eq(alumniProfiles.allowBio, true), hasValidEnglishBio)
+          : and(isNotNull(alumniProfiles.cohort), isPubliclyVisible);
 
       const rows = await db
         .selectDistinct({ cohort: alumniProfiles.cohort })
@@ -315,7 +320,7 @@ export interface CachedAlumniNoPhotoCard {
 }
 
 /**
- * 6. 按届次查询全部学员（并行查库 + 单次缓存 300s，避免串行 5 次跨洋查询）
+ * 6. 按届次查询全部学员（严格遵守 isArchived / allowBio / allowPhoto 隐私开关）
  */
 export const getCachedAlumniByCohort = (cohort: number, locale: "zh" | "en") => {
   const runner = unstable_cache(
@@ -326,8 +331,8 @@ export const getCachedAlumniByCohort = (cohort: number, locale: "zh" | "en") => 
     }> => {
       const baseWhere =
         locale === "en"
-          ? and(eq(alumniProfiles.cohort, cohort), eq(alumniProfiles.isArchived, false), hasValidEnglishBio)
-          : and(eq(alumniProfiles.cohort, cohort), eq(alumniProfiles.isArchived, false));
+          ? and(eq(alumniProfiles.cohort, cohort), isPubliclyVisible, eq(alumniProfiles.allowBio, true), hasValidEnglishBio)
+          : and(eq(alumniProfiles.cohort, cohort), isPubliclyVisible);
 
       const orderCol = locale === "en" ? asc(alumniProfiles.id) : desc(alumniProfiles.submissionTs);
 
@@ -340,12 +345,13 @@ export const getCachedAlumniByCohort = (cohort: number, locale: "zh" | "en") => 
             major: alumniProfiles.major,
             bioZh: alumniProfiles.bioZh,
             bioEn: alumniProfiles.bioEn,
+            allowBio: alumniProfiles.allowBio,
             assetId: mediaAssets.id,
             websiteUrl: alumniProfiles.websiteUrl,
           })
           .from(alumniProfiles)
           .innerJoin(mediaAssets, eq(alumniProfiles.photoAssetId, mediaAssets.id))
-          .where(and(baseWhere, isNotNull(alumniProfiles.photoAssetId)))
+          .where(and(baseWhere, eq(alumniProfiles.allowPhoto, true), isNotNull(alumniProfiles.photoAssetId)))
           .orderBy(orderCol),
         db
           .select({
@@ -355,10 +361,11 @@ export const getCachedAlumniByCohort = (cohort: number, locale: "zh" | "en") => 
             major: alumniProfiles.major,
             bioZh: alumniProfiles.bioZh,
             bioEn: alumniProfiles.bioEn,
+            allowBio: alumniProfiles.allowBio,
             websiteUrl: alumniProfiles.websiteUrl,
           })
           .from(alumniProfiles)
-          .where(and(baseWhere, isNull(alumniProfiles.photoAssetId)))
+          .where(and(baseWhere, or(isNull(alumniProfiles.photoAssetId), eq(alumniProfiles.allowPhoto, false))))
           .orderBy(orderCol),
       ]);
 
@@ -367,7 +374,7 @@ export const getCachedAlumniByCohort = (cohort: number, locale: "zh" | "en") => 
         name: locale === "en" ? formatAlumniNameEn(row.name) : row.name,
         cohort: row.cohort,
         major: locale === "en" ? translateMajorToEn(row.major) : row.major,
-        bioZh: locale === "en" ? row.bioEn : row.bioZh,
+        bioZh: row.allowBio ? (locale === "en" ? row.bioEn : row.bioZh) : null,
         photoUrl: buildMediaUrl(row.assetId, "avatar"),
         websiteUrl: row.websiteUrl,
       }));
@@ -377,7 +384,7 @@ export const getCachedAlumniByCohort = (cohort: number, locale: "zh" | "en") => 
         name: locale === "en" ? formatAlumniNameEn(row.name) : row.name,
         cohort: row.cohort,
         major: locale === "en" ? translateMajorToEn(row.major) : row.major,
-        bioZh: locale === "en" ? row.bioEn : row.bioZh,
+        bioZh: row.allowBio ? (locale === "en" ? row.bioEn : row.bioZh) : null,
         websiteUrl: row.websiteUrl,
       }));
 
@@ -395,15 +402,25 @@ export const getCachedAlumniByCohort = (cohort: number, locale: "zh" | "en") => 
 };
 
 /**
- * 7. 学员风采随机展示池（缓存全量带照片学员池，页面内存洗牌取 6 人，零数据库延迟）
+ * 7. 学员风采随机展示池（严格遵守 isArchived / allowPhoto / allowBio 隐私开关）
  */
 export const getCachedFeaturedAlumniPool = (locale: "zh" | "en") => {
   const runner = unstable_cache(
     async (): Promise<CachedAlumniPhotoCard[]> => {
       const baseWhere =
         locale === "en"
-          ? and(isNotNull(alumniProfiles.photoAssetId), eq(alumniProfiles.isArchived, false), hasValidEnglishBio)
-          : and(isNotNull(alumniProfiles.photoAssetId), eq(alumniProfiles.isArchived, false));
+          ? and(
+              isNotNull(alumniProfiles.photoAssetId),
+              eq(alumniProfiles.isArchived, false),
+              eq(alumniProfiles.allowPhoto, true),
+              eq(alumniProfiles.allowBio, true),
+              hasValidEnglishBio
+            )
+          : and(
+              isNotNull(alumniProfiles.photoAssetId),
+              eq(alumniProfiles.isArchived, false),
+              eq(alumniProfiles.allowPhoto, true)
+            );
 
       const rows = await db
         .select({
@@ -413,6 +430,7 @@ export const getCachedFeaturedAlumniPool = (locale: "zh" | "en") => {
           major: alumniProfiles.major,
           bioZh: alumniProfiles.bioZh,
           bioEn: alumniProfiles.bioEn,
+          allowBio: alumniProfiles.allowBio,
           assetId: mediaAssets.id,
           websiteUrl: alumniProfiles.websiteUrl,
         })
@@ -426,7 +444,7 @@ export const getCachedFeaturedAlumniPool = (locale: "zh" | "en") => {
         name: locale === "en" ? formatAlumniNameEn(row.name) : row.name,
         cohort: row.cohort,
         major: locale === "en" ? translateMajorToEn(row.major) : row.major,
-        bioZh: locale === "en" ? row.bioEn : row.bioZh,
+        bioZh: row.allowBio ? (locale === "en" ? row.bioEn : row.bioZh) : null,
         photoUrl: buildMediaUrl(row.assetId, "avatar"),
         websiteUrl: row.websiteUrl,
       }));
@@ -439,7 +457,7 @@ export const getCachedFeaturedAlumniPool = (locale: "zh" | "en") => {
 };
 
 /**
- * 7b. 全量学员按届次目录（单次 SQL + 300s 缓存，配合 ISR 页面与前端 0ms 切届/分页）
+ * 7b. 全量学员按届次目录（单次 SQL，严格遵守 isArchived / allowBio / allowPhoto 隐私开关）
  */
 export interface CachedAlumniDirectoryData {
   cohorts: number[];
@@ -457,8 +475,8 @@ export const getCachedAllAlumniDirectory = (locale: "zh" | "en") => {
     async (): Promise<CachedAlumniDirectoryData> => {
       const baseWhere =
         locale === "en"
-          ? and(isNotNull(alumniProfiles.cohort), eq(alumniProfiles.isArchived, false), hasValidEnglishBio)
-          : and(isNotNull(alumniProfiles.cohort), eq(alumniProfiles.isArchived, false));
+          ? and(isNotNull(alumniProfiles.cohort), isPubliclyVisible, eq(alumniProfiles.allowBio, true), hasValidEnglishBio)
+          : and(isNotNull(alumniProfiles.cohort), isPubliclyVisible);
 
       const orderCol = locale === "en" ? asc(alumniProfiles.id) : desc(alumniProfiles.submissionTs);
 
@@ -470,6 +488,8 @@ export const getCachedAllAlumniDirectory = (locale: "zh" | "en") => {
           major: alumniProfiles.major,
           bioZh: alumniProfiles.bioZh,
           bioEn: alumniProfiles.bioEn,
+          allowBio: alumniProfiles.allowBio,
+          allowPhoto: alumniProfiles.allowPhoto,
           assetId: mediaAssets.id,
           websiteUrl: alumniProfiles.websiteUrl,
         })
@@ -488,9 +508,9 @@ export const getCachedAllAlumniDirectory = (locale: "zh" | "en") => {
 
         const formattedName = locale === "en" ? formatAlumniNameEn(row.name) : row.name;
         const formattedMajor = locale === "en" ? translateMajorToEn(row.major) : row.major;
-        const bio = locale === "en" ? row.bioEn : row.bioZh;
+        const bio = row.allowBio ? (locale === "en" ? row.bioEn : row.bioZh) : null;
 
-        if (typeof row.assetId === "number") {
+        if (typeof row.assetId === "number" && row.allowPhoto) {
           byCohort[row.cohort].photoCards.push({
             id: row.id,
             name: formattedName,
