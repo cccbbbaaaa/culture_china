@@ -119,7 +119,7 @@ export const createResourceAction = async (_prev: ResourceActionState, formData:
   }
 
   revalidatePath("/admin/resources");
-  invalidatePublicCache("resources");
+  await invalidatePublicCache("resources");
   return { success: true };
 };
 
@@ -153,7 +153,7 @@ export const updateResourceAction = async (
   }
 
   revalidatePath("/admin/resources");
-  invalidatePublicCache("resources");
+  await invalidatePublicCache("resources");
   return { success: true };
 };
 
@@ -161,7 +161,7 @@ export const deleteResourceAction = async (resourceId: number, _prev: ResourceAc
   ensureResourceAccess();
   await db.delete(externalResources).where(eq(externalResources.id, resourceId));
   revalidatePath("/admin/resources");
-  invalidatePublicCache("resources");
+  await invalidatePublicCache("resources");
   return { success: true };
 };
 

@@ -512,5 +512,6 @@ export const metadata: Metadata = {
   * 新增全局顶部晨兴红金渐变路由进度条与延迟加载胶囊（`src/components/shared/navigation-progress.tsx`）以及中英双语路由骨架屏（`src/app/loading.tsx`、`src/app/en/loading.tsx`）；
   * 调整导航栏「首页」右侧视觉间距（`mr-3.5`），使其与四字带下拉箭头菜单项间距协调平衡。
   * 将 `/api/media/[assetId]` 媒体代理 CDN 边缘缓存延长至 30 天（`s-maxage=2592000, stale-while-revalidate=31536000`，浏览器缓存 7 天），路径查库缓存同步延长至 30 天。
+  * 修复公开学员查询严格遵守 `allowBio`/`allowPhoto` 隐私开关；完成 EdgeOne Deploy Hook (`EDGEONE_DEPLOY_HOOK_URL`) 生产配置并将 `invalidatePublicCache` 改为 `await` + 4s 超时兜底，防止 Serverless 云函数返回前截断自动重建 POST。
 
 *注：具体每个板块的设计细节（如具体的排版样式、交互特效）将在开发过程中根据实际素材进行迭代。*

@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
       })
       .where(eq(uploadBatches.id, batchId));
 
-    invalidatePublicCache("resources");
+    await invalidatePublicCache("resources");
 
     return NextResponse.json({
       success: true,

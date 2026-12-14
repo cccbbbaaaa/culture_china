@@ -134,7 +134,7 @@ export const createActivityMediaAction = async (_prev: MediaActionState, formDat
 
     await finalizeBatch(batchId, 1);
     revalidatePath("/admin/media");
-    invalidatePublicCache("media");
+    await invalidatePublicCache("media");
     return { success: true };
   } catch (error) {
     await finalizeBatch(batchId, 0, (error as Error).message);
@@ -198,7 +198,7 @@ export const updateActivityMediaAction = async (
       .where(eq(activityMedia.id, mediaId));
 
     revalidatePath("/admin/media");
-    invalidatePublicCache("media");
+    await invalidatePublicCache("media");
     return { success: true };
   } catch (error) {
     if (batchId) {
@@ -212,7 +212,7 @@ export const deleteActivityMediaAction = async (mediaId: number, _prev: MediaAct
   ensureMediaAccess();
   await db.delete(activityMedia).where(eq(activityMedia.id, mediaId));
   revalidatePath("/admin/media");
-  invalidatePublicCache("media");
+  await invalidatePublicCache("media");
   return { success: true };
 };
 

@@ -317,7 +317,7 @@ export async function POST(req: NextRequest) {
       })
       .where(eq(uploadBatches.id, batchId));
 
-    invalidatePublicCache("alumni");
+    await invalidatePublicCache("alumni");
 
     return NextResponse.json({
       success: true,

@@ -215,7 +215,7 @@ export const createAlumniProfileAction = async (_prev: AlumniActionState, formDa
 
   await upsertProfileRelations(profile.id, educationList, experienceList);
   revalidatePath("/admin/alumni");
-  invalidatePublicCache("alumni");
+  await invalidatePublicCache("alumni");
   return { success: true };
 };
 
@@ -282,7 +282,7 @@ export const updateAlumniProfileAction = async (
   });
 
   revalidatePath("/admin/alumni");
-  invalidatePublicCache("alumni");
+  await invalidatePublicCache("alumni");
   return { success: true };
 };
 
@@ -295,6 +295,6 @@ export const setAlumniArchiveStateAction = async (profileId: number, archived: b
     .where(eq(alumniProfiles.id, profileId));
 
   revalidatePath("/admin/alumni");
-  invalidatePublicCache("alumni");
+  await invalidatePublicCache("alumni");
 };
 

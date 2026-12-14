@@ -38,15 +38,21 @@ export const buildMediaUrl = (assetId: number, variant?: MediaVariant): string =
 };
 
 /**
- * 后台写入成功后统一失效对应前台缓存标签与页面路由
+ * 后台写入成功后统一失效对应前台缓存标签与页面路由，并等待 EdgeOne Deploy Hook 发送完成
+ * （避免 Serverless 云函数在返回响应后提前冻结导致异步 POST 被中断）
  */
-export const invalidatePublicCache = (scope: "alumni" | "resources" | "media") => {
-  const triggerDeployHook = () => {
-    const hookUrl = process.env.EDGEONE_DEPLOY_HOOK_URL;
+export const invalidatePublicCache = async (scope: "alumni" | "resources" | "media"): Promise<void> => {
+  const triggerDeployHook = async () => {
+    const hookUrl = process.env.EDGEONE_DEPLOY_HOOK_URL?.trim();
     if (!hookUrl) return;
-    void fetch(hookUrl, { method: "POST" }).catch(() => {
-      // 忽略 deploy hook 网络异常，不影响后台写入结果
-    });
+    try {
+      await fetch(hookUrl, {
+        method: "POST",
+        signal: AbortSignal.timeout(4000),
+      });
+    } catch {
+      // 忽略 deploy hook 网络或超时异常，不影响后台数据库写入结果
+    }
   };
 
   if (scope === "alumni") {
@@ -55,7 +61,7 @@ export const invalidatePublicCache = (scope: "alumni" | "resources" | "media") =
     revalidatePath("/alumni/profiles");
     revalidatePath("/en/alumni");
     revalidatePath("/en/alumni/profiles");
-    triggerDeployHook();
+    await triggerDeployHook();
     return;
   }
 
@@ -71,7 +77,7 @@ export const invalidatePublicCache = (scope: "alumni" | "resources" | "media") =
     revalidatePath("/alumni");
     revalidatePath("/alumni/stories");
     revalidatePath("/admissions");
-    triggerDeployHook();
+    await triggerDeployHook();
     return;
   }
 
@@ -80,5 +86,5 @@ export const invalidatePublicCache = (scope: "alumni" | "resources" | "media") =
   revalidateTag(CACHE_TAGS.MEDIA_ASSETS);
   revalidatePath("/");
   revalidatePath("/activities");
-  triggerDeployHook();
+  await triggerDeployHook();
 };

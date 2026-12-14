@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
       })
       .where(eq(uploadBatches.id, batchId));
 
-    invalidatePublicCache("media");
+    await invalidatePublicCache("media");
 
     return NextResponse.json({
       success: true,
